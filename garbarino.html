@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Garbarino · Case study · Juliana Reveiz</title>
+<script src="./runtime/react.js"></script>
+<script src="./runtime/react-dom.js"></script>
+<script src="./runtime/support.js"></script>
+<link rel="stylesheet" href="./assets/mobile.css">
+<link rel="stylesheet" href="./assets/nav.css">
+<style id="no-glass">*:not(.mv-play){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.bar{background:rgba(14,14,20,.94)!important}.bar-light .bar{background:rgba(255,255,255,.95)!important}.menu-open .bar{background:rgba(8,8,12,.97)!important}header.is-solid{background-color:rgba(22,22,25,.94)!important}.drawer{background:rgba(8,8,12,.97)!important}</style><style id="m-tap">@media (max-width:640px){.pb-cap em{font-size:10.5px!important}}</style></head>
+<body>
+<header class="bar">
+  <a class="logo" href="index.html" aria-label="Juliana Reveiz, home"><img src="./assets/logo-juliana-reveiz.svg" alt="Juliana Reveiz"></a>
+  <div class="right">
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Home</a><a href="work.html">Work</a><a href="career.html">About</a>
+    </nav>
+    <div class="soc">
+      <a href="https://www.linkedin.com/in/julianareveiz/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a>
+      
+      <a class="talk" href="contact.html">Let’s talk ↗</a>
+    </div>
+  </div>
+  <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><i></i></button>
+</header>
+<div class="drawer" id="drawer">
+  <a href="index.html">Home</a><a href="work.html">Work</a><a href="career.html">About</a><a href="contact.html">Let’s talk</a>
+  <div class="soc"><a href="https://www.linkedin.com/in/julianareveiz/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a></div>
+</div>
+
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;500;600&amp;family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#081118}
+a{color:#FFFFFF}a:hover{color:#A8DCFF}
+.v2 *{box-sizing:border-box}
+.dots{background-image:radial-gradient(rgba(255,255,255,0.09) 1px,transparent 1.2px);background-size:18px 18px}
+.grad{position:relative;isolation:isolate;overflow:hidden}
+.grad::before{content:'';position:absolute;inset:-6%;z-index:-2;background:url(./assets/0db6cc8218d48a4e5be054d5b9413b77.jpg) center/cover no-repeat;animation:v2drift 20s ease-in-out infinite alternate}
+.grad::after{content:'';position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(255,255,255,0.10) 1px,transparent 1.2px);background-size:18px 18px}
+@keyframes v2drift{0%{transform:scale(1) translate3d(0,0,0)}100%{transform:scale(1.1) translate3d(-2.5%,2%,0)}}
+.roll{display:inline-flex;flex-direction:column;height:1.2em;overflow:hidden;line-height:1.2}
+.roll span{display:block;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.pill:hover .roll span{transform:translateY(-100%)}
+.pill{transition:background .4s ease}
+.pill:hover{background:rgba(255,255,255,0.22) !important}
+.card{transition:transform 1.6s cubic-bezier(.16,1,.3,1),opacity .9s ease}
+.card .media{position:relative;isolation:isolate}
+.card .media::before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:url(./assets/0db6cc8218d48a4e5be054d5b9413b77.jpg) center/cover;mix-blend-mode:screen;opacity:0;transition:opacity 1.4s ease}
+.card .media::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,0.22) 1px,transparent 1.2px);background-size:18px 18px;opacity:0;transition:opacity 1.4s ease}
+.card:hover .media::before{opacity:.5}.card:hover .media::after{opacity:1}
+.card .arr{position:absolute;right:16px;top:16px;z-index:2;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,0.18);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;font-size:18px;color:#FFFFFF;opacity:0;transform:translate(-10px,10px) scale(.85);transition:opacity .9s ease,transform 1.4s cubic-bezier(.16,1,.3,1)}
+.card:hover .arr{opacity:1;transform:none}
+.card strong{display:inline-block;transition:transform 1.4s cubic-bezier(.16,1,.3,1),color .9s ease}
+.card:hover strong{transform:translateX(6px);color:#A8DCFF}
+.g3:hover > .card:not(:hover){opacity:.5}
+@media (hover: none){.card .arr{opacity:1;transform:none}.g3:hover > .card:not(:hover){opacity:1}}
+.card:hover{transform:translateY(-6px)}
+.card .ph{transition:transform 3s cubic-bezier(.16,1,.3,1)}
+.card:hover .ph{transform:scale(1.04)}
+.more{display:inline-flex;align-items:center;gap:10px;font-size:15px;text-decoration:none;color:#FFFFFF}
+.more:hover{color:#A8DCFF}
+.lbl{margin:0;display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#BDBDC2}
+.lbl::before{content:'';width:7px;height:7px;background:#A8DCFF;display:inline-block;flex:none}
+.story .row{align-items:start !important}.story .row > .lbl{padding-top:9px;align-self:start}
+.story ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
+.story li{position:relative;padding-left:22px}
+.story li::before{content:'\2726';position:absolute;left:0;top:0;color:#A8DCFF;font-size:13px}
+@media (prefers-reduced-motion: reduce){.grad::before{animation:none}.card,.card .ph,.roll span{transition:none}}
+@media (max-width: 860px){.v2 .split{grid-template-columns:1fr !important}.v2 .g3{grid-template-columns:1fr 1fr !important}.v2 .g2{grid-template-columns:1fr !important}.v2 .navlinks{display:none !important}.v2 .fcols{flex-direction:column !important}.v2 .row{grid-template-columns:1fr !important;gap:10px !important}}
+@media (max-width: 560px){.v2 .g3{grid-template-columns:1fr !important}}
+</style>
+</helmet>
+<div class="v2" style="position: relative; padding-top: 0; font-family: 'DM Sans', system-ui, sans-serif; color: #FFFFFF; background: #081118">
+
+<div class="gh"><div class="gh-vid"><video src="./assets/garbarino-hero.mp4" poster="./assets/f141cb8f3ac63c0ce7d069eda9b5c5ea.jpg" autoPlay muted loop playsInline preload="auto" aria-label="Garbarino La Loggia Océan film"></video></div></div>
+<div class="gh-wave" id="gl-start" aria-hidden="true">
+<div class="gh-wl"><svg viewBox="0 0 2880 240" preserveAspectRatio="none"><path d="M0,240 L0,132.1 L16,130.7 L32,129.0 L48,127.0 L64,124.7 L80,122.4 L96,120.1 L112,117.8 L128,115.8 L144,114.1 L160,112.7 L176,111.7 L192,111.0 L208,110.8 L224,110.9 L240,111.3 L256,111.9 L272,112.7 L288,113.6 L304,114.5 L320,115.2 L336,115.6 L352,115.8 L368,115.5 L384,114.8 L400,113.6 L416,111.8 L432,109.5 L448,106.6 L464,103.3 L480,99.5 L496,95.5 L512,91.2 L528,86.7 L544,82.3 L560,78.0 L576,73.9 L592,70.1 L608,66.8 L624,64.0 L640,61.7 L656,60.1 L672,59.2 L688,58.8 L704,59.1 L720,59.9 L736,61.3 L752,63.0 L768,65.0 L784,67.3 L800,69.6 L816,71.9 L832,74.2 L848,76.2 L864,77.9 L880,79.3 L896,80.3 L912,81.0 L928,81.2 L944,81.1 L960,80.7 L976,80.1 L992,79.3 L1008,78.4 L1024,77.5 L1040,76.8 L1056,76.4 L1072,76.2 L1088,76.5 L1104,77.2 L1120,78.4 L1136,80.2 L1152,82.5 L1168,85.4 L1184,88.7 L1200,92.5 L1216,96.5 L1232,100.8 L1248,105.3 L1264,109.7 L1280,114.0 L1296,118.1 L1312,121.9 L1328,125.2 L1344,128.0 L1360,130.3 L1376,131.9 L1392,132.8 L1408,133.2 L1424,132.9 L1440,132.1 L1456,130.7 L1472,129.0 L1488,127.0 L1504,124.7 L1520,122.4 L1536,120.1 L1552,117.8 L1568,115.8 L1584,114.1 L1600,112.7 L1616,111.7 L1632,111.0 L1648,110.8 L1664,110.9 L1680,111.3 L1696,111.9 L1712,112.7 L1728,113.6 L1744,114.5 L1760,115.2 L1776,115.6 L1792,115.8 L1808,115.5 L1824,114.8 L1840,113.6 L1856,111.8 L1872,109.5 L1888,106.6 L1904,103.3 L1920,99.5 L1936,95.5 L1952,91.2 L1968,86.7 L1984,82.3 L2000,78.0 L2016,73.9 L2032,70.1 L2048,66.8 L2064,64.0 L2080,61.7 L2096,60.1 L2112,59.2 L2128,58.8 L2144,59.1 L2160,59.9 L2176,61.3 L2192,63.0 L2208,65.0 L2224,67.3 L2240,69.6 L2256,71.9 L2272,74.2 L2288,76.2 L2304,77.9 L2320,79.3 L2336,80.3 L2352,81.0 L2368,81.2 L2384,81.1 L2400,80.7 L2416,80.1 L2432,79.3 L2448,78.4 L2464,77.5 L2480,76.8 L2496,76.4 L2512,76.2 L2528,76.5 L2544,77.2 L2560,78.4 L2576,80.2 L2592,82.5 L2608,85.4 L2624,88.7 L2640,92.5 L2656,96.5 L2672,100.8 L2688,105.3 L2704,109.7 L2720,114.0 L2736,118.1 L2752,121.9 L2768,125.2 L2784,128.0 L2800,130.3 L2816,131.9 L2832,132.8 L2848,133.2 L2864,132.9 L2880,132.1 L2880,240 Z" fill="#1B3040" fill-opacity=".55"/></svg></div>
+<div class="gh-wl"><svg viewBox="0 0 2880 240" preserveAspectRatio="none"><path d="M0,240 L0,131.9 L16,130.5 L32,129.4 L48,128.6 L64,127.9 L80,127.2 L96,126.4 L112,125.2 L128,123.7 L144,121.8 L160,119.4 L176,116.7 L192,113.6 L208,110.4 L224,107.3 L240,104.3 L256,101.9 L272,100.0 L288,99.0 L304,98.9 L320,100.0 L336,102.0 L352,105.2 L368,109.3 L384,114.3 L400,119.8 L416,125.7 L432,131.7 L448,137.6 L464,143.0 L480,147.8 L496,151.7 L512,154.6 L528,156.4 L544,157.1 L560,156.8 L576,155.6 L592,153.6 L608,151.0 L624,148.0 L640,144.8 L656,141.6 L672,138.6 L688,136.0 L704,133.7 L720,131.9 L736,130.5 L752,129.4 L768,128.6 L784,127.9 L800,127.2 L816,126.4 L832,125.2 L848,123.7 L864,121.8 L880,119.4 L896,116.7 L912,113.6 L928,110.4 L944,107.3 L960,104.3 L976,101.9 L992,100.0 L1008,99.0 L1024,98.9 L1040,100.0 L1056,102.0 L1072,105.2 L1088,109.3 L1104,114.3 L1120,119.8 L1136,125.7 L1152,131.7 L1168,137.6 L1184,143.0 L1200,147.8 L1216,151.7 L1232,154.6 L1248,156.4 L1264,157.1 L1280,156.8 L1296,155.6 L1312,153.6 L1328,151.0 L1344,148.0 L1360,144.8 L1376,141.6 L1392,138.6 L1408,136.0 L1424,133.7 L1440,131.9 L1456,130.5 L1472,129.4 L1488,128.6 L1504,127.9 L1520,127.2 L1536,126.4 L1552,125.2 L1568,123.7 L1584,121.8 L1600,119.4 L1616,116.7 L1632,113.6 L1648,110.4 L1664,107.3 L1680,104.3 L1696,101.9 L1712,100.0 L1728,99.0 L1744,98.9 L1760,100.0 L1776,102.0 L1792,105.2 L1808,109.3 L1824,114.3 L1840,119.8 L1856,125.7 L1872,131.7 L1888,137.6 L1904,143.0 L1920,147.8 L1936,151.7 L1952,154.6 L1968,156.4 L1984,157.1 L2000,156.8 L2016,155.6 L2032,153.6 L2048,151.0 L2064,148.0 L2080,144.8 L2096,141.6 L2112,138.6 L2128,136.0 L2144,133.7 L2160,131.9 L2176,130.5 L2192,129.4 L2208,128.6 L2224,127.9 L2240,127.2 L2256,126.4 L2272,125.2 L2288,123.7 L2304,121.8 L2320,119.4 L2336,116.7 L2352,113.6 L2368,110.4 L2384,107.3 L2400,104.3 L2416,101.9 L2432,100.0 L2448,99.0 L2464,98.9 L2480,100.0 L2496,102.0 L2512,105.2 L2528,109.3 L2544,114.3 L2560,119.8 L2576,125.7 L2592,131.7 L2608,137.6 L2624,143.0 L2640,147.8 L2656,151.7 L2672,154.6 L2688,156.4 L2704,157.1 L2720,156.8 L2736,155.6 L2752,153.6 L2768,151.0 L2784,148.0 L2800,144.8 L2816,141.6 L2832,138.6 L2848,136.0 L2864,133.7 L2880,131.9 L2880,240 Z" fill="#0F2230" fill-opacity=".85"/></svg></div>
+<div class="gh-wl"><svg viewBox="0 0 2880 240" preserveAspectRatio="none"><path d="M0,240 L0,172.2 L16,174.7 L32,176.4 L48,177.2 L64,177.1 L80,176.3 L96,174.9 L112,173.2 L128,171.6 L144,170.3 L160,169.5 L176,169.4 L192,170.1 L208,171.5 L224,173.6 L240,176.1 L256,178.7 L272,181.1 L288,183.1 L304,184.4 L320,184.7 L336,184.1 L352,182.7 L368,180.4 L384,177.5 L400,174.4 L416,171.3 L432,168.4 L448,166.2 L464,164.6 L480,163.9 L496,164.0 L512,164.7 L528,165.9 L544,167.2 L560,168.4 L576,169.2 L592,169.4 L608,168.8 L624,167.3 L640,164.9 L656,161.9 L672,158.4 L688,154.6 L704,151.0 L720,147.8 L736,145.3 L752,143.6 L768,142.8 L784,142.9 L800,143.7 L816,145.1 L832,146.8 L848,148.4 L864,149.7 L880,150.5 L896,150.6 L912,149.9 L928,148.5 L944,146.4 L960,143.9 L976,141.3 L992,138.9 L1008,136.9 L1024,135.6 L1040,135.3 L1056,135.9 L1072,137.3 L1088,139.6 L1104,142.5 L1120,145.6 L1136,148.7 L1152,151.6 L1168,153.8 L1184,155.4 L1200,156.1 L1216,156.0 L1232,155.3 L1248,154.1 L1264,152.8 L1280,151.6 L1296,150.8 L1312,150.6 L1328,151.2 L1344,152.7 L1360,155.1 L1376,158.1 L1392,161.6 L1408,165.4 L1424,169.0 L1440,172.2 L1456,174.7 L1472,176.4 L1488,177.2 L1504,177.1 L1520,176.3 L1536,174.9 L1552,173.2 L1568,171.6 L1584,170.3 L1600,169.5 L1616,169.4 L1632,170.1 L1648,171.5 L1664,173.6 L1680,176.1 L1696,178.7 L1712,181.1 L1728,183.1 L1744,184.4 L1760,184.7 L1776,184.1 L1792,182.7 L1808,180.4 L1824,177.5 L1840,174.4 L1856,171.3 L1872,168.4 L1888,166.2 L1904,164.6 L1920,163.9 L1936,164.0 L1952,164.7 L1968,165.9 L1984,167.2 L2000,168.4 L2016,169.2 L2032,169.4 L2048,168.8 L2064,167.3 L2080,164.9 L2096,161.9 L2112,158.4 L2128,154.6 L2144,151.0 L2160,147.8 L2176,145.3 L2192,143.6 L2208,142.8 L2224,142.9 L2240,143.7 L2256,145.1 L2272,146.8 L2288,148.4 L2304,149.7 L2320,150.5 L2336,150.6 L2352,149.9 L2368,148.5 L2384,146.4 L2400,143.9 L2416,141.3 L2432,138.9 L2448,136.9 L2464,135.6 L2480,135.3 L2496,135.9 L2512,137.3 L2528,139.6 L2544,142.5 L2560,145.6 L2576,148.7 L2592,151.6 L2608,153.8 L2624,155.4 L2640,156.1 L2656,156.0 L2672,155.3 L2688,154.1 L2704,152.8 L2720,151.6 L2736,150.8 L2752,150.6 L2768,151.2 L2784,152.7 L2800,155.1 L2816,158.1 L2832,161.6 L2848,165.4 L2864,169.0 L2880,172.2 L2880,240 Z" fill="#081118"/></svg></div>
+</div>
+<section class="gh-title" style="max-width: 1240px; margin: 0 auto; padding: 24px clamp(20px, 5vw, 96px) 48px; display: flex; flex-direction: column; gap: 24px">
+<p class="lbl">GARBARINO LA LOGGIA · 2021</p>
+<h1 style="margin: 0; font-family: Antonio, sans-serif; font-weight: 500; font-size: clamp(40px, 6.4vw, 96px); line-height: 0.98; text-transform: uppercase; letter-spacing: 0">There are no seas,<br><span style="color: #8A8A90">only one global ocean</span></h1>
+
+</section>
+<section style="max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 96px) 40px"><div class="g3" data-nowidow="off" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px"><div class="dots" style="background-color: #252528; border-radius: 8px; padding: 24px; display: flex; flex-direction: column; gap: 10px"><span style="font-size: 11px; letter-spacing: 2px; color: #A8DCFF">MY ROLE</span><span style="font-size: 16px; line-height: 1.5">Marketing strategy, content design &amp; logo animation</span></div><div class="dots" style="background-color: #252528; border-radius: 8px; padding: 24px; display: flex; flex-direction: column; gap: 10px"><span style="font-size: 11px; letter-spacing: 2px; color: #A8DCFF">YEAR</span><span style="font-size: 16px; line-height: 1.5">2021</span></div><div class="dots" style="background-color: #252528; border-radius: 8px; padding: 24px; display: flex; flex-direction: column; gap: 10px"><span style="font-size: 11px; letter-spacing: 2px; color: #A8DCFF">LOCATION</span><span style="font-size: 16px; line-height: 1.5">Monte-Carlo</span></div></div></section>
+<section class="story" style="max-width: 1240px; margin: 0 auto; padding: 40px clamp(20px, 5vw, 96px) 40px"><div class="row" style="display: grid; grid-template-columns: 150px 1fr; gap: 24px; border-top: 1px solid #3A3A40; padding: 24px 0"><p class="lbl">CONTEXT</p><div style="font-size: 18px; line-height: 1.65; color: #D9D9DE"><p style="margin: 0">Garbarino La Loggia is a design concept store in the heart of Monte-Carlo. Océan was an exclusive selection of artwork, furniture, decorative objects, photography, literary works, floral arrangements and ready-to-wear, all in support of ocean protection.</p><p style="margin: 14px 0 0">The campaign worked like a dive, with three goals: make people notice the house, give them reasons to trust it, and turn that interest into visits. We told the story of Adriano Garbarino and the team, leaned on the backing of the Prince Albert II of Monaco Foundation, and reached new clients with tailored paid media and LinkedIn.</p></div></div><div class="row" style="display: grid; grid-template-columns: 150px 1fr; gap: 24px; border-top: 1px solid #3A3A40; padding: 24px 0"><p class="lbl">CHALLENGE</p><div style="font-size: 18px; line-height: 1.65; color: #D9D9DE"><p style="margin: 0">Turn a niche ocean-conservation exhibition into a must-visit Monte-Carlo event.</p></div></div><div class="row" style="display: grid; grid-template-columns: 150px 1fr; gap: 24px; border-top: 1px solid #3A3A40; padding: 24px 0"><p class="lbl">WHAT I DID</p><div style="font-size: 18px; line-height: 1.65; color: #D9D9DE"><ul><li>Built the communication strategy around three goals: brand awareness, trust and new clients.</li><li>Animated the La Loggia logo; it closed the relaunch film and appeared across every content piece.</li><li>Designed the launch carousels, Instagram stories, paid ads, printed invitations and highly visual bilingual newsletters.</li><li>Kept the whole look deep, calm and golden, like the ocean at night.</li></ul></div></div><div class="row" style="display: grid; grid-template-columns: 150px 1fr; gap: 24px; border-top: 1px solid #3A3A40; padding: 24px 0"><p class="lbl">RESULTS</p><div style="font-size: 18px; line-height: 1.65; color: #D9D9DE"><p style="margin: 0">One consistent campaign across Facebook, Instagram, LinkedIn, email, print and a street screen in the Carré d’Or for the full run of the exhibition, 15 April to 15 July 2021, with 5% of the profits going to marine conservation.</p></div></div><div style="border-top: 1px solid #3A3A40"></div></section>
+<style>
+/* Garbarino La Loggia: Océan case study. Deep ocean navy, sand and gold. */
+html,body{overflow-x:clip}
+.gl{--gold:#C9A266;--sand:#E8DCC4;--ink:#0B1A26;--deep:#0E2230;--line:#3A3A40;--mut:#A9A9AF;color:#fff}
+.gl *{box-sizing:border-box;min-width:0}
+.gl-sec{max-width:1240px;margin:0 auto;padding:clamp(56px,7vw,104px) clamp(20px,5vw,96px) 24px}
+.gl-h2{margin:0 0 16px;font-weight:400;font-size:clamp(26px,2.6vw,38px);line-height:1.2;max-width:860px}
+.gl-p{margin:0;font-size:17px;line-height:1.6;color:#BDBDC2;max-width:720px}
+.gl .lbl{margin-bottom:18px}
+/* strategy */
+.gl-strat{margin-top:44px;display:grid;grid-template-columns:150px repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.gl-strat>div{padding:22px 20px 24px 0;border-bottom:1px solid var(--line)}
+.gl-strat .h{display:flex;flex-direction:column;gap:14px;padding-top:28px}
+.gl-strat .h i{width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;font-style:normal;font-family:Antonio,sans-serif;font-size:18px;color:var(--gold)}
+.gl-strat .h b{font-family:Antonio,sans-serif;font-weight:500;font-size:clamp(20px,1.8vw,26px);text-transform:uppercase;letter-spacing:.02em;line-height:1.1}
+.gl-strat .k{font-size:11px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;padding-top:26px}
+.gl-strat p{margin:0;font-size:15.5px;line-height:1.6;color:#D9D9DE}
+/* family */
+.gl-fam{margin-top:40px;display:grid;grid-template-columns:1.15fr 1fr;gap:20px;align-items:stretch}
+.gl-fam-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,170px));justify-content:center;gap:18px 16px;background:#F3EFE8;border-radius:8px;padding:clamp(18px,2.4vw,32px);align-content:center}
+.gl-fam-tiles figure{margin:0;display:flex;flex-direction:column;gap:10px}
+.gl-fam-tiles img{width:100%;aspect-ratio:214/300;object-fit:cover;border-radius:4px;display:block;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.gl-fam-tiles figure:hover img{transform:translateY(-6px)}
+.gl-fam-tiles figcaption{font-size:12px;color:#5F5F66;letter-spacing:.04em}
+.gl-fam-photo{border-radius:8px;overflow:hidden;background:#252528;position:relative}
+.gl-fam-photo img{width:100%;height:100%;object-fit:cover;display:block}
+/* carousel */
+.gl-car-wrap{position:relative;margin-top:40px}
+.gl-car{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin;scrollbar-color:#3A3A40 transparent}
+.gl-car figure{flex:0 0 min(420px,78vw);margin:0;scroll-snap-align:start;display:flex;flex-direction:column;gap:10px}
+.gl-car img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;display:block}
+.gl-car figcaption{font-size:13px;color:var(--mut)}
+.gl-nav{display:flex;justify-content:flex-end;gap:10px;margin:-24px 0 20px}
+.gl-btn{all:unset;box-sizing:border-box;cursor:pointer;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:18px;color:#fff;transition:background .3s,border-color .3s,color .3s}
+.gl-btn:hover{background:var(--sand);border-color:var(--sand);color:#111}
+.gl-btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+/* invitation */
+.gl-inv{margin-top:40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,64px);align-items:center}
+.gl-card{position:relative;aspect-ratio:7514/10645;border-radius:6px;overflow:hidden;background:linear-gradient(180deg,rgba(11,26,38,.1) 0%,rgba(8,18,27,.75) 38%,#060E15 100%),url(./assets/gl-ocean-band.jpg) top center/100% auto no-repeat,#08131C;box-shadow:0 30px 70px -30px rgba(0,0,0,.8);display:flex;flex-direction:column;align-items:center;text-align:center;padding:9% 8% 7%;transform:rotate(-1.5deg);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.gl-card:hover{transform:rotate(0) translateY(-6px)}
+.gl-card .wm{margin:6% 0 0;font-size:clamp(12px,1.3vw,17px);letter-spacing:.38em;padding-left:.38em;color:#E6E6EA;font-weight:400}.gl-card .wm small{display:block;margin-top:6px;font-size:.62em;letter-spacing:.7em;color:#C9A266}
+.gl-card .t1{font-size:clamp(11px,1.15vw,15px);letter-spacing:.32em;font-weight:600;margin:8% 0 4%}
+.gl-card .t2{font-size:clamp(10px,.95vw,13px);line-height:1.6;color:#D9D9DE;margin:0}
+.gl-card .oc{font-size:clamp(28px,3.6vw,52px);letter-spacing:.42em;padding-left:.42em;color:var(--gold);font-weight:300;margin:7% 0 6%}
+.gl-card .t3{font-size:clamp(10px,.95vw,13px);line-height:1.7;color:#fff;margin:0}
+.gl-card .t4{margin-top:auto;font-size:clamp(8.5px,.78vw,11px);line-height:1.7;color:#C9CDD3;letter-spacing:.04em}
+.gl-inv-txt dl{margin:28px 0 0;display:grid;grid-template-columns:120px 1fr;gap:14px 20px;border-top:1px solid var(--line);padding-top:24px}
+.gl-inv-txt dt{font-size:11px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;padding-top:3px}
+.gl-inv-txt dd{margin:0;font-size:16px;line-height:1.55;color:#D9D9DE}
+/* stories */
+.gl-st{margin-top:40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,28px)}
+.gl-ph{position:relative;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:radial-gradient(120% 70% at 50% 0%,#17405A 0%,#0B2233 45%,#050C12 100%);border:1px solid #2B3B47;padding:14% 9% 10%;display:flex;flex-direction:column;align-items:center;text-align:center}
+.gl-ph::before{content:"";position:absolute;left:9%;right:9%;top:4%;height:3px;border-radius:2px;background:rgba(255,255,255,.25)}
+.gl-ph::after{content:"";position:absolute;left:9%;top:4%;height:3px;width:var(--p,40%);border-radius:2px;background:#fff}
+.gl-ph .q{font-family:Antonio,sans-serif;font-weight:500;text-transform:uppercase;font-size:clamp(20px,2vw,28px);line-height:1.1;margin:18% 0 10%;color:var(--sand)}
+.gl-ph .s{font-size:13px;line-height:1.5;color:#C9CDD3;margin:0 0 auto}
+.gl-poll{width:100%;display:flex;flex-direction:column;gap:10px;margin-top:auto}
+.gl-opt{all:unset;box-sizing:border-box;cursor:pointer;width:100%;position:relative;overflow:hidden;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);padding:13px 16px;font-size:14px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:#fff;transition:background .3s,border-color .3s,color .3s}
+.gl-opt:hover{border-color:var(--sand)}
+.gl-opt:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.gl-opt.on{background:var(--sand);color:#0B1A26;border-color:var(--sand)}
+.gl-opt.off{opacity:.45}
+.gl-ans{margin-top:12px;min-height:72px;font-size:13px;line-height:1.5;color:#D9D9DE;opacity:0;transform:translateY(6px);transition:opacity .5s,transform .5s}
+.gl-ph.done .gl-ans{opacity:1;transform:none}
+.gl-st-cap{margin-top:12px;font-size:13px;color:var(--mut)}
+/* ocean day stats */
+.gl-od{margin-top:40px;border-radius:8px;overflow:hidden;position:relative;background:linear-gradient(180deg,rgba(6,16,24,.35),rgba(6,16,24,.9)),url(./assets/gl-ocean-band.jpg) center/cover,#0B1A26;padding:clamp(32px,5vw,72px)}
+.gl-od-k{font-size:12px;letter-spacing:.3em;color:var(--sand);text-transform:uppercase;margin:0 0 28px}
+.gl-od-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.gl-od-g b{display:block;font-family:Antonio,sans-serif;font-weight:500;font-size:clamp(52px,6vw,96px);line-height:.9;color:var(--gold)}
+.gl-od-g span{display:block;margin-top:12px;font-size:15px;line-height:1.5;color:#E6E6EA;max-width:240px}
+/* newsletters */
+.gl-nl{margin-top:40px;border-top:1px solid var(--line)}
+.gl-nl-row{display:grid;grid-template-columns:70px minmax(0,1.1fr) minmax(0,1fr) 90px;gap:20px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line);transition:background .3s,padding .3s}
+.gl-nl-row:hover{background:rgba(232,220,196,.05);padding-left:12px;padding-right:12px}
+.gl-nl-row .n{font-family:Antonio,sans-serif;font-size:22px;color:var(--gold)}
+.gl-nl-row b{font-weight:500;font-size:clamp(18px,1.6vw,22px)}
+.gl-nl-row span{font-size:15px;color:var(--mut);line-height:1.5}
+.gl-nl-row em{font-style:normal;font-size:11px;letter-spacing:2px;color:#8A8A90;text-align:right}
+/* street */
+.gl-street{margin-top:40px;display:grid;grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.gl-street .v{border-radius:18px;overflow:hidden;background:#252528;aspect-ratio:3/4;box-shadow:0 50px 100px -40px rgba(0,0,0,.9),0 0 0 1px rgba(201,162,102,.3)}
+.gl-street .v{position:relative}
+.gl-street video{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block;transform:translate(var(--tx,0%),var(--ty,0%)) scale(var(--s,1.18));transform-origin:83% 25%}
+.gl-tune{position:absolute;left:12px;right:12px;bottom:12px;z-index:3;display:none;flex-direction:column;gap:8px;padding:12px 14px;border-radius:12px;background:rgba(8,17,24,.82);backdrop-filter:blur(8px);color:#fff;font-size:12px}
+.gl-street .v.tuning .gl-tune{display:flex}
+.gl-street .v.tuning{cursor:grab;outline:2px dashed #D9B97A;outline-offset:4px}
+.gl-street .v.tuning:active{cursor:grabbing}
+.gl-tune label{display:flex;align-items:center;gap:10px}
+.gl-tune input[type=range]{flex:1;accent-color:#D9B97A}
+.gl-tune .row{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.gl-tune code{font-size:11px;color:#E8DCC4}
+.gl-tune button{all:unset;cursor:pointer;padding:5px 10px;border-radius:999px;border:1px solid rgba(217,185,122,.7);color:#D9B97A;font-size:11px;letter-spacing:.08em}
+.gl-close{margin-top:clamp(56px,7vw,96px);border-radius:8px;overflow:hidden;position:relative;min-height:clamp(280px,34vw,440px);display:flex;align-items:center;justify-content:center;text-align:center;background:linear-gradient(180deg,rgba(6,16,24,.15),rgba(6,16,24,.8)),url(./assets/gl-ocean-band.jpg) center/cover}
+.gl-close p{margin:0;font-weight:300;font-size:clamp(30px,4vw,56px);letter-spacing:.02em}
+.gl-close small{display:block;margin-top:18px;font-size:14px;letter-spacing:.12em;color:var(--sand)}
+@media (max-width:900px){
+ .gl-strat{grid-template-columns:1fr}.gl-strat .k{padding-top:18px}.gl-strat>div{padding-right:0}
+ .gl-fam,.gl-inv,.gl-street{grid-template-columns:1fr}.gl-street .v{max-width:360px;width:100%;margin:0 auto}
+ .gl-st{grid-template-columns:1fr;max-width:340px;margin-left:auto;margin-right:auto}
+ .gl-od-g{grid-template-columns:1fr 1fr}
+ .gl-nl-row{grid-template-columns:50px minmax(0,1fr)}.gl-nl-row span,.gl-nl-row em{grid-column:2;text-align:left}
+}
+@media (max-width:560px){.gl-fam-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.gl-inv-txt dl{grid-template-columns:1fr;gap:4px}.gl-inv-txt dd{margin-bottom:10px}}
+@media (prefers-reduced-motion:reduce){.gl *{transition:none!important}}
+
+/* lines accordion */
+.gl-lines{display:flex;gap:0;width:100vw;margin:clamp(36px,4vw,56px) 0 0 calc(50% - 50vw);height:clamp(380px,44vw,620px);overflow:hidden}
+.gl-lines figure{position:relative;margin:0;flex:1 1 0;background:var(--c);overflow:hidden;transition:flex-grow .9s cubic-bezier(.22,1,.36,1)}
+.gl-lines img{position:absolute;left:50%;top:50%;height:100%;width:auto;max-width:none;transform:translate(-50%,-50%) scale(1.02);transition:transform 1.2s cubic-bezier(.22,1,.36,1)}
+.gl-lines figcaption{position:absolute;left:clamp(16px,2vw,28px);bottom:clamp(16px,2vw,26px);display:flex;gap:12px;align-items:baseline;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#fff;opacity:.92}
+.gl-lines figcaption span{color:rgba(255,255,255,.6);letter-spacing:.1em}
+.gl-lines figure:hover{flex-grow:1.7}
+.gl-lines figure:hover img{transform:translate(-50%,-50%) scale(1.07)}
+/* full-bleed bands */
+.gl-band{width:100vw;margin-left:calc(50% - 50vw);margin-top:clamp(64px,8vw,120px);padding:clamp(64px,8vw,120px) 0}
+.gl-band-in{max-width:1240px;margin:0 auto;padding:0 clamp(20px,5vw,96px)}
+.gl-ocean{background:radial-gradient(120% 80% at 50% 0%,#123247 0%,#0A1C2A 45%,#050D14 100%)}
+.gl-ocean .gl-p{color:#B9C6CF}
+.gl-seq{margin-top:clamp(44px,5vw,72px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.6vw,40px);max-width:980px;margin-left:auto;margin-right:auto}
+.gl-story{margin:0;position:relative;cursor:pointer;transition:transform .9s cubic-bezier(.22,1,.36,1),opacity .9s ease,filter .9s ease;opacity:.42;filter:saturate(.7)}
+.gl-story img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:18px;box-shadow:0 40px 80px -30px rgba(0,0,0,.8),0 0 0 1px rgba(201,162,102,.18)}
+.gl-story.on{opacity:1;filter:none;transform:translateY(-14px)}
+.gl-story.on img{box-shadow:0 50px 100px -30px rgba(0,0,0,.9),0 0 0 1px rgba(201,162,102,.55)}
+.gl-bar{position:absolute;left:14px;right:14px;top:12px;height:2px;border-radius:2px;background:rgba(255,255,255,.28);overflow:hidden;z-index:2}
+.gl-bar i{display:block;height:100%;width:0;background:#fff}
+.gl-story.on .gl-bar i{animation:glFill var(--dur,5.5s) linear forwards}
+.gl-story.seen .gl-bar i{width:100%}
+@keyframes glFill{to{width:100%}}
+.gl-story figcaption{margin-top:18px;display:flex;gap:12px;align-items:baseline;justify-content:center;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--sand)}
+.gl-story figcaption b{font-weight:400;color:var(--gold);letter-spacing:.1em}
+.gl-light{background:#EEE9E2;color:#1F1C19;padding-bottom:clamp(56px,6vw,90px)}
+.gl-light .lbl{color:#8A7F72}
+.gl-light .gl-p{color:#5E574F}
+.gl-marq{margin-top:clamp(16px,2vw,32px);padding:clamp(48px,5vw,80px) 0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.gl-marq-t{display:flex;gap:clamp(14px,1.6vw,24px);width:max-content;animation:glMarq 70s linear infinite}
+.gl-marq:hover .gl-marq-t{animation-play-state:paused}
+.gl-marq figure{margin:0;width:clamp(250px,25vw,380px);flex:none;border-radius:16px;overflow:hidden;position:relative;z-index:1;box-shadow:0 30px 60px -34px rgba(60,40,20,.55);transition:transform .7s cubic-bezier(.22,1,.36,1),box-shadow .7s ease}
+.gl-marq img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;transition:transform 1.2s cubic-bezier(.22,1,.36,1)}
+.gl-marq figure:hover{transform:scale(1.22);z-index:5;box-shadow:0 60px 120px -30px rgba(40,25,10,.6),0 0 0 1px rgba(201,162,102,.4)}
+.gl-marq-t{gap:clamp(18px,2vw,32px)}
+@keyframes glMarq{to{transform:translateX(calc(-50% - clamp(9px,1vw,16px)))}}
+.gl-coda{background:linear-gradient(180deg,#14110E 0%,#1C1712 100%);margin-bottom:0}
+.gl-coda .gl-p{color:#BFB4A6}
+.gl-trio{margin:clamp(44px,5vw,72px) auto 0;max-width:980px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.6vw,40px);align-items:start}
+.gl-trio figure{margin:0}
+.gl-trio figure:nth-child(2){margin-top:clamp(28px,4vw,64px)}
+.gl-trio img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:18px;box-shadow:0 40px 80px -30px rgba(0,0,0,.85),0 0 0 1px rgba(201,162,102,.22)}
+.gl-coda-line{margin:clamp(56px,7vw,96px) 0 0;text-align:center;font-weight:300;font-size:clamp(22px,3.2vw,48px);letter-spacing:.28em;white-space:nowrap;text-transform:uppercase;color:var(--gold);padding-left:.32em}
+/* soft reveal */
+.gl-rv{opacity:0;transform:translateY(28px);transition:opacity 1.2s cubic-bezier(.22,1,.36,1),transform 1.2s cubic-bezier(.22,1,.36,1)}
+.gl-rv.in{opacity:1;transform:none}
+@media (max-width:760px){
+ .gl-lines{flex-direction:column;height:auto}
+ .gl-lines figure{height:150px;flex:none}
+ .gl-lines figure:hover{flex-grow:0}
+ .gl-lines img{height:auto;width:100%;top:50%}
+ .gl-seq,.gl-trio{grid-template-columns:1fr;max-width:340px}
+ .gl-story{opacity:1;filter:none}.gl-story.on{transform:none}
+ .gl-trio figure:nth-child(2){margin-top:0}
+ .gl-coda-line{letter-spacing:.14em;white-space:normal}
+}
+@media (prefers-reduced-motion:reduce){
+ .gl-marq-t{animation:none;flex-wrap:wrap;width:auto;justify-content:center}
+ .gl-marq figure[aria-hidden]{display:none}
+ .gl-rv{opacity:1;transform:none;transition:none}
+ .gl-story{opacity:1;filter:none}.gl-story.on .gl-bar i{animation:none;width:100%}
+}
+
+/* newsletter showcase */
+.gl-nlx{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,440px);gap:clamp(36px,6vw,96px);align-items:center;margin-top:8px}
+.gl-nlx-dl{margin:32px 0 0;display:grid;grid-template-columns:110px 1fr;border-top:1px solid var(--line)}
+.gl-nlx-dl dt,.gl-nlx-dl dd{margin:0;padding:14px 0;border-bottom:1px solid var(--line)}
+.gl-nlx-dl dt{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);padding-top:17px}
+.gl-nlx-dl dd{font-size:15px;color:#D9D9DE}
+.gl-nlx-frame{margin:0;position:relative}
+.gl-nlx-frame::before{content:"";position:absolute;inset:-12% -18%;background:radial-gradient(closest-side,rgba(30,90,120,.45),transparent 70%);filter:blur(30px);z-index:0;pointer-events:none}
+.gl-nlx-win{--h:clamp(560px,64vw,760px);position:relative;z-index:1;border-radius:20px;overflow:hidden;background:#0B1A26;box-shadow:0 70px 140px -50px rgba(30,20,10,.6),0 0 0 1px rgba(201,162,102,.45)}
+.gl-nlx-bar{display:flex;align-items:center;gap:7px;height:42px;padding:0 16px;background:#081118;border-bottom:1px solid rgba(201,162,102,.25)}
+.gl-nlx-bar i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.18)}
+.gl-nlx-bar span{margin-left:10px;font-size:11.5px;color:#9FB0BC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gl-nlx-bar b{font-weight:500;color:#E8DCC4}
+.gl-nlx-view{position:relative;height:var(--h);overflow:hidden}
+.gl-nlx-rail{position:absolute;right:6px;top:52px;bottom:10px;width:2px;border-radius:2px;background:rgba(255,255,255,.12)}
+.gl-nlx-rail i{position:absolute;left:0;right:0;top:0;height:14%;border-radius:2px;background:#D9B97A;animation:glRail 34s linear infinite}
+.gl-nlx-view img{display:block;width:100%;height:auto;animation:glNl 34s linear infinite;will-change:transform,opacity}
+.gl-nlx-win:hover img,.gl-nlx-win:hover .gl-nlx-rail i{animation-play-state:paused}
+@keyframes glNl{0%{transform:translateY(0);opacity:0}3%{opacity:1}6%{transform:translateY(0);animation-timing-function:cubic-bezier(.45,0,.55,1)}86%{transform:translateY(calc(-100% + clamp(560px,64vw,760px)));opacity:1}93%{transform:translateY(calc(-100% + clamp(560px,64vw,760px)));opacity:0}100%{transform:translateY(0);opacity:0}}
+@keyframes glRail{0%,6%{top:0}86%,100%{top:86%}}
+.gl-nlx-frame figcaption{position:relative;z-index:1;margin-top:16px;text-align:center;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--sand)}
+@media (max-width:860px){.gl-nlx{grid-template-columns:1fr}.gl-nlx-frame{max-width:380px;margin:0 auto;width:100%}}
+@media (prefers-reduced-motion:reduce){.gl-nlx-view{overflow:auto}.gl-nlx-view img,.gl-nlx-rail i{animation:none}}
+
+/* hero: full-bleed film + wave */
+.gh{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#05090D}
+.gh-vid{position:absolute;inset:0;will-change:transform}
+.gh-vid video{width:100%;height:100%;object-fit:cover;display:block}
+.gh-cue{position:absolute;left:50%;bottom:calc(clamp(90px,15vw,210px) + 24px);transform:translateX(-50%);width:clamp(40px,4vw,58px);color:#D9B97A;z-index:2;animation:ghBob 2.6s ease-in-out infinite}
+.gh-cue svg{display:block;width:100%}
+@keyframes ghBob{50%{transform:translate(-50%,8px)}}
+.gh-wave{position:relative;z-index:3;height:clamp(120px,18vw,260px);margin-top:calc(-1 * clamp(120px,18vw,260px));overflow:hidden;pointer-events:none}
+.gh-wl{position:absolute;inset:0 0 -2px 0}
+.gh-wl svg{position:absolute;left:0;bottom:0;width:200%;max-width:none;height:100%;display:block;animation:glSway 48s linear infinite}
+.gh-wl:nth-child(1) svg{animation-duration:62s;animation-direction:reverse}
+.gh-wl:nth-child(2) svg{animation-duration:44s}
+.gh-wl:nth-child(3) svg{animation-duration:70s}
+@media (prefers-reduced-motion:reduce){.gh-wl svg{animation:none}}
+.gh-title{position:relative;z-index:3}
+/* light mode after the brief */
+.gl{background:#EEE9E2;color:#1F1C19;--line:#D5CCC0;margin-top:0;padding-bottom:0}
+.gl .gl-h2{color:#1F1C19}
+.gl .gl-p{color:#5E574F}
+.gl .lbl{color:#8A7F72}
+.gl .lbl::before{background:var(--gold)}
+.gl .gl-strat p{color:#3E3A35}
+.gl .gl-strat .h b{color:#1F1C19}
+.gl .gl-strat .k{color:#A8834C}
+.gl .gl-car figcaption,.gl .gl-st-cap{color:#7A7066}
+.gl .gl-btn{border-color:#CFC5B8;color:#1F1C19;background:transparent}
+.gl .gl-inv-txt dt{color:#A8834C}
+.gl .gl-inv-txt dd{color:#3E3A35}
+.gl .gl-nlx-dl dt{color:#A8834C}
+.gl .gl-nlx-dl dd{color:#3E3A35}
+.gl .gl-nlx-frame figcaption{color:#8A7F72}
+.gl .gl-nlx-frame::before{background:radial-gradient(closest-side,rgba(201,162,102,.35),transparent 70%)}
+.gl .gl-street .gl-p{color:#5E574F}
+.gl .gl-band.gl-ocean .gl-h2,.gl .gl-band.gl-coda .gl-h2{color:#fff}
+.gl .gl-band.gl-ocean .lbl,.gl .gl-band.gl-coda .lbl{color:#BDBDC2}
+.gl .gl-band.gl-ocean .gl-p{color:#B9C6CF}
+.gl .gl-band.gl-coda .gl-p{color:#BFB4A6}
+.gl-light{background:#F7F3EE}
+.gl-light+.gl-coda{margin-top:0}
+/* film */
+.gl-film{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center;margin-top:8px}
+.gl-film-logo{mix-blend-mode:multiply}
+.gl-film-logo video{display:block;width:100%;height:auto;mix-blend-mode:multiply}
+.gl-film-card{position:relative;display:block;margin-top:32px;border-radius:14px;overflow:hidden;aspect-ratio:16/9;color:#fff;text-decoration:none;box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
+.gl-film-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.22,1,.36,1)}
+.gl-film-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,12,18,.1),rgba(5,12,18,.75))}
+.gl-film-card .pl{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;border:1px solid rgba(217,185,122,.9);display:grid;place-items:center;color:#D9B97A;z-index:1;transition:background .5s,color .5s}
+.gl-film-card .pl svg{width:24px;margin-left:3px}
+.gl-film-card .t{position:absolute;left:20px;bottom:16px;z-index:1;font-size:15px;display:flex;flex-direction:column;gap:4px}
+.gl-film-card .t small{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#D9B97A}
+.gl-film-card:hover img{transform:scale(1.05)}
+.gl-film-card:hover .pl{background:#D9B97A;color:#0B1A26}
+.gl-film-card:hover{color:#fff}
+@media (max-width:860px){.gl-film{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.gh-cue{animation:none}}
+
+/* dark to cream: a wave washing in */
+.gl-wash{position:relative;height:clamp(160px,20vw,300px);margin-top:clamp(24px,4vw,64px);overflow:hidden;pointer-events:none}
+.gl-wash-l{position:absolute;left:-40vw;width:180vw;bottom:-2px;height:100%;will-change:transform}
+.gl-wash-l svg{position:absolute;bottom:0;left:0;width:200%;max-width:none;height:100%;display:block;animation:glSway var(--sw,22s) linear infinite}
+.gl-wash .l1 svg{--sw:26s;animation-direction:reverse}
+.gl-wash .l2 svg{--sw:19s}
+.gl-wash .l3 svg{--sw:31s}
+@keyframes glSway{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.gl-wash-l svg{animation:none}.gl-wash-l{transform:none!important}}
+
+/* hero blues */
+.v2 .g3 .dots{background-color:#0E1A23!important}
+.v2 .story .row{border-top-color:#1A2833!important}
+.v2 .story>div[style*="border-top"]{border-top-color:#1A2833!important}
+.v2 .story .lbl::before,.v2 .gh-title .lbl::before{background:#D9B97A}
+.v2 .g3 .dots span:first-child{color:#D9B97A!important}
+.gl-wash path{fill:#EEE9E2}
+
+.gl-vimeo{position:relative;margin-top:clamp(40px,5vw,72px);aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#081118;box-shadow:0 60px 120px -50px rgba(40,25,10,.55),0 0 0 1px rgba(201,162,102,.35)}
+.gl-vimeo iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.gl-vimeo-cap{margin:16px 0 0;text-align:center;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#8A7F72}
+
+.gl-car2{margin-top:clamp(56px,7vw,96px)}
+.gl-h3{margin:0 0 12px;font-weight:400;font-size:clamp(22px,2vw,28px);line-height:1.25;color:#1F1C19}
+.gl-car2 .gl-car figure img{aspect-ratio:1/1;object-fit:cover}
+.gl-vimeo-fb{position:absolute;inset:0;display:grid;place-items:center;color:#D9B97A;font-size:13px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none}
+.gl-vimeo iframe{z-index:1}
+.gl-mm{background:#1C1712;box-shadow:0 0 0 100vmax #1C1712;clip-path:inset(0 -100vmax)}
+
+/* strategy: arches you dive into */
+.gl-goals{position:relative;margin-top:44px;display:flex;gap:clamp(10px,1.4vw,20px);height:clamp(440px,42vw,560px);padding-left:34px}
+.gl-depth{position:absolute;left:0;top:18px;bottom:18px;width:2px;background:linear-gradient(#C9D6DC,#0B2233);border-radius:2px}
+.gl-depth span{position:absolute;left:10px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#8A7F72;white-space:nowrap;writing-mode:vertical-rl;transform:rotate(180deg)}
+.gl-depth span:first-child{top:0}.gl-depth span:last-child{bottom:0}
+.gl-goal{position:relative;flex:1 1 0;min-width:0;cursor:pointer;border-radius:50% 50% 18px 18px / clamp(110px,11vw,160px) clamp(110px,11vw,160px) 18px 18px;border:1px solid #D5C7B2;background:#F6F1EA;padding:clamp(56px,6vw,84px) clamp(18px,2vw,30px) 28px;display:flex;flex-direction:column;gap:10px;overflow:hidden;transition:flex-grow .9s cubic-bezier(.22,1,.36,1),background .7s ease,color .7s ease,border-color .7s ease,transform .6s cubic-bezier(.22,1,.36,1);outline:none}
+.gl-goal:nth-of-type(2){--tint:#13324A}.gl-goal:nth-of-type(3){--tint:#0E2738}.gl-goal:nth-of-type(4){--tint:#081A26}
+.gl-goal:hover{transform:translateY(-6px);border-color:#C9A266}
+.gl-goal:focus-visible{box-shadow:0 0 0 3px rgba(201,162,102,.6)}
+.gl-goal.on{flex-grow:2.6;background:var(--tint);color:#fff;border-color:var(--tint)}
+.gl-goal-top{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:-28px}
+.gl-goal .n{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid #C9A266;display:grid;place-items:center;font-family:Antonio,sans-serif;font-size:18px;color:#A8834C;transition:background .6s,color .6s}
+.gl-goal.on .n{background:#C9A266;color:#081A26}
+.gl-goal .z{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#8A7F72;white-space:nowrap}
+.gl-goal.on .z{color:#D9B97A}
+.gl-goal h3{margin:14px 0 0;font-family:Antonio,sans-serif;font-weight:500;font-size:clamp(22px,2.2vw,32px);line-height:1.05;text-transform:uppercase;color:inherit}
+.gl-goal .tag{margin:0;font-size:15px;line-height:1.45;color:#6A6157}
+.gl-goal.on .tag{color:#C9D6DC}
+.gl-goal-body{margin-top:auto;display:grid;gap:18px;opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .7s cubic-bezier(.22,1,.36,1);pointer-events:none;min-width:280px}
+.gl-goal.on .gl-goal-body{opacity:1;transform:none;transition-delay:.35s}
+.gl-goal-body b{display:block;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#D9B97A;font-weight:500;margin-bottom:6px}
+.gl-goal-body p{margin:0;font-size:15px;line-height:1.55;color:#E6EDF1}
+.gl-goal-bar{position:absolute;left:0;bottom:0;height:2px;width:0;background:#C9A266}
+.gl-goal.on .gl-goal-bar{animation:glGoal 7s linear forwards}
+.gl-goals.hold .gl-goal-bar{animation:none;width:0}
+@keyframes glGoal{to{width:100%}}
+@media (max-width:860px){
+ .gl-goals{flex-direction:column;height:auto;padding-left:0}
+ .gl-depth{display:none}
+ .gl-goal{border-radius:50% 50% 18px 18px / 120px 120px 18px 18px}
+ .gl-goal-body{opacity:1;transform:none;min-width:0}
+ .gl-goal:not(.on) .gl-goal-body{display:none}
+}
+@media (prefers-reduced-motion:reduce){.gl-goal,.gl-goal-body{transition:none}.gl-goal.on .gl-goal-bar{animation:none}}
+
+.gl-wash--brown{margin-top:clamp(40px,6vw,96px)}
+.gl-wash--brown path{fill:#14110E}
+.gl-wash--brown+.gl-coda{margin-top:0}
+.gl-cta-b{box-shadow:0 0 0 100vmax #1C1712;clip-path:inset(0 -100vmax)}
+.gl-foot-b{background:#1C1712;box-shadow:0 0 0 100vmax #1C1712;clip-path:inset(0 -100vmax -100vmax -100vmax)}
+.gl-vimeo-cred{margin:8px 0 0;text-align:center;font-size:13px;color:#8A7F72}
+</style>
+<div class="gl-wash" aria-hidden="true">
+<div class="gl-wash-l l1"><svg viewBox="0 0 2880 240" preserveAspectRatio="none"><path d="M0,240 L0,127.7 L16,132.1 L32,136.1 L48,139.4 L64,142.1 L80,144.1 L96,145.4 L112,146.1 L128,146.1 L144,145.5 L160,144.5 L176,143.0 L192,141.2 L208,139.3 L224,137.4 L240,135.5 L256,133.8 L272,132.3 L288,131.2 L304,130.5 L320,130.2 L336,130.3 L352,130.8 L368,131.8 L384,133.0 L400,134.4 L416,135.9 L432,137.4 L448,138.8 L464,140.0 L480,140.8 L496,141.2 L512,141.0 L528,140.2 L544,138.8 L560,136.7 L576,134.0 L592,130.7 L608,126.7 L624,122.3 L640,117.5 L656,112.5 L672,107.3 L688,102.1 L704,97.1 L720,92.3 L736,87.9 L752,83.9 L768,80.6 L784,77.9 L800,75.9 L816,74.6 L832,73.9 L848,73.9 L864,74.5 L880,75.5 L896,77.0 L912,78.8 L928,80.7 L944,82.6 L960,84.5 L976,86.2 L992,87.7 L1008,88.8 L1024,89.5 L1040,89.8 L1056,89.7 L1072,89.2 L1088,88.2 L1104,87.0 L1120,85.6 L1136,84.1 L1152,82.6 L1168,81.2 L1184,80.0 L1200,79.2 L1216,78.8 L1232,79.0 L1248,79.8 L1264,81.2 L1280,83.3 L1296,86.0 L1312,89.3 L1328,93.3 L1344,97.7 L1360,102.5 L1376,107.5 L1392,112.7 L1408,117.9 L1424,122.9 L1440,127.7 L1456,132.1 L1472,136.1 L1488,139.4 L1504,142.1 L1520,144.1 L1536,145.4 L1552,146.1 L1568,146.1 L1584,145.5 L1600,144.5 L1616,143.0 L1632,141.2 L1648,139.3 L1664,137.4 L1680,135.5 L1696,133.8 L1712,132.3 L1728,131.2 L1744,130.5 L1760,130.2 L1776,130.3 L1792,130.8 L1808,131.8 L1824,133.0 L1840,134.4 L1856,135.9 L1872,137.4 L1888,138.8 L1904,140.0 L1920,140.8 L1936,141.2 L1952,141.0 L1968,140.2 L1984,138.8 L2000,136.7 L2016,134.0 L2032,130.7 L2048,126.7 L2064,122.3 L2080,117.5 L2096,112.5 L2112,107.3 L2128,102.1 L2144,97.1 L2160,92.3 L2176,87.9 L2192,83.9 L2208,80.6 L2224,77.9 L2240,75.9 L2256,74.6 L2272,73.9 L2288,73.9 L2304,74.5 L2320,75.5 L2336,77.0 L2352,78.8 L2368,80.7 L2384,82.6 L2400,84.5 L2416,86.2 L2432,87.7 L2448,88.8 L2464,89.5 L2480,89.8 L2496,89.7 L2512,89.2 L2528,88.2 L2544,87.0 L2560,85.6 L2576,84.1 L2592,82.6 L2608,81.2 L2624,80.0 L2640,79.2 L2656,78.8 L2672,79.0 L2688,79.8 L2704,81.2 L2720,83.3 L2736,86.0 L2752,89.3 L2768,93.3 L2784,97.7 L2800,102.5 L2816,107.5 L2832,112.7 L2848,117.9 L2864,122.9 L2880,127.7 L2880,240 Z" fill="#EEE9E2" fill-opacity=".22"/></svg></div>
+<div class="gl-wash-l l2"><svg viewBox="0 0 2880 240" preserveAspectRatio="none"><path d="M0,240 L0,158.2 L16,154.8 L32,151.6 L48,148.7 L64,146.2 L80,144.2 L96,142.7 L112,141.5 L128,140.7 L144,139.9 L160,139.2 L176,138.2 L192,137.0 L208,135.4 L224,133.3 L240,130.7 L256,127.7 L272,124.5 L288,121.0 L304,117.6 L320,114.4 L336,111.7 L352,109.7 L368,108.6 L384,108.5 L400,109.6 L416,111.8 L432,115.2 L448,119.7 L464,125.0 L480,131.0 L496,137.4 L512,144.0 L528,150.3 L544,156.2 L560,161.3 L576,165.6 L592,168.7 L608,170.7 L624,171.6 L640,171.2 L656,169.9 L672,167.8 L688,164.9 L704,161.7 L720,158.2 L736,154.8 L752,151.6 L768,148.7 L784,146.2 L800,144.2 L816,142.7 L832,141.5 L848,140.7 L864,139.9 L880,139.2 L896,138.2 L912,137.0 L928,135.4 L944,133.3 L960,130.7 L976,127.7 L992,124.5 L1008,121.0 L1024,117.6 L1040,114.4 L1056,111.7 L1072,109.7 L1088,108.6 L1104,108.5 L1120,109.6 L1136,111.8 L1152,115.2 L1168,119.7 L1184,125.0 L1200,131.0 L1216,137.4 L1232,144.0 L1248,150.3 L1264,156.2 L1280,161.3 L1296,165.6 L1312,168.7 L1328,170.7 L1344,171.6 L1360,171.2 L1376,169.9 L1392,167.8 L1408,164.9 L1424,161.7 L1440,158.2 L1456,154.8 L1472,151.6 L1488,148.7 L1504,146.2 L1520,144.2 L1536,142.7 L1552,141.5 L1568,140.7 L1584,139.9 L1600,139.2 L1616,138.2 L1632,137.0 L1648,135.4 L1664,133.3 L1680,130.7 L1696,127.7 L1712,124.5 L1728,121.0 L1744,117.6 L1760,114.4 L1776,111.7 L1792,109.7 L1808,108.6 L1824,108.5 L1840,109.6 L1856,111.8 L1872,115.2 L1888,119.7 L1904,125.0 L1920,131.0 L1936,137.4 L1952,144.0 L1968,150.3 L1984,156.2 L2000,161.3 L2016,165.6 L2032,168.7 L2048,170.7 L2064,171.6 L2080,171.2 L2096,169.9 L2112,167.8 L2128,164.9 L2144,161.7 L2160,158.2 L2176,154.8 L2192,151.6 L2208,148.7 L2224,146.2 L2240,144.2 L2256,142.7 L2272,141.5 L2288,140.7 L2304,139.9 L2320,139.2 L2336,138.2 L2352,137.0 L2368,135.4 L2384,133.3 L2400,130.7 L2416,127.7 L2432,124.5 L2448,121.0 L2464,117.6 L2480,114.4 L2496,111.7 L2512,109.7 L2528,108.6 L2544,108.5 L2560,109.6 L2576,111.8 L2592,115.2 L2608,119.7 L2624,125.0 L2640,131.0 L2656,137.4 L2672,144.0 L2688,150.3 L2704,156.2 L2720,161.3 L2736,165.6 L2752,168.7 L2768,170.7 L2784,171.6 L2800,171.2 L2816,169.9 L2832,167.8 L2848,164.9 L2864,161.7 L2880,158.2 L2880,240 Z" fill="#EEE9E2" fill-opacity=".5"/></svg></div>
+<div class="gl-wash-l l3"><svg viewBox="0 0 2880 240" preserveAspectRatio="none"><path d="M0,240 L0,168.2 L16,169.5 L32,170.7 L48,171.2 L64,171.0 L80,169.9 L96,167.9 L112,165.0 L128,161.5 L144,157.6 L160,153.7 L176,150.1 L192,147.1 L208,145.0 L224,143.9 L240,143.9 L256,144.8 L272,146.4 L288,148.6 L304,150.9 L320,153.1 L336,154.8 L352,155.8 L368,156.0 L384,155.3 L400,153.8 L416,151.8 L432,149.4 L448,147.1 L464,145.1 L480,143.7 L496,143.2 L512,143.8 L528,145.4 L544,147.9 L560,151.2 L576,154.9 L592,158.8 L608,162.5 L624,165.7 L640,168.1 L656,169.7 L672,170.3 L688,170.0 L704,169.1 L720,167.8 L736,166.5 L752,165.3 L768,164.8 L784,165.0 L800,166.1 L816,168.1 L832,171.0 L848,174.5 L864,178.4 L880,182.3 L896,185.9 L912,188.9 L928,191.0 L944,192.1 L960,192.1 L976,191.2 L992,189.6 L1008,187.4 L1024,185.1 L1040,182.9 L1056,181.2 L1072,180.2 L1088,180.0 L1104,180.7 L1120,182.2 L1136,184.2 L1152,186.6 L1168,188.9 L1184,190.9 L1200,192.3 L1216,192.8 L1232,192.2 L1248,190.6 L1264,188.1 L1280,184.8 L1296,181.1 L1312,177.2 L1328,173.5 L1344,170.3 L1360,167.9 L1376,166.3 L1392,165.7 L1408,166.0 L1424,166.9 L1440,168.2 L1456,169.5 L1472,170.7 L1488,171.2 L1504,171.0 L1520,169.9 L1536,167.9 L1552,165.0 L1568,161.5 L1584,157.6 L1600,153.7 L1616,150.1 L1632,147.1 L1648,145.0 L1664,143.9 L1680,143.9 L1696,144.8 L1712,146.4 L1728,148.6 L1744,150.9 L1760,153.1 L1776,154.8 L1792,155.8 L1808,156.0 L1824,155.3 L1840,153.8 L1856,151.8 L1872,149.4 L1888,147.1 L1904,145.1 L1920,143.7 L1936,143.2 L1952,143.8 L1968,145.4 L1984,147.9 L2000,151.2 L2016,154.9 L2032,158.8 L2048,162.5 L2064,165.7 L2080,168.1 L2096,169.7 L2112,170.3 L2128,170.0 L2144,169.1 L2160,167.8 L2176,166.5 L2192,165.3 L2208,164.8 L2224,165.0 L2240,166.1 L2256,168.1 L2272,171.0 L2288,174.5 L2304,178.4 L2320,182.3 L2336,185.9 L2352,188.9 L2368,191.0 L2384,192.1 L2400,192.1 L2416,191.2 L2432,189.6 L2448,187.4 L2464,185.1 L2480,182.9 L2496,181.2 L2512,180.2 L2528,180.0 L2544,180.7 L2560,182.2 L2576,184.2 L2592,186.6 L2608,188.9 L2624,190.9 L2640,192.3 L2656,192.8 L2672,192.2 L2688,190.6 L2704,188.1 L2720,184.8 L2736,181.1 L2752,177.2 L2768,173.5 L2784,170.3 L2800,167.9 L2816,166.3 L2832,165.7 L2848,166.0 L2864,166.9 L2880,168.2 L2880,240 Z" fill="#EEE9E2"/></svg></div>
+</div>
+<div class="gl">
+
+<section class="gl-sec gl-rv">
+<p class="lbl">01 · THE FAMILY</p>
+<h2 class="gl-h2">One arch, four lines</h2>
+<p class="gl-p">The store carries four lines: Garbarino, Collections, Interior Design and the new La Loggia concept store. They share the same double arch, and each line gets its own color, so the family reads as one even when the pieces travel separately.</p>
+</section>
+<div class="gl-lines gl-rv" role="list" aria-label="The four lines of the store">
+<figure role="listitem" style="--c:#93807B"><img src="./assets/gl-logo-garbarino.jpg" alt="Garbarino logo: a white and a brown arch on taupe" loading="lazy"><figcaption><span>01</span>Garbarino</figcaption></figure>
+<figure role="listitem" style="--c:#A1A781"><img src="./assets/gl-logo-collections.jpg" alt="Garbarino Collections logo on sage green" loading="lazy"><figcaption><span>02</span>Collections</figcaption></figure>
+<figure role="listitem" style="--c:#99A2B0"><img src="./assets/gl-logo-interior.jpg" alt="Garbarino Interior Design logo on slate blue" loading="lazy"><figcaption><span>03</span>Interior Design</figcaption></figure>
+<figure role="listitem" style="--c:#BA905A"><img src="./assets/gl-logo-laloggia.jpg" alt="Garbarino La Loggia logo on gold" loading="lazy"><figcaption><span>04</span>La Loggia</figcaption></figure>
+</div>
+
+<section class="gl-sec gl-rv">
+<p class="lbl">02 · THE OPENING FILM</p>
+<div class="gl-film">
+<div class="gl-film-logo"><video src="./assets/gl-logo-anim.mp4" poster="./assets/gl-logo-anim.jpg" autoplay muted loop playsinline preload="metadata" aria-label="The Garbarino La Loggia logo animation: the arches draw themselves and turn gold"></video></div>
+<div class="gl-film-txt">
+<h2 class="gl-h2">The arch, drawn in gold</h2>
+<p class="gl-p">I animated the La Loggia mark: one arch draws itself, the second joins it, and both settle into gold as the name appears. It closed the La Loggia opening film and then signed every piece of content in the campaign.</p>
+</div>
+</div>
+</section>
+
+<section class="pb" aria-label="The feed, organized by color">
+<div class="pb-stick">
+<div class="pb-txt">
+<p class="lbl">03 · THE FEED, BY COLOR</p>
+<h2 class="gl-h2">A feed that reads like a palette</h2>
+<p class="gl-p pb-p">Before a single post went live, every photograph went up on the board and was sorted by tone into grids of nine. Linen whites, misty blues, deep ocean indigo and gilded golds: each grid became a chapter of the profile, so anyone scrolling felt they were walking through the store, one room and one mood at a time.</p>
+<p class="pb-hint" aria-hidden="true">Scroll to sort the board</p>
+</div>
+<div class="pb-grid"><div class="pb-blk"><div class="pb-g9"><i class="pb-slot"></i><i class="pb-slot"></i><i class="pb-slot"></i><i class="pb-slot"></i><i class="pb-slot"></i><i class="pb-slot"></i><i class="pb-slot"></i><i class="pb-slot"></i><i class="pb-slot"></i></div><div class="pb-card" style="--k:0"><div class="pb-chip" style="background:#EADFCC"><div class="pb-strips"><i style="background:#F6F1E8"></i><i style="background:#D8C7AC"></i><i style="background:#B59D7B"></i></div></div><div class="pb-cap"><small>Garbarino</small><b>Linen</b><em>GRB 01</em></div></div></div><div class="pb-blk"><div class="pb-g9"><i class="pb-slot"></i><i class="pb-slot"></i><i class="pb-slot"></i><i class="pb-slot"></i><i class="pb-slot"></i><i class="pb-slot"></i><i class="pb-slot"></i><i class="pb-slot"></i><i class="pb-slot"></i></div><div class="pb-card" style="--k:1"><div class="pb-chip" style="background:#C3D0DB"><div class="pb-strips"><i style="background:#E8EDF1"></i><i style="background:#A9B8C6"></i><i style="background:#7E8FA0"></i></div></div><div class="pb-cap"><small>Garbarino</small><b>Mist</b><em>GRB 02</em></div></div></div><div class="pb-blk"><div class="pb-g9"><i class="pb-slot"></i><i class="pb-slot"></i><i class="pb-slot"></i><i class="pb-slot"></i><i class="pb-slot"></i><i class="pb-slot"></i><i class="pb-slot"></i><i class="pb-slot"></i><i class="pb-slot"></i></div><div class="pb-card" style="--k:2"><div class="pb-chip" style="background:#2E4A6E"><div class="pb-strips"><i style="background:#C7D6E6"></i><i style="background:#5D7EA5"></i><i style="background:#14263F"></i></div></div><div class="pb-cap"><small>Garbarino</small><b>Océan</b><em>GRB 03</em></div></div></div><div class="pb-blk"><div class="pb-g9"><i class="pb-slot"></i><i class="pb-slot"></i><i class="pb-slot"></i><i class="pb-slot"></i><i class="pb-slot"></i><i class="pb-slot"></i><i class="pb-slot"></i><i class="pb-slot"></i><i class="pb-slot"></i></div><div class="pb-card" style="--k:3"><div class="pb-chip" style="background:#C9A266"><div class="pb-strips"><i style="background:#EFDDB3"></i><i style="background:#9C7A3E"></i><i style="background:#2B2520"></i></div></div><div class="pb-cap"><small>Garbarino</small><b>Gold</b><em>GRB 04</em></div></div></div></div>
+<div class="pb-tiles"><figure class="pb-t" data-i="0" data-x="64.8" data-y="49.2" data-r="13.6" style="background-image:url(./assets/gl-feed-linen.jpg?v=2);background-position:0% 0%" role="img" aria-label="Orchid against a chevron oak panel"></figure><figure class="pb-t" data-i="1" data-x="65.4" data-y="45.5" data-r="2.8" style="background-image:url(./assets/gl-feed-linen.jpg?v=2);background-position:50% 0%" role="img" aria-label="Woven-grass wall behind a lacquered console"></figure><figure class="pb-t" data-i="2" data-x="52.5" data-y="45.8" data-r="4.2" style="background-image:url(./assets/gl-feed-linen.jpg?v=2);background-position:100% 0%" role="img" aria-label="Sunlit coffee table with orchids"></figure><figure class="pb-t" data-i="3" data-x="80.5" data-y="16.6" data-r="-6.3" style="background-image:url(./assets/gl-feed-linen.jpg?v=2);background-position:0% 50%" role="img" aria-label="Gold-rimmed coral porcelain, up close"></figure><figure class="pb-t" data-i="4" data-x="48.2" data-y="66.7" data-r="6.2" style="background-image:url(./assets/gl-feed-linen.jpg?v=2);background-position:50% 50%" role="img" aria-label="Linen loungers on a stone terrace"></figure><figure class="pb-t" data-i="5" data-x="45.9" data-y="78.8" data-r="14.9" style="background-image:url(./assets/gl-feed-linen.jpg?v=2);background-position:100% 50%" role="img" aria-label="Linen throw and woven leather armrest"></figure><figure class="pb-t" data-i="6" data-x="74.1" data-y="53.1" data-r="-11.0" style="background-image:url(./assets/gl-feed-linen.jpg?v=2);background-position:0% 100%" role="img" aria-label="Ink landscape over a dark oak sideboard"></figure><figure class="pb-t" data-i="7" data-x="44.7" data-y="47.0" data-r="-14.1" style="background-image:url(./assets/gl-feed-linen.jpg?v=2);background-position:50% 100%" role="img" aria-label="Numbered linen poufs on a sculpted rug"></figure><figure class="pb-t" data-i="8" data-x="52.7" data-y="26.9" data-r="-15.0" style="background-image:url(./assets/gl-feed-linen.jpg?v=2);background-position:100% 100%" role="img" aria-label="Hemingway on a herringbone throw"></figure><figure class="pb-t" data-i="9" data-x="65.3" data-y="40.8" data-r="11.0" style="background-image:url(./assets/gl-feed-mist.jpg?v=3);background-position:0% 0%" role="img" aria-label="Driftwood and a blue-grey armchair"></figure><figure class="pb-t" data-i="10" data-x="67.9" data-y="54.8" data-r="-0.0" style="background-image:url(./assets/gl-feed-mist.jpg?v=3);background-position:50% 0%" role="img" aria-label="Woven cushion and grey silk, up close"></figure><figure class="pb-t" data-i="11" data-x="74.5" data-y="42.0" data-r="-7.1" style="background-image:url(./assets/gl-feed-mist.jpg?v=3);background-position:100% 0%" role="img" aria-label="Dining room with linen wall panels"></figure><figure class="pb-t" data-i="12" data-x="89.9" data-y="79.7" data-r="10.9" style="background-image:url(./assets/gl-feed-mist.jpg?v=3);background-position:0% 50%" role="img" aria-label="Grey sofa against a block-print wall"></figure><figure class="pb-t" data-i="13" data-x="76.6" data-y="32.1" data-r="-8.7" style="background-image:url(./assets/gl-feed-mist.jpg?v=3);background-position:50% 50%" role="img" aria-label="Glass vases with dried white flowers"></figure><figure class="pb-t" data-i="14" data-x="57.3" data-y="14.9" data-r="8.5" style="background-image:url(./assets/gl-feed-mist.jpg?v=3);background-position:100% 50%" role="img" aria-label="Marbled bottle and gilded espresso cups"></figure><figure class="pb-t" data-i="15" data-x="62.4" data-y="69.3" data-r="-3.6" style="background-image:url(./assets/gl-feed-mist.jpg?v=3);background-position:0% 100%" role="img" aria-label="Sofa corner beside an iceberg print"></figure><figure class="pb-t" data-i="16" data-x="88.1" data-y="69.3" data-r="-16.0" style="background-image:url(./assets/gl-feed-mist.jpg?v=3);background-position:50% 100%" role="img" aria-label="Marble side tables with dried thistle"></figure><figure class="pb-t" data-i="17" data-x="53.6" data-y="73.7" data-r="-1.0" style="background-image:url(./assets/gl-feed-mist.jpg?v=3);background-position:100% 100%" role="img" aria-label="Pebble figure and a coral lamp"></figure><figure class="pb-t" data-i="18" data-x="89.1" data-y="37.8" data-r="-13.7" style="background-image:url(./assets/gl-feed-ocean.jpg?v=4);background-position:0% 0%" role="img" aria-label="Two ceramics against a wave wall"></figure><figure class="pb-t" data-i="19" data-x="73.0" data-y="64.5" data-r="-7.4" style="background-image:url(./assets/gl-feed-ocean.jpg?v=4);background-position:50% 0%" role="img" aria-label="Grey sideboard over an indigo rug"></figure><figure class="pb-t" data-i="20" data-x="48.0" data-y="33.3" data-r="14.9" style="background-image:url(./assets/gl-feed-ocean.jpg?v=4);background-position:100% 0%" role="img" aria-label="We are committed to preserve the ocean"></figure><figure class="pb-t" data-i="21" data-x="78.9" data-y="18.3" data-r="-8.1" style="background-image:url(./assets/gl-feed-ocean.jpg?v=4);background-position:0% 50%" role="img" aria-label="Blue coral and gold-glazed vases"></figure><figure class="pb-t" data-i="22" data-x="48.6" data-y="14.2" data-r="9.5" style="background-image:url(./assets/gl-feed-ocean.jpg?v=4);background-position:50% 50%" role="img" aria-label="Océan guest: Florian Gruet, photographer"></figure><figure class="pb-t" data-i="23" data-x="52.2" data-y="49.2" data-r="-1.7" style="background-image:url(./assets/gl-feed-ocean.jpg?v=4);background-position:100% 50%" role="img" aria-label="Black ceramics with gold cuts"></figure><figure class="pb-t" data-i="24" data-x="52.8" data-y="61.2" data-r="-11.8" style="background-image:url(./assets/gl-feed-ocean.jpg?v=4);background-position:0% 100%" role="img" aria-label="Glass vases in ink and smoke"></figure><figure class="pb-t" data-i="25" data-x="73.6" data-y="18.2" data-r="-2.5" style="background-image:url(./assets/gl-feed-ocean.jpg?v=4);background-position:50% 100%" role="img" aria-label="Océan guests: Guillaume Nery and Greg Lecoeur"></figure><figure class="pb-t" data-i="26" data-x="53.8" data-y="28.9" data-r="15.1" style="background-image:url(./assets/gl-feed-ocean.jpg?v=4);background-position:100% 100%" role="img" aria-label="Black table over a striped wool rug"></figure><figure class="pb-t" data-i="27" data-x="81.0" data-y="31.3" data-r="12.3" style="background-image:url(./assets/gl-feed-gilt.jpg?v=5);background-position:0% 0%" role="img" aria-label="Gold-leaf cabinet with a ring lamp"></figure><figure class="pb-t" data-i="28" data-x="53.7" data-y="37.6" data-r="11.3" style="background-image:url(./assets/gl-feed-gilt.jpg?v=5);background-position:50% 0%" role="img" aria-label="Folding screen in faded gold"></figure><figure class="pb-t" data-i="29" data-x="73.5" data-y="17.0" data-r="15.7" style="background-image:url(./assets/gl-feed-gilt.jpg?v=5);background-position:100% 0%" role="img" aria-label="Gold-leaf tray between leather and shagreen"></figure><figure class="pb-t" data-i="30" data-x="53.8" data-y="28.1" data-r="8.7" style="background-image:url(./assets/gl-feed-gilt.jpg?v=5);background-position:0% 50%" role="img" aria-label="Amber glass lamp on marble"></figure><figure class="pb-t" data-i="31" data-x="59.1" data-y="30.7" data-r="-13.7" style="background-image:url(./assets/gl-feed-gilt.jpg?v=5);background-position:50% 50%" role="img" aria-label="Lacquer box painted in gold"></figure><figure class="pb-t" data-i="32" data-x="48.1" data-y="50.8" data-r="-8.2" style="background-image:url(./assets/gl-feed-gilt.jpg?v=5);background-position:100% 50%" role="img" aria-label="Hunting screen over a walnut chest"></figure><figure class="pb-t" data-i="33" data-x="71.7" data-y="36.0" data-r="-1.5" style="background-image:url(./assets/gl-feed-gilt.jpg?v=5);background-position:0% 100%" role="img" aria-label="Walnut clock and a ring of light"></figure><figure class="pb-t" data-i="34" data-x="88.1" data-y="43.9" data-r="2.4" style="background-image:url(./assets/gl-feed-gilt.jpg?v=5);background-position:50% 100%" role="img" aria-label="Navy velvet armchair under a koi screen"></figure><figure class="pb-t" data-i="35" data-x="83.9" data-y="22.8" data-r="-11.1" style="background-image:url(./assets/gl-feed-gilt.jpg?v=5);background-position:100% 100%" role="img" aria-label="Leather and brass abacus sculpture"></figure></div>
+</div>
+</section>
+
+<div class="gl-band gl-light gl-rv">
+<div class="gl-band-in">
+<p class="lbl">04 · INTERIOR DESIGN</p>
+<h2 class="gl-h2">Your vision, our mission</h2>
+<p class="gl-p">For Garbarino Interior Design, the stories traded the ocean for daylight: finished homes across the Riviera, one line in spaced capitals, and the showroom address as a quiet signature on every frame.</p>
+</div>
+<div class="gl-marq" aria-label="Garbarino Interior Design Instagram stories"><div class="gl-marq-t"><figure><img src="./assets/gl-id-vision.jpg" alt="Garbarino Interior Design story. Your vision, our mission: a rooftop terrace with a reflecting pool" loading="lazy"></figure><figure><img src="./assets/gl-id-thoughtful.jpg" alt="Garbarino Interior Design story. Thoughtful design for modern living: orchids against a carved wood wall" loading="lazy"></figure><figure><img src="./assets/gl-id-dream.jpg" alt="Garbarino Interior Design story. Design your dream home today: a terrace above Monaco at dusk" loading="lazy"></figure><figure><img src="./assets/gl-id-exquisite.jpg" alt="Garbarino Interior Design story. Exquisite interiors tailor-made for you: a sunlit dining room" loading="lazy"></figure><figure><img src="./assets/gl-id-masterpiece.jpg" alt="Garbarino Interior Design story. Make your home your own masterpiece: a Japanese screen above a white cabinet" loading="lazy"></figure><figure><img src="./assets/gl-id-radiant.jpg" alt="Garbarino Interior Design story. Radiant interiors for the French Riviera: a designer choosing fabrics" loading="lazy"></figure><figure><img src="./assets/gl-id-team.jpg" alt="Garbarino Interior Design story. Radiant interiors for the French Riviera: the Garbarino team in the showroom" loading="lazy"></figure><figure aria-hidden="true"><img src="./assets/gl-id-vision.jpg" alt="" loading="lazy"></figure><figure aria-hidden="true"><img src="./assets/gl-id-thoughtful.jpg" alt="" loading="lazy"></figure><figure aria-hidden="true"><img src="./assets/gl-id-dream.jpg" alt="" loading="lazy"></figure><figure aria-hidden="true"><img src="./assets/gl-id-exquisite.jpg" alt="" loading="lazy"></figure><figure aria-hidden="true"><img src="./assets/gl-id-masterpiece.jpg" alt="" loading="lazy"></figure><figure aria-hidden="true"><img src="./assets/gl-id-radiant.jpg" alt="" loading="lazy"></figure><figure aria-hidden="true"><img src="./assets/gl-id-team.jpg" alt="" loading="lazy"></figure></div></div>
+<div class="gl-band-in"><div class="gl-vimeo"><a class="gl-vimeo-fb" href="https://vimeo.com/530223377" target="_blank" rel="noopener">Watch the opening film on Vimeo ↗</a><iframe src="https://player.vimeo.com/video/530223377?h=cb62b9122f&amp;title=0&amp;byline=0&amp;portrait=0&amp;dnt=1&amp;color=C9A266" title="La Loggia by Garbarino, opening film" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe></div>
+<p class="gl-vimeo-cap">La Loggia by Garbarino · the opening film</p><p class="gl-vimeo-cred">Film credits: David Garbarino, Andrea Garbarino and Laurent Larosa</p>
+</div>
+</div>
+
+
+<section class="gl-sec">
+<p class="lbl">05 · THE CAROUSEL</p>
+<h2 class="gl-h2">Meet our guests</h2>
+<p class="gl-p">The launch carousel opened on the exhibition and then gave each guest a frame of their own: artists, a photographer, two freedivers, a knitwear label and a bookshop, all bound by the ocean. Night water for the artists, daylight water for the makers, and the same gold type throughout.</p>
+<div class="gl-car-wrap">
+<div class="gl-nav"><button class="gl-btn gl-prev" type="button" aria-label="Previous slides">←</button><button class="gl-btn gl-next" type="button" aria-label="Next slides">→</button></div>
+<div class="gl-car" tabindex="0" aria-label="Océan launch carousel">
+<figure><img src="./assets/gl-car-01.jpg" alt="Océan, 15.04 to 15.07: an exclusive selection of artwork, furniture, decorative objects, photography, literary works, floral arrangements and ready-to-wear" loading="lazy"><figcaption>01 · The exhibition</figcaption></figure>
+<figure><img src="./assets/gl-car-02.jpg" alt="Nicolas Lefebvre, artist, showcasing his tribal art, revalorizing waste from the ocean" loading="lazy"><figcaption>02 · Nicolas Lefebvre, artist</figcaption></figure>
+<figure><img src="./assets/gl-car-03.jpg" alt="Jérémy Gobé, artist, committed to the protection of the coral reef" loading="lazy"><figcaption>03 · Jérémy Gobé, artist</figcaption></figure>
+<figure><img src="./assets/gl-car-04.jpg" alt="Greg Lecoeur and Guillaume Nery, narrating their Antarctica expedition and photography book" loading="lazy"><figcaption>04 · Greg Lecoeur &amp; Guillaume Nery</figcaption></figure>
+<figure><img src="./assets/gl-car-05.jpg" alt="Florian Gruet, photographer, showcasing photo prints of water in the Mediterranean" loading="lazy"><figcaption>05 · Florian Gruet, photographer</figcaption></figure>
+<figure><img src="./assets/gl-car-06.jpg" alt="Giannotti, ready-to-wear, eco-responsible fine knits made from plant fibers" loading="lazy"><figcaption>06 · Giannotti, ready-to-wear</figcaption></figure>
+<figure><img src="./assets/gl-car-07.jpg" alt="Librairie Masséna, editions, a selection of books on the ocean theme" loading="lazy"><figcaption>07 · Librairie Masséna, editions</figcaption></figure>
+<figure><img src="./assets/gl-car-08.jpg" alt="And more to come: Monday to Saturday, 10am to 7pm, 40 Boulevard des Moulins, Monaco" loading="lazy"><figcaption>08 · And more to come</figcaption></figure>
+</div>
+</div>
+<div class="gl-car2">
+<h3 class="gl-h3">One guest, one carousel</h3>
+<p class="gl-p">Each guest then got a carousel of their own. Jérémy Gobé’s opened on his knitted installation, told his story in two lines of gold, and closed with the invitation to visit.</p>
+<div class="gl-car-wrap">
+<div class="gl-nav"><button class="gl-btn gl-prev" type="button" aria-label="Previous slides">←</button><button class="gl-btn gl-next" type="button" aria-label="Next slides">→</button></div>
+<div class="gl-car" tabindex="0" aria-label="Jérémy Gobé guest carousel"><figure><img src="./assets/gl-jg-01.jpg" alt="Ocean, 15.04 to 15.07: join us to discover Jérémy Gobé, visual artist, standing in his knitted installation" loading="lazy"><figcaption>01</figcaption></figure><figure><img src="./assets/gl-jg-02.jpg" alt="Jérémy Gobé creates meaningful beauty based on the living beings of the ocean, art inviting to reconnect with nature" loading="lazy"><figcaption>02</figcaption></figure><figure><img src="./assets/gl-jg-03.jpg" alt="A red coral sculpture by Jérémy Gobé on a round mirror" loading="lazy"><figcaption>03</figcaption></figure><figure><img src="./assets/gl-jg-04.jpg" alt="With Corail Artefact he creates an art-science-education project with a mission: saving the coral reefs" loading="lazy"><figcaption>04</figcaption></figure><figure><img src="./assets/gl-jg-05.jpg" alt="A sea urchin shell resting on hand-knitted coral lace" loading="lazy"><figcaption>05</figcaption></figure><figure><img src="./assets/gl-jg-06.jpg" alt="Visit our exhibition Ocean, 15.04 to 15.07, Monday to Saturday 10am to 7pm, 40 Boulevard des Moulins, Monaco" loading="lazy"><figcaption>06</figcaption></figure></div>
+</div>
+</div>
+</section>
+
+
+<div class="gl-band gl-ocean gl-rv">
+<div class="gl-band-in">
+<p class="lbl">06 · THE OCÉAN STORIES</p>
+<h2 class="gl-h2">Three frames, one promise</h2>
+<p class="gl-p">The Océan stories ran in three beats: why the house cares, when to come, and where the money goes. Penguins gliding through deep water, gold type, and the Prince Albert II of Monaco Foundation signing the frames.</p>
+<div class="gl-seq" data-seq>
+<figure class="gl-story on"><div class="gl-bar"><i></i></div><img src="./assets/gl-st-commit.jpg" alt="Story: Garbarino La Loggia, we are committed to preserve the ocean, in support of the Prince Albert II of Monaco Foundation" loading="lazy"><figcaption><b>I</b>The promise</figcaption></figure>
+<figure class="gl-story"><div class="gl-bar"><i></i></div><img src="./assets/gl-st-visit.jpg" alt="Story: visit our showroom, 15.04 to 15.07, Monday to Saturday 10am to 7pm, 40 Boulevard des Moulins, Monaco" loading="lazy"><figcaption><b>II</b>The invitation</figcaption></figure>
+<figure class="gl-story"><div class="gl-bar"><i></i></div><img src="./assets/gl-st-donate.jpg" alt="Story: we will donate 5% of the exhibition profits to the conservation of marine life, on a selection of artwork, photography, literary works and ready-to-wear" loading="lazy"><figcaption><b>III</b>The pledge</figcaption></figure>
+</div>
+</div>
+</div>
+
+<section class="gl-sec gl-rv">
+<p class="lbl">07 · THE NEWSLETTERS</p>
+<div class="gl-nlx">
+<div class="gl-nlx-txt">
+<h2 class="gl-h2">Newsletters you scroll like a magazine</h2>
+<p class="gl-p">We sent a couple of these highly visual newsletters: one long, immersive scroll per guest, in French and English, so clients met the people behind the pieces before coming in.</p>
+<p class="gl-p" style="margin-top:16px">Issue #3 introduced Jérémy Gobé and Corail Artefact, his art, science and education project to save coral reefs. The same ocean, gold arch and OCEAN wordmark open every issue, then the guest’s own work takes over the screen.</p>
+<dl class="gl-nlx-dl"><dt>Issue</dt><dd>La Loggia #3 · Jérémy Gobé</dd><dt>Languages</dt><dd>French and English</dd><dt>Format</dt><dd>One guest, one long visual story</dd></dl>
+</div>
+<figure class="gl-nlx-frame"><div class="gl-nlx-win"><div class="gl-nlx-bar"><i></i><i></i><i></i><span><b>Garbarino La Loggia</b> · Découvrez en exclusivité Jérémy Gobé</span></div><div class="gl-nlx-view"><img src="./assets/gl-nl-03.jpg" alt="Newsletter La Loggia #3: the Océan header with the gold Garbarino La Loggia arch, an exclusive introduction to artist Jérémy Gobé, his giant knitted coral installation, the Corail Artefact project and the showroom details" loading="lazy"></div><div class="gl-nlx-rail" aria-hidden="true"><i></i></div></div><figcaption>Newsletter La Loggia #3 · FR · hover to pause</figcaption></figure>
+</div>
+</section>
+
+<section class="gl-sec">
+<div class="gl-street-h"><p class="lbl" style="justify-content:center;text-align:center">08 · ON THE STREET</p>
+<h2 class="gl-h2">From the feed to the Carré d’Or</h2>
+<p class="gl-p">The campaign left the phone too: the Océan ad ran on a Clear Channel screen in the Carré d’Or, a few streets from the showroom, alongside promo ads on Facebook, Instagram and LinkedIn.</p>
+</div>
+<div class="gl-street">
+<div class="v"><video src="./assets/garbarino-carre-dor.mp4" poster="./assets/garbarino-carre-dor.jpg" autoplay muted loop playsinline preload="metadata" aria-label="The Océan exhibition ad playing on a street screen in the Carré d’Or, Monaco"></video><div class="gl-tune" aria-label="Adjust framing"><label>Zoom <input type="range" min="1" max="2.2" step="0.01" data-k="s"></label><div class="row"><code data-out></code><span><button type="button" data-reset>Reset</button> <button type="button" data-copy>Copy values</button> <button type="button" data-done>Done</button></span></div><small style="opacity:.7">Drag the video to reposition it.</small></div></div>
+</div>
+
+</section>
+
+<div class="gl-wash gl-wash--brown" aria-hidden="true">
+<div class="gl-wash-l l1"><svg viewBox="0 0 2880 240" preserveAspectRatio="none"><path d="M0,240 L0,127.7 L16,132.1 L32,136.1 L48,139.4 L64,142.1 L80,144.1 L96,145.4 L112,146.1 L128,146.1 L144,145.5 L160,144.5 L176,143.0 L192,141.2 L208,139.3 L224,137.4 L240,135.5 L256,133.8 L272,132.3 L288,131.2 L304,130.5 L320,130.2 L336,130.3 L352,130.8 L368,131.8 L384,133.0 L400,134.4 L416,135.9 L432,137.4 L448,138.8 L464,140.0 L480,140.8 L496,141.2 L512,141.0 L528,140.2 L544,138.8 L560,136.7 L576,134.0 L592,130.7 L608,126.7 L624,122.3 L640,117.5 L656,112.5 L672,107.3 L688,102.1 L704,97.1 L720,92.3 L736,87.9 L752,83.9 L768,80.6 L784,77.9 L800,75.9 L816,74.6 L832,73.9 L848,73.9 L864,74.5 L880,75.5 L896,77.0 L912,78.8 L928,80.7 L944,82.6 L960,84.5 L976,86.2 L992,87.7 L1008,88.8 L1024,89.5 L1040,89.8 L1056,89.7 L1072,89.2 L1088,88.2 L1104,87.0 L1120,85.6 L1136,84.1 L1152,82.6 L1168,81.2 L1184,80.0 L1200,79.2 L1216,78.8 L1232,79.0 L1248,79.8 L1264,81.2 L1280,83.3 L1296,86.0 L1312,89.3 L1328,93.3 L1344,97.7 L1360,102.5 L1376,107.5 L1392,112.7 L1408,117.9 L1424,122.9 L1440,127.7 L1456,132.1 L1472,136.1 L1488,139.4 L1504,142.1 L1520,144.1 L1536,145.4 L1552,146.1 L1568,146.1 L1584,145.5 L1600,144.5 L1616,143.0 L1632,141.2 L1648,139.3 L1664,137.4 L1680,135.5 L1696,133.8 L1712,132.3 L1728,131.2 L1744,130.5 L1760,130.2 L1776,130.3 L1792,130.8 L1808,131.8 L1824,133.0 L1840,134.4 L1856,135.9 L1872,137.4 L1888,138.8 L1904,140.0 L1920,140.8 L1936,141.2 L1952,141.0 L1968,140.2 L1984,138.8 L2000,136.7 L2016,134.0 L2032,130.7 L2048,126.7 L2064,122.3 L2080,117.5 L2096,112.5 L2112,107.3 L2128,102.1 L2144,97.1 L2160,92.3 L2176,87.9 L2192,83.9 L2208,80.6 L2224,77.9 L2240,75.9 L2256,74.6 L2272,73.9 L2288,73.9 L2304,74.5 L2320,75.5 L2336,77.0 L2352,78.8 L2368,80.7 L2384,82.6 L2400,84.5 L2416,86.2 L2432,87.7 L2448,88.8 L2464,89.5 L2480,89.8 L2496,89.7 L2512,89.2 L2528,88.2 L2544,87.0 L2560,85.6 L2576,84.1 L2592,82.6 L2608,81.2 L2624,80.0 L2640,79.2 L2656,78.8 L2672,79.0 L2688,79.8 L2704,81.2 L2720,83.3 L2736,86.0 L2752,89.3 L2768,93.3 L2784,97.7 L2800,102.5 L2816,107.5 L2832,112.7 L2848,117.9 L2864,122.9 L2880,127.7 L2880,240 Z" fill="#14110E" fill-opacity=".22"/></svg></div>
+<div class="gl-wash-l l2"><svg viewBox="0 0 2880 240" preserveAspectRatio="none"><path d="M0,240 L0,158.2 L16,154.8 L32,151.6 L48,148.7 L64,146.2 L80,144.2 L96,142.7 L112,141.5 L128,140.7 L144,139.9 L160,139.2 L176,138.2 L192,137.0 L208,135.4 L224,133.3 L240,130.7 L256,127.7 L272,124.5 L288,121.0 L304,117.6 L320,114.4 L336,111.7 L352,109.7 L368,108.6 L384,108.5 L400,109.6 L416,111.8 L432,115.2 L448,119.7 L464,125.0 L480,131.0 L496,137.4 L512,144.0 L528,150.3 L544,156.2 L560,161.3 L576,165.6 L592,168.7 L608,170.7 L624,171.6 L640,171.2 L656,169.9 L672,167.8 L688,164.9 L704,161.7 L720,158.2 L736,154.8 L752,151.6 L768,148.7 L784,146.2 L800,144.2 L816,142.7 L832,141.5 L848,140.7 L864,139.9 L880,139.2 L896,138.2 L912,137.0 L928,135.4 L944,133.3 L960,130.7 L976,127.7 L992,124.5 L1008,121.0 L1024,117.6 L1040,114.4 L1056,111.7 L1072,109.7 L1088,108.6 L1104,108.5 L1120,109.6 L1136,111.8 L1152,115.2 L1168,119.7 L1184,125.0 L1200,131.0 L1216,137.4 L1232,144.0 L1248,150.3 L1264,156.2 L1280,161.3 L1296,165.6 L1312,168.7 L1328,170.7 L1344,171.6 L1360,171.2 L1376,169.9 L1392,167.8 L1408,164.9 L1424,161.7 L1440,158.2 L1456,154.8 L1472,151.6 L1488,148.7 L1504,146.2 L1520,144.2 L1536,142.7 L1552,141.5 L1568,140.7 L1584,139.9 L1600,139.2 L1616,138.2 L1632,137.0 L1648,135.4 L1664,133.3 L1680,130.7 L1696,127.7 L1712,124.5 L1728,121.0 L1744,117.6 L1760,114.4 L1776,111.7 L1792,109.7 L1808,108.6 L1824,108.5 L1840,109.6 L1856,111.8 L1872,115.2 L1888,119.7 L1904,125.0 L1920,131.0 L1936,137.4 L1952,144.0 L1968,150.3 L1984,156.2 L2000,161.3 L2016,165.6 L2032,168.7 L2048,170.7 L2064,171.6 L2080,171.2 L2096,169.9 L2112,167.8 L2128,164.9 L2144,161.7 L2160,158.2 L2176,154.8 L2192,151.6 L2208,148.7 L2224,146.2 L2240,144.2 L2256,142.7 L2272,141.5 L2288,140.7 L2304,139.9 L2320,139.2 L2336,138.2 L2352,137.0 L2368,135.4 L2384,133.3 L2400,130.7 L2416,127.7 L2432,124.5 L2448,121.0 L2464,117.6 L2480,114.4 L2496,111.7 L2512,109.7 L2528,108.6 L2544,108.5 L2560,109.6 L2576,111.8 L2592,115.2 L2608,119.7 L2624,125.0 L2640,131.0 L2656,137.4 L2672,144.0 L2688,150.3 L2704,156.2 L2720,161.3 L2736,165.6 L2752,168.7 L2768,170.7 L2784,171.6 L2800,171.2 L2816,169.9 L2832,167.8 L2848,164.9 L2864,161.7 L2880,158.2 L2880,240 Z" fill="#14110E" fill-opacity=".5"/></svg></div>
+<div class="gl-wash-l l3"><svg viewBox="0 0 2880 240" preserveAspectRatio="none"><path d="M0,240 L0,168.2 L16,169.5 L32,170.7 L48,171.2 L64,171.0 L80,169.9 L96,167.9 L112,165.0 L128,161.5 L144,157.6 L160,153.7 L176,150.1 L192,147.1 L208,145.0 L224,143.9 L240,143.9 L256,144.8 L272,146.4 L288,148.6 L304,150.9 L320,153.1 L336,154.8 L352,155.8 L368,156.0 L384,155.3 L400,153.8 L416,151.8 L432,149.4 L448,147.1 L464,145.1 L480,143.7 L496,143.2 L512,143.8 L528,145.4 L544,147.9 L560,151.2 L576,154.9 L592,158.8 L608,162.5 L624,165.7 L640,168.1 L656,169.7 L672,170.3 L688,170.0 L704,169.1 L720,167.8 L736,166.5 L752,165.3 L768,164.8 L784,165.0 L800,166.1 L816,168.1 L832,171.0 L848,174.5 L864,178.4 L880,182.3 L896,185.9 L912,188.9 L928,191.0 L944,192.1 L960,192.1 L976,191.2 L992,189.6 L1008,187.4 L1024,185.1 L1040,182.9 L1056,181.2 L1072,180.2 L1088,180.0 L1104,180.7 L1120,182.2 L1136,184.2 L1152,186.6 L1168,188.9 L1184,190.9 L1200,192.3 L1216,192.8 L1232,192.2 L1248,190.6 L1264,188.1 L1280,184.8 L1296,181.1 L1312,177.2 L1328,173.5 L1344,170.3 L1360,167.9 L1376,166.3 L1392,165.7 L1408,166.0 L1424,166.9 L1440,168.2 L1456,169.5 L1472,170.7 L1488,171.2 L1504,171.0 L1520,169.9 L1536,167.9 L1552,165.0 L1568,161.5 L1584,157.6 L1600,153.7 L1616,150.1 L1632,147.1 L1648,145.0 L1664,143.9 L1680,143.9 L1696,144.8 L1712,146.4 L1728,148.6 L1744,150.9 L1760,153.1 L1776,154.8 L1792,155.8 L1808,156.0 L1824,155.3 L1840,153.8 L1856,151.8 L1872,149.4 L1888,147.1 L1904,145.1 L1920,143.7 L1936,143.2 L1952,143.8 L1968,145.4 L1984,147.9 L2000,151.2 L2016,154.9 L2032,158.8 L2048,162.5 L2064,165.7 L2080,168.1 L2096,169.7 L2112,170.3 L2128,170.0 L2144,169.1 L2160,167.8 L2176,166.5 L2192,165.3 L2208,164.8 L2224,165.0 L2240,166.1 L2256,168.1 L2272,171.0 L2288,174.5 L2304,178.4 L2320,182.3 L2336,185.9 L2352,188.9 L2368,191.0 L2384,192.1 L2400,192.1 L2416,191.2 L2432,189.6 L2448,187.4 L2464,185.1 L2480,182.9 L2496,181.2 L2512,180.2 L2528,180.0 L2544,180.7 L2560,182.2 L2576,184.2 L2592,186.6 L2608,188.9 L2624,190.9 L2640,192.3 L2656,192.8 L2672,192.2 L2688,190.6 L2704,188.1 L2720,184.8 L2736,181.1 L2752,177.2 L2768,173.5 L2784,170.3 L2800,167.9 L2816,166.3 L2832,165.7 L2848,166.0 L2864,166.9 L2880,168.2 L2880,240 Z" fill="#14110E"/></svg></div>
+</div>
+<div class="gl-band gl-coda gl-rv">
+<div class="gl-band-in">
+<p class="lbl">09 · THE LAST STORIES</p>
+<h2 class="gl-h2">When the tide went out</h2>
+<p class="gl-p">The exhibition closed on 15 July 2021. The last stories thanked the artists, photographers and designers, the visitors and shoppers, and the ocean that brought everyone together, and promised a new design destination for the fall.</p>
+<div class="gl-trio">
+<figure><img src="./assets/gl-st-thanks.jpg" alt="Story: we want to thank the incredibly talented group of artists, photographers, designers" loading="lazy"></figure>
+<figure><img src="./assets/gl-st-visitors.jpg" alt="Story: and of course all of our visitors and shoppers who came to our exposition, joined by our love for the ocean, in support of the Prince Albert II of Monaco Foundation" loading="lazy"></figure>
+<figure><img src="./assets/gl-st-fall.jpg" alt="Story: see you again this fall for a new design destination, over a painted screen of koi and wisteria" loading="lazy"></figure>
+</div>
+</div>
+</div>
+
+</div>
+<script>
+(function(){
+ if(window.__glBound)return;window.__glBound=1;
+ document.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('.gl-prev,.gl-next');
+  if(b){var c=b.closest('.gl-car-wrap').querySelector('.gl-car');var f=c.querySelector('figure');var w=f?f.getBoundingClientRect().width+16:300;c.scrollBy({left:b.classList.contains('gl-next')?w:-w,behavior:'smooth'});return}
+  var o=e.target.closest&&e.target.closest('.gl-opt');
+  if(o){var ph=o.closest('.gl-ph');var q=ph.querySelector('[data-a="yes"]');ph.querySelectorAll('.gl-opt').forEach(function(x){var on=q?x===q:x===o;x.classList.toggle('on',on);x.classList.toggle('off',!on)});
+   ph.classList.add('done')}
+ });
+ document.addEventListener('keydown',function(e){var c=document.activeElement;if(!c||!c.classList||!c.classList.contains('gl-car'))return;var f=c.querySelector('figure');var w=f?f.getBoundingClientRect().width+16:300;if(e.key==='ArrowRight'){c.scrollBy({left:w,behavior:'smooth'});e.preventDefault()}if(e.key==='ArrowLeft'){c.scrollBy({left:-w,behavior:'smooth'});e.preventDefault()}});
+})();
+</script>
+
+
+<script>
+(function(){
+ if(window.__glFx)return;window.__glFx=1;
+ function rvTick(all){document.querySelectorAll('.gl-rv:not(.in)').forEach(function(el){if(all||el.getBoundingClientRect().top<innerHeight*0.92)el.classList.add('in')})}
+ setInterval(function(){rvTick(false)},250);addEventListener('scroll',function(){rvTick(false)},{passive:true});
+ setTimeout(function(){rvTick(true)},6000);
+ var cur=0,t;
+ function show(n){var seq=document.querySelector('[data-seq]');if(!seq)return;var st=[].slice.call(seq.querySelectorAll('.gl-story'));cur=(n+st.length)%st.length;st.forEach(function(x,i){x.classList.toggle('on',i===cur);x.classList.toggle('seen',i<cur);var b=x.querySelector('.gl-bar i');if(b){b.style.animation='none';b.offsetWidth;b.style.animation=''}});clearTimeout(t);t=setTimeout(function(){show(cur+1)},5500)}
+ document.addEventListener('click',function(e){var f=e.target.closest&&e.target.closest('[data-seq] .gl-story');if(f)show([].indexOf.call(f.parentNode.children,f))});
+ show(0);
+})();
+</script>
+
+<script>
+(function(){
+ if(window.__ghPar)return;window.__ghPar=1;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ var raf=0;function f(){raf=0;var v=document.querySelector('.gh-vid');if(!v)return;var y=scrollY;if(y<innerHeight*1.3){v.style.transform='translate3d(0,'+(y*0.45)+'px,0) scale('+(1+y*0.00012)+')'}}
+ addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(f)},{passive:true});f();
+ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.gh-cue');if(!a)return;e.preventDefault();var t=document.getElementById('gl-start');if(t)scrollTo({top:t.getBoundingClientRect().top+scrollY-40,behavior:'smooth'})});
+})();
+</script>
+
+<script>
+(function(){
+ if(window.__glWash)return;window.__glWash=1;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ var raf=0;function f(){raf=0;document.querySelectorAll('.gl-wash').forEach(one)}
+ function one(w){var r=w.getBoundingClientRect(),h=innerHeight;
+  var p=Math.min(1,Math.max(0,(h-r.top)/(h*0.9)));var e=1-Math.pow(1-p,3);
+  var L=w.querySelectorAll('.gl-wash-l');var sp=[[.9,12],[.65,20],[.4,30]];
+  L.forEach(function(l,i){l.style.transform='translate3d('+(-(1-e)*sp[i][1])+'vw,'+((1-e)*sp[i][0]*100)+'%,0)'});}
+ addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(f)},{passive:true});addEventListener('resize',f);f();
+})();
+</script>
+
+<script>
+(function(){
+ if(window.__glGoals)return;window.__glGoals=1;
+ var t,held=false;
+ function set(i,user){var w=document.querySelector('.gl-goals');if(!w)return;var g=w.querySelectorAll('.gl-goal');i=(i+g.length)%g.length;
+  g.forEach(function(x,k){x.classList.toggle('on',k===i);x.setAttribute('aria-selected',k===i?'true':'false');var b=x.querySelector('.gl-goal-bar');if(b){b.style.animation='none';b.offsetWidth;b.style.animation=''}});
+  clearTimeout(t);if(user){held=true;w.classList.add('hold')}if(!held)t=setTimeout(function(){set(i+1)},7000)}
+ document.addEventListener('click',function(e){var x=e.target.closest&&e.target.closest('.gl-goal');if(x)set(+x.dataset.i,true)});
+ document.addEventListener('keydown',function(e){var x=document.activeElement;if(!x||!x.classList||!x.classList.contains('gl-goal'))return;
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();set(+x.dataset.i,true)}
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();var n=(+x.dataset.i+(e.key==='ArrowRight'?1:-1)+3)%3;set(n,true);var y=document.querySelector('.gl-goal[data-i="'+n+'"]');y&&y.focus()}});
+ var started=false;function go(){if(started)return;var w=document.querySelector('.gl-goals');if(!w)return;var r=w.getBoundingClientRect();if(r.top<innerHeight*.8&&r.bottom>0){started=true;set(0)}}
+ addEventListener('scroll',go,{passive:true});setInterval(go,500);
+})();
+</script>
+
+<script>
+(function(){
+ if(window.__glTune)return;window.__glTune=1;
+ var K='glStreetFrame',D={s:1.18,tx:0,ty:0};
+ function load(){try{return Object.assign({},D,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){return Object.assign({},D)}}
+ function save(v){try{localStorage.setItem(K,JSON.stringify(v))}catch(e){}}
+ function apply(box,v){var vid=box.querySelector('video');vid.style.setProperty('--s',v.s);vid.style.setProperty('--tx',v.tx+'%');vid.style.setProperty('--ty',v.ty+'%');
+  var r=box.querySelector('[data-k="s"]');if(r)r.value=v.s;var o=box.querySelector('[data-out]');if(o)o.textContent='zoom '+(+v.s).toFixed(2)+' · x '+v.tx.toFixed(1)+'% · y '+v.ty.toFixed(1)+'%'}
+ function box(){return document.querySelector('.gl-street .v')}
+ var st=load(),drag=null;
+ function init(){var b=box();if(!b)return setTimeout(init,400);apply(b,st)}init();
+ document.addEventListener('dblclick',function(e){var b=e.target.closest&&e.target.closest('.gl-street .v');if(!b||e.target.closest('.gl-tune'))return;b.classList.toggle('tuning');apply(b,st)});
+ document.addEventListener('input',function(e){var r=e.target.closest&&e.target.closest('.gl-tune [data-k="s"]');if(!r)return;st.s=+r.value;save(st);apply(box(),st)});
+ document.addEventListener('click',function(e){var b=box();if(!b||!e.target.closest)return;
+  if(e.target.closest('.gl-tune [data-reset]')){st=Object.assign({},D);save(st);apply(b,st)}
+  if(e.target.closest('.gl-tune [data-done]')){b.classList.remove('tuning')}
+  if(e.target.closest('.gl-tune [data-copy]')){var t='Carré d’Or video framing: '+b.querySelector('[data-out]').textContent;try{navigator.clipboard.writeText(t);e.target.textContent='Copied'}catch(x){var c=b.querySelector('[data-out]');var rg=document.createRange();rg.selectNodeContents(c);var sl=getSelection();sl.removeAllRanges();sl.addRange(rg)}setTimeout(function(){e.target.textContent='Copy values'},1500)}});
+ document.addEventListener('pointerdown',function(e){var b=e.target.closest&&e.target.closest('.gl-street .v.tuning');if(!b||e.target.closest('.gl-tune'))return;e.preventDefault();var r=b.getBoundingClientRect();drag={x:e.clientX,y:e.clientY,tx:st.tx,ty:st.ty,w:r.width,h:r.height}});
+ document.addEventListener('pointermove',function(e){if(!drag)return;st.tx=Math.max(-40,Math.min(40,drag.tx+(e.clientX-drag.x)/drag.w*100));st.ty=Math.max(-40,Math.min(40,drag.ty+(e.clientY-drag.y)/drag.h*100));apply(box(),st)});
+ document.addEventListener('pointerup',function(){if(drag){drag=null;save(st)}});
+})();
+</script>
+<section class="gl-mm" style="max-width: 1240px; margin: 0 auto; padding: 72px clamp(20px, 5vw, 96px) 110px">
+<div class="mm-wrap"><div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 48px"><div><p class="lbl" style="margin-bottom: 18px">More missions</p>
+<p style="margin: 0; font-size: clamp(26px, 2.8vw, 40px); line-height: 1.25">Where to next?</p></div><div class="mm-nav"><button class="mm-btn mm-prev" type="button" aria-label="Previous projects">←</button><button class="mm-btn mm-next" type="button" aria-label="More projects">→</button></div></div>
+<div class="mm-track"><a class="card" href="bettermile.html" style="text-decoration: none; display: flex; flex-direction: column; gap: 16px"><div class="media" style="aspect-ratio: 4 / 5; border-radius: 8px; overflow: hidden; background: #252528"><span class="tile wt-art t-bm" style="--c:#151C6E"><span class="bm-bg" aria-hidden="true"></span><video src="./assets/bettermile-hero-b.mp4" poster="./assets/bettermile-hero-b-poster.jpg" autoPlay muted loop playsInline preload="metadata" aria-label="Bettermile"></video></span><span class="arr" aria-hidden="true">↗</span></div><div style="display: flex; flex-direction: column; gap: 6px"><strong style="font-weight: 500; font-size: 20px">Bettermile</strong><span style="font-size: 15px; line-height: 1.45; color: #A9A9AF">Making the last mile better</span></div></a><a class="card" href="la-guajira-enciende.html" style="text-decoration: none; display: flex; flex-direction: column; gap: 16px"><div class="media" style="aspect-ratio: 4 / 5; border-radius: 8px; overflow: hidden; background: #252528"><span class="tile wt-art t-lg" style="--c:#15143A"><span class="lg3" role="img" aria-label="La Guajira Enciende characters: the sun, the heart and the robot"><span class="lg3-s s1"><i class="lg3-c"><svg viewBox="0 0 300 300"><defs><linearGradient id="lgR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFA640"/><stop offset=".55" stop-color="#FFB24D"/><stop offset="1" stop-color="#FFD58A"/></linearGradient><radialGradient id="lgF" cx="50%" cy="30%" r="75%"><stop offset="0" stop-color="#FFF3D4"/><stop offset=".55" stop-color="#FCD99A"/><stop offset="1" stop-color="#F2B866"/></radialGradient></defs><circle cx="150" cy="150" r="150" fill="url(#lgR)"/><circle cx="150" cy="150" r="127" fill="#13123A"/><circle cx="150" cy="150" r="111" fill="url(#lgF)"/><ellipse class="sun-eye" cx="114" cy="122" rx="13" ry="18" fill="#5A2A0C"/><ellipse class="sun-eye" cx="186" cy="122" rx="13" ry="18" fill="#5A2A0C"/><ellipse class="sun-cheek" cx="96" cy="160" rx="21" ry="12" fill="#F59A86" opacity=".85"/><ellipse class="sun-cheek" cx="204" cy="160" rx="21" ry="12" fill="#F59A86" opacity=".85"/><path class="sun-smile" d="M113 156 Q150 200 187 156" fill="none" stroke="#5A2A0C" stroke-width="11" stroke-linecap="round"/></svg></i></span><span class="lg3-s s2"><i class="lg3-c"><svg viewBox="0 0 24 22"><defs><radialGradient id="lgH" cx=".38" cy=".3" r=".75"><stop offset="0" stop-color="#ffd0d7"/><stop offset=".45" stop-color="#ff8f9f"/><stop offset="1" stop-color="#ff5d72"/></radialGradient></defs><path fill="url(#lgH)" d="M12 21.4l-1.5-1.3C5.4 15.4 2 12.3 2 8.5 2 5.4 4.4 3 7.5 3c1.7 0 3.4.8 4.5 2.1C13.1 3.8 14.8 3 16.5 3 19.6 3 22 5.4 22 8.5c0 3.8-3.4 6.9-8.5 11.5L12 21.4z"/></svg></i></span><span class="lg3-s s3"><i class="lg3-c"><svg viewBox="-10 -10 92 104"><defs><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a1f5c"/><stop offset="1" stop-color="#17123a"/></linearGradient><radialGradient id="lgE"><stop offset=".3" stop-color="#f2fffe"/><stop offset=".45" stop-color="#3fe0d0"/></radialGradient></defs><rect x="34.5" y="4" width="3" height="16" rx="1.5" fill="#bda4ff"/><circle cx="36" cy="4" r="6" fill="url(#lgE)"/><rect x="1.5" y="17.5" width="69" height="53" rx="17" fill="url(#lgB)" stroke="#bda4ff" stroke-width="3"/><circle cx="20" cy="38" r="7" fill="url(#lgE)"/><circle cx="52" cy="38" r="7" fill="url(#lgE)"/><rect x="26" y="52" width="20" height="3" rx="1.5" fill="#7fe0d8"/></svg></i></span></span></span><span class="arr" aria-hidden="true">↗</span></div><div style="display: flex; flex-direction: column; gap: 6px"><strong style="font-weight: 500; font-size: 20px">La Guajira Enciende</strong><span style="font-size: 15px; line-height: 1.45; color: #A9A9AF">Energy literacy and a digital classroom for Wayúu communities</span></div></a><a class="card" href="crealytics.html" style="text-decoration: none; display: flex; flex-direction: column; gap: 16px"><div class="media" style="aspect-ratio: 4 / 5; border-radius: 8px; overflow: hidden; background: #252528"><span class="tile wt-art t-cr" style="--c:#23A8AF"><svg class="cr-tile" viewBox="0 0 482 634" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Crealytics: a performance line climbs and the yellow arrow rides it to the top"><rect width="482" height="634" fill="#23A8AF"/><line x1="40" x2="442" y1="170" y2="170" stroke="#ffffff" stroke-opacity=".18" stroke-width="2"/><line x1="40" x2="442" y1="280" y2="280" stroke="#ffffff" stroke-opacity=".18" stroke-width="2"/><line x1="40" x2="442" y1="390" y2="390" stroke="#ffffff" stroke-opacity=".18" stroke-width="2"/><line x1="40" x2="442" y1="500" y2="500" stroke="#ffffff" stroke-opacity=".18" stroke-width="2"/><rect x="70" y="470" width="34" height="90" rx="8" fill="#ffffff" fill-opacity=".14"/><rect x="140" y="440" width="34" height="120" rx="8" fill="#ffffff" fill-opacity=".14"/><rect x="210" y="420" width="34" height="140" rx="8" fill="#ffffff" fill-opacity=".14"/><rect x="280" y="380" width="34" height="180" rx="8" fill="#ffffff" fill-opacity=".14"/><rect x="350" y="300" width="34" height="260" rx="8" fill="#ffffff" fill-opacity=".14"/><rect x="420" y="230" width="34" height="330" rx="8" fill="#ffffff" fill-opacity=".14"/><path d="M60 500 C 120 490, 150 430, 200 440 S 270 470, 300 380 S 360 300, 410 170" fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="10" stroke-linecap="round"/><path d="M60 500 C 120 490, 150 430, 200 440 S 270 470, 300 380 S 360 300, 410 170" fill="none" stroke="#FFFEE8" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"><animate attributeName="stroke-dashoffset" values="100;0;0" keyTimes="0;.7;1" dur="5s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.82;.95;1" dur="5s" repeatCount="indefinite"/></path><g><animateMotion dur="5s" repeatCount="indefinite" rotate="auto" keyPoints="0;1;1" keyTimes="0;.7;1" calcMode="linear" path="M60 500 C 120 490, 150 430, 200 440 S 270 470, 300 380 S 360 300, 410 170"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.06;.8;.9;1" dur="5s" repeatCount="indefinite"/><circle r="40" fill="#FCB711" stroke="#23A8AF" stroke-width="7"/><path d="M-8 -16 L8 0 L-8 16" fill="none" stroke="#FFFEE8" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></g><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.62;.7;.9;.97" dur="5s" repeatCount="indefinite"/><rect x="318" y="82" width="124" height="56" rx="28" fill="#FCB711"/><text x="380" y="119" text-anchor="middle" font-family="DM Sans,Arial,sans-serif" font-size="28" font-weight="700" fill="#1d1d1f">5×</text></g></svg></span><span class="arr" aria-hidden="true">↗</span></div><div style="display: flex; flex-direction: column; gap: 6px"><strong style="font-weight: 500; font-size: 20px">Crealytics</strong><span style="font-size: 15px; line-height: 1.45; color: #A9A9AF">Setting the retail media agenda</span></div></a><a class="card" href="pentaleap.html" style="text-decoration: none; display: flex; flex-direction: column; gap: 16px"><div class="media" style="aspect-ratio: 4 / 5; border-radius: 8px; overflow: hidden; background: #252528"><span class="tile wt-art t-pl" style="--c:#1B1428"><span class="pl-tile" role="img" aria-label="Pentaleap logo on red, a fine line tracing a pentagon around it"><i class="pl-mark"></i><i class="pl-sheen"></i><i class="pl-word"></i></span></span><span class="arr" aria-hidden="true">↗</span></div><div style="display: flex; flex-direction: column; gap: 6px"><strong style="font-weight: 500; font-size: 20px">Pentaleap</strong><span style="font-size: 15px; line-height: 1.45; color: #A9A9AF">A quantum leap for retail media: a brand built from zero</span></div></a><a class="card" href="blacklane.html" style="text-decoration: none; display: flex; flex-direction: column; gap: 16px"><div class="media" style="aspect-ratio: 4 / 5; border-radius: 8px; overflow: hidden; background: #252528"><span class="tile wt-art t-bl" style="--c:#2d2b38"><span class="bl-tile" role="img" aria-label="Blacklane PASS: a plane crosses a sunset sky"><i class="bl-glow"></i><i class="bl-plane"><svg viewBox="0 0 24 24" fill="#fff"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></i><img class="bl-logo" src="./assets/blacklane-logo-white.png" alt=""><b class="bl-pass">PASS</b></span></span><span class="arr" aria-hidden="true">↗</span></div><div style="display: flex; flex-direction: column; gap: 6px"><strong style="font-weight: 500; font-size: 20px">Blacklane</strong><span style="font-size: 15px; line-height: 1.45; color: #A9A9AF">Stay in airplane mode for longer</span></div></a><a class="card" href="insuring-digital-nomads.html" style="text-decoration: none; display: flex; flex-direction: column; gap: 16px"><div class="media" style="aspect-ratio: 4 / 5; border-radius: 8px; overflow: hidden; background: #252528"><span class="tile wt-art t-er" style="--c:#282D4B"><span class="er-tile" role="img" aria-label="ERGO Nomad: the logo with a spinning globe, looping"><video src="./assets/ergo-nomad-logo-loop.mp4?v=3" poster="./assets/ergo-nomad-logo-loop.jpg?v=3" autoPlay muted loop playsInline preload="metadata"></video></span></span><span class="arr" aria-hidden="true">↗</span></div><div style="display: flex; flex-direction: column; gap: 6px"><strong style="font-weight: 500; font-size: 20px">ERGO</strong><span style="font-size: 15px; line-height: 1.45; color: #A9A9AF">A research-led go-to-market for digital nomads</span></div></a><a class="card" href="celia.html" style="text-decoration: none; display: flex; flex-direction: column; gap: 16px"><div class="media" style="aspect-ratio: 4 / 5; border-radius: 8px; overflow: hidden; background: #252528"><video class="ph" src="./assets/celia-thumb.mp4" poster="./assets/celia-thumb.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Celia" style="width:100%;height:100%;object-fit:cover;display:block"></video><span class="arr" aria-hidden="true">↗</span></div><div style="display: flex; flex-direction: column; gap: 6px"><strong style="font-weight: 500; font-size: 20px">Celia</strong><span style="font-size: 15px; line-height: 1.45; color: #A9A9AF">Concept project: coffee packaging for a new generation</span></div></a><a class="card" href="del-costat.html" style="text-decoration: none; display: flex; flex-direction: column; gap: 16px"><div class="media" style="aspect-ratio: 4 / 5; border-radius: 8px; overflow: hidden; background: #252528"><video class="ph" src="./assets/dc-thumb.mp4" poster="./assets/dc-thumb.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Del Costat" style="width:100%;height:100%;object-fit:cover;display:block"></video><span class="arr" aria-hidden="true">↗</span></div><div style="display: flex; flex-direction: column; gap: 6px"><strong style="font-weight: 500; font-size: 20px">Del Costat</strong><span style="font-size: 15px; line-height: 1.45; color: #A9A9AF">Concept project: branding for a tapas bar in Barcelona</span></div></a><a class="card" href="sostenme.html" style="text-decoration: none; display: flex; flex-direction: column; gap: 16px"><div class="media" style="aspect-ratio: 4 / 5; border-radius: 8px; overflow: hidden; background: #252528"><video class="ph" src="./assets/sm-thumb.mp4?v=2" poster="./assets/sm-thumb.jpg?v=2" autoplay muted loop playsinline preload="metadata" aria-label="SosténME" style="width:100%;height:100%;object-fit:cover;display:block"></video><span class="arr" aria-hidden="true">↗</span></div><div style="display: flex; flex-direction: column; gap: 6px"><strong style="font-weight: 500; font-size: 20px">SosténME</strong><span style="font-size: 15px; line-height: 1.45; color: #A9A9AF">Concept project: an exhibition about everything you didn’t know about the bra</span></div></a><a class="card" href="nothing-like-doing-nothing.html" style="text-decoration: none; display: flex; flex-direction: column; gap: 16px"><div class="media" style="aspect-ratio: 4 / 5; border-radius: 8px; overflow: hidden; background: #252528"><video class="ph" src="./assets/nd-thumb.mp4?v=3" poster="./assets/nd-thumb.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Nothing like doing nothing" style="width:100%;height:100%;object-fit:cover;display:block"></video><span class="arr" aria-hidden="true">↗</span></div><div style="display: flex; flex-direction: column; gap: 6px"><strong style="font-weight: 500; font-size: 20px">Nothing like doing nothing</strong><span style="font-size: 15px; line-height: 1.45; color: #A9A9AF">Bachelor thesis: a pop-up trench that gave students permission to rest</span></div></a><a class="card" href="hombre-pieza.html" style="text-decoration: none; display: flex; flex-direction: column; gap: 16px"><div class="media" style="aspect-ratio: 4 / 5; border-radius: 8px; overflow: hidden; background: #252528"><img class="ph" src="./assets/work-hombre-pieza.webp" alt="Hombre/Pieza" loading="lazy"><span class="arr" aria-hidden="true">↗</span></div><div style="display: flex; flex-direction: column; gap: 6px"><strong style="font-weight: 500; font-size: 20px">Hombre/Pieza</strong><span style="font-size: 15px; line-height: 1.45; color: #A9A9AF">A book on the stories techno spaces borrow to transform us</span></div></a></div></div></section>
+<section class="grad gl-cta-b" aria-label="Let's talk" style="margin: 0 16px; border-radius: 8px; min-height: 360px; padding: 56px 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 18px">
+<h2 style="margin: 0; font-family: Antonio, sans-serif; font-weight: 500; font-size: clamp(52px, 6vw, 92px); line-height: 0.95; text-transform: uppercase">Ready for take-off?</h2>
+<p style="margin: 0; font-size: 18px; color: rgba(255,255,255,0.88)">Let’s talk.</p>
+<a class="pill" href="mailto:julianareveize@gmail.com" style="display: inline-flex; padding: 16px 30px; border-radius: 999px; background: rgba(255,255,255,0.14); text-decoration: none; font-size: 13px; font-weight: 700; letter-spacing: 1px; margin-top: 14px"><span class="roll"><span>GET IN TOUCH ↗</span><span>GET IN TOUCH ↗</span></span></a>
+</section>
+<footer class="gl-foot-b" style="max-width: 1240px; margin: 0 auto; padding: 72px clamp(20px, 5vw, 96px) 40px; display: flex; flex-direction: column; gap: 56px">
+<div class="fcols" style="display: flex; justify-content: space-between; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 18px"><a href="index.html" aria-label="Juliana Reveiz home" style="display: inline-flex; align-self: flex-start"><img src="./assets/logo-juliana-reveiz.svg" alt="Juliana Reveiz" style="height: 40px; width: auto; align-self: flex-start"></a><span style="font-size: 14px; line-height: 1.6; color: #A9A9AF">Based in Berlin<br>Open to interesting remote missions worldwide</span></div>
+<div style="display: flex; gap: 72px; font-size: 14px">
+<div style="display: flex; flex-direction: column; gap: 12px"><span style="color: #BDBDC2">Pages</span><a href="work.html" style="text-decoration: none; color: #A9A9AF">Work</a><a href="career.html" style="text-decoration: none; color: #A9A9AF">About</a><a href="bonus.html" style="text-decoration: none; color: #A9A9AF">Bonus</a><a href="contact.html" style="text-decoration: none; color: #A9A9AF">Let’s talk</a></div>
+<div class="ft-social" style="display: flex; gap: 12px; align-items: flex-start"><a href="https://www.linkedin.com/in/julianareveiz/" aria-label="LinkedIn" style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #3A3A40; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7V21h-4z"></path></svg></a><a href="mailto:julianareveize@gmail.com" aria-label="Email" style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #3A3A40; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3.5 6.5 8.5 6.5 8.5-6.5"></path></svg></a></div>
+</div>
+</div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding-top: 24px; border-top: 1px solid #3A3A40; font-size: 13px; color: #77777F"><span>© 2027 Juliana Reveiz</span><a href="#" style="text-decoration: none; color: #77777F">Back to top ↑</a></div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5120}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+<script>(function(){var n=0,i=setInterval(function(){var vs=document.querySelectorAll("video[autoplay]");if(vs.length){vs.forEach(function(v){v.muted=true;v.setAttribute("muted","");v.setAttribute("playsinline","");var p=v.play();if(p&&p.catch)p.catch(function(){})});clearInterval(i)}if(++n>40)clearInterval(i)},100)})();</script>
+<style>.ft-social a{transition:background .3s ease,border-color .3s ease,transform .3s ease}.ft-social a:hover{background:#2A2A30;border-color:#A8DCFF!important;transform:translateY(-2px)}</style>
+<style>
+.mm-wrap{position:relative}
+.mm-nav{display:flex;gap:10px}
+.mm-btn{width:48px;height:48px;border-radius:50%;border:1px solid #3A3A40;background:transparent;color:#FFFFFF;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .3s ease,border-color .3s ease,opacity .3s ease}
+.mm-btn:hover{background:#2A2A30;border-color:#A8DCFF}
+.mm-btn:disabled{opacity:.3;cursor:default;background:transparent;border-color:#3A3A40}
+.mm-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 44px) / 3);gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:10px 0 8px}
+.mm-track::-webkit-scrollbar{display:none}
+.mm-track>.card{scroll-snap-align:start}
+.mm-track>.card strong{font-size:18px!important}
+@media (max-width:900px){.mm-track{grid-auto-columns:calc((100% - 22px) / 2)}}
+@media (max-width:560px){.mm-track{grid-auto-columns:82%}}
+</style>
+<script>(function(){
+function upd(tr){var w=tr.closest('.mm-wrap');var p=w.querySelector('.mm-prev'),n=w.querySelector('.mm-next');p.disabled=tr.scrollLeft<4;n.disabled=tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.mm-btn');if(!b)return;var tr=b.closest('.mm-wrap').querySelector('.mm-track');var c=tr.querySelector('.card');var step=c?c.getBoundingClientRect().width+22:tr.clientWidth;tr.scrollBy({left:b.classList.contains('mm-next')?step:-step,behavior:'smooth'})});
+document.addEventListener('scroll',function(e){var t=e.target;if(t&&t.classList&&t.classList.contains('mm-track'))upd(t)},true);
+var n=0,i=setInterval(function(){var trs=document.querySelectorAll('.mm-track');if(trs.length){trs.forEach(upd);clearInterval(i)}if(++n>60)clearInterval(i)},100);
+})();</script>
+<style id="h1-2lines">h1,h1 span{white-space:nowrap}@media (max-width:860px){h1:not(.lgh-title){font-size:clamp(26px,7.4vw,40px)!important}}</style><script>(function(){function fit(){var h=document.querySelector('h1');if(!h||h.classList.contains('h-title'))return;if(h.dataset.fs0===undefined)h.dataset.fs0=h.style.getPropertyValue('font-size')+'|'+h.style.getPropertyPriority('font-size');var o=h.dataset.fs0.split('|');if(o[0])h.style.setProperty('font-size',o[0],o[1]);else h.style.removeProperty('font-size');var cs=parseFloat(getComputedStyle(h).fontSize),n=0;while(h.scrollWidth>h.clientWidth+1&&n<40){cs*=.96;h.style.setProperty('font-size',cs+'px','important');n++}}
+addEventListener('load',fit);addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);setTimeout(fit,600);setTimeout(fit,2000)})();</script>
+
+<style id="mm-tilecss">.t-bm .bm-bg{position:absolute;inset:-10%;background:radial-gradient(34% 46% at 68% 18%,rgba(108,104,214,.95),rgba(108,104,214,0) 100%),radial-gradient(30% 42% at 30% 98%,rgba(66,150,170,.9),rgba(66,150,170,0) 100%),radial-gradient(45% 60% at 50% 55%,rgba(52,64,190,.85),rgba(52,64,190,0) 100%),linear-gradient(120deg,#070A2E 0%,#151C6E 38%,#2A2E9A 62%,#11155A 100%);animation:bmdrift 16s ease-in-out infinite alternate}/* La Guajira tile: the sun, the heart and the robot take turns, each on its own gradient */
+.lg3{position:absolute;inset:0;overflow:hidden;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}.lg3-s{position:absolute;inset:0;display:grid;place-items:center;opacity:0;animation:lg3Show 9s ease-in-out infinite}.lg3{background:linear-gradient(180deg,#232A5A 0%,#1A1F47 55%,#151938 100%)}.lg3::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(1.3px 1.3px at 14% 22%,#fff 60%,transparent),radial-gradient(1px 1px at 82% 16%,#fff 60%,transparent),radial-gradient(1.4px 1.4px at 74% 78%,#fff 60%,transparent),radial-gradient(1px 1px at 22% 84%,#fff 60%,transparent),radial-gradient(1px 1px at 90% 52%,#fff 60%,transparent);opacity:.6}.lg3-s{--g:255,194,75}.lg3-s::before{content:'';position:absolute;left:50%;top:50%;width:62%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:1.5px solid rgba(var(--g),.45)}.lg3-s.s1{--g:255,194,75;background:radial-gradient(95% 70% at 50% 0%,rgba(var(--g),.62),transparent 80%),radial-gradient(70% 50% at 50% 50%,rgba(var(--g),.42),transparent 75%),radial-gradient(90% 55% at 50% 105%,rgba(var(--g),.34),transparent 80%)}.lg3-s.s2{--g:255,93,114;background:radial-gradient(95% 70% at 50% 0%,rgba(var(--g),.62),transparent 80%),radial-gradient(70% 50% at 50% 50%,rgba(var(--g),.42),transparent 75%),radial-gradient(90% 55% at 50% 105%,rgba(var(--g),.34),transparent 80%);animation-delay:3s}.lg3-s.s3{--g:169,139,255;background:radial-gradient(95% 70% at 50% 0%,rgba(var(--g),.62),transparent 80%),radial-gradient(70% 50% at 50% 50%,rgba(var(--g),.42),transparent 75%),radial-gradient(90% 55% at 50% 105%,rgba(var(--g),.34),transparent 80%);animation-delay:6s}.lg3-c{display:block;width:40%;filter:drop-shadow(0 0 26px rgba(var(--g),.55));animation:lg3Pop 9s ease-in-out infinite}.lg3-s.s2 .lg3-c{width:34%;animation-delay:3s}.lg3-s.s3 .lg3-c{width:36%;animation-delay:6s}.lg3-c svg{width:100%;height:auto;display:block}.lg3-s.s1{animation-delay:0s}.tile:hover .lg3{transform:scale(1.05)}@media (prefers-reduced-motion:reduce){.lg3-s,.lg3-c{animation:none!important}.lg3-s.s1{opacity:1}}/* the sun reacts like on the website: a double blink, rosy cheeks and a bigger grin */
+.lg3 .sun-eye,.lg3 .sun-smile,.lg3 .sun-cheek{transform-box:fill-box;transform-origin:center}.lg3 .sun-eye{animation:sunBlink 9s ease-in-out infinite}.lg3 .sun-smile{animation:sunGrin 9s ease-in-out infinite}.lg3 .sun-cheek{animation:sunBlush 9s ease-in-out infinite}.lg3-s.s1 .lg3-c svg{animation:sunWiggle 9s ease-in-out infinite;transform-origin:50% 60%}@media (prefers-reduced-motion:reduce){.lg3 .sun-eye,.lg3 .sun-smile,.lg3 .sun-cheek,.lg3-s.s1 .lg3-c svg{animation:none}}/* Pentaleap tile: sleek and still; red field, the logo never moves, a fine line slowly traces a pentagon around it and a soft sheen passes */
+.pl-tile{position:absolute;inset:0;overflow:hidden;background:conic-gradient(from 200deg at 50% 46%,#18233A 0deg,#3A4566 60deg,#7A4A6C 130deg,#B2414E 185deg,#E8332A 230deg,#A73A44 290deg,#18233A 360deg)}.pl-tile::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 45% at 50% 46%,transparent 40%,rgba(12,10,24,.35));pointer-events:none}.pl-mark{animation:plTurn 9s cubic-bezier(.65,0,.35,1) infinite;transform-origin:50% 54%;position:absolute;left:33%;right:33%;top:41%;aspect-ratio:362/344;translate:0 -50%;background:url(./assets/pl-logo-mark.png) center/contain no-repeat;filter:drop-shadow(0 18px 34px rgba(10,8,22,.55))}.pl-sheen{position:absolute;inset:-20%;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.16) 50%,transparent 58%);transform:translateX(-70%);animation:plSheen 9s ease-in-out infinite;pointer-events:none}.pl-word{position:absolute;z-index:1;left:27%;right:27%;top:61%;height:7%;background:url(./assets/pl-logo-word.png) center/contain no-repeat}@media (prefers-reduced-motion:reduce){.pl-mark{animation:none}.pl-sheen{display:none}}/* Crealytics tile: a performance line draws itself and the yellow arrow rides it up to a 5× result */
+.tile .cr-tile{position:absolute;inset:0;width:100%;height:100%;display:block}/* ERGO tile: the logo big and whole, a plane circling the globe on a dotted route */
+.er-tile{position:absolute;inset:0;overflow:hidden;background:#FFC32F}.er-tile::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(80% 40% at 50% 0%,rgba(255,255,255,.12),transparent 75%),radial-gradient(85% 40% at 50% 100%,rgba(120,100,70,.08),transparent 75%)}.tile .er-tile video{position:absolute;left:-8%;top:50%;width:116%;height:auto;transform:translateY(-50%);object-fit:fill;-webkit-mask-image:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent)}.tile:hover .er-tile video{transform:translateY(-50%) scale(1.04)}/* Blacklane tile: sunset sky, a plane drifts across, the horizon glow breathes */
+.bl-tile{position:absolute;inset:0;overflow:hidden;background:linear-gradient(180deg,#0D0D11 0%,#151419 20%,#18181E 30%,#352A32 40%,#574143 50%,#856558 60%,#92725B 65%,#825E55 70%,#643D4E 80%,#37232A 90%,#22181F 100%);transition:transform 1.2s cubic-bezier(.16,1,.3,1)}.bl-glow{position:absolute;left:-20%;right:-20%;top:52%;height:26%;background:radial-gradient(50% 50% at 50% 50%,rgba(255,214,170,.26),transparent 70%)}.bl-plane{position:absolute;top:21%;left:0;width:7%;aspect-ratio:1;transform:rotate(90deg);animation:blFly 11s linear infinite}.bl-plane svg{width:100%;height:100%;display:block;filter:drop-shadow(0 0 6px rgba(255,255,255,.5))}.bl-plane::after{content:'';position:absolute;left:50%;top:100%;width:2px;height:520%;margin-left:-1px;background:linear-gradient(180deg,rgba(255,255,255,.55),transparent)}.bl-logo{position:absolute!important;left:50%;top:45%;width:80%!important;height:auto!important;transform:translate(-50%,-50%)!important;object-fit:contain!important;transition:none!important}.bl-pass{position:absolute;left:0;right:0;top:51.5%;padding-left:.9em;text-align:center;font:500 clamp(10px,1vw,15px)/1 Montserrat,sans-serif;letter-spacing:.9em;color:rgba(255,255,255,.8)}.bl-tag{position:absolute;left:0;right:0;bottom:3.5%;text-align:center;font:500 clamp(6px,.6vw,9px)/1 Montserrat,sans-serif;letter-spacing:.35em;color:rgba(255,255,255,.7)}@media (prefers-reduced-motion:reduce){.bl-tile *{animation:none!important}.bl-plane{left:46%;top:21%}}.tile.t-bm video{position:relative;object-fit:cover;transform:scale(.62);mix-blend-mode:screen}.tile.t-bm:hover video{transform:scale(.68)}@keyframes bmdrift{to{transform:translate3d(-3%,2%,0) scale(1.06)}}@keyframes lg3Show{0%{opacity:0}6%,30%{opacity:1}36%,100%{opacity:0}}@keyframes lg3Pop{0%{transform:scale(.7) translateY(8%)}8%{transform:scale(1.04)}14%,30%{transform:scale(1)}36%,100%{transform:scale(.9)}}@keyframes sunBlink{0%,11%,13.5%,15%,17.5%,100%{transform:scaleY(1)}12.2%,16.3%{transform:scaleY(.08)}}@keyframes sunGrin{0%,8%,30%,100%{transform:scale(1)}14%,24%{transform:scale(1.18,1.35)}}@keyframes sunBlush{0%,8%,30%,100%{opacity:.85;transform:scale(1)}14%,24%{opacity:1;transform:scale(1.2)}}@keyframes sunWiggle{0%,9%,27%,100%{transform:rotate(0)}12%{transform:rotate(-6deg)}16%{transform:rotate(5deg)}20%{transform:rotate(-3deg)}23%{transform:rotate(0)}}@keyframes plTurn{0%,48%{transform:rotate(0)}76%,100%{transform:rotate(360deg)}}@keyframes plSheen{0%,50%{transform:translateX(-70%)}72%,100%{transform:translateX(70%)}}@keyframes blFly{from{left:-10%;top:24%}to{left:105%;top:16%}}.mm-track .media .wt-art.tile{position:absolute!important;inset:0;width:100%;height:100%;aspect-ratio:auto;display:block;overflow:hidden;background:var(--c)}
+.mm-track .media .wt-art img,.mm-track .media .wt-art video{width:100%;height:100%;object-fit:cover;display:block}
+.mm-track .media .arr{z-index:3}
+</style>
+<style id="gl-street-c">.gl-street-h{text-align:center}.gl-street-h .gl-h2,.gl-street-h .gl-p{margin-left:auto;margin-right:auto}.gl-street{grid-template-columns:minmax(0,640px)!important;justify-content:center}.gl-street .v{width:100%}</style>
+<style id="gl-feed">
+.pb{position:relative;width:100vw;margin-left:calc(50% - 50vw);height:300vh;background:#EEE9E2;color:#1F1C19;--ts:min(140px,calc((100vh - 200px)/6.3),6.2vw);--g:3px}
+.pb-stick{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;grid-template-columns:minmax(0,540px) minmax(0,1fr);align-items:center;gap:clamp(32px,4vw,72px);max-width:none;margin:0;padding:84px clamp(20px,3.4vw,56px) 32px;box-sizing:border-box}
+.pb-stick::before{display:none;content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 75% 40%,rgba(255,255,255,.75),transparent 70%),radial-gradient(40% 40% at 10% 90%,rgba(220,206,186,.35),transparent 70%);pointer-events:none}
+.pb-txt{position:relative;z-index:3;max-width:540px}
+.pb .gl-h2{color:#1F1C19}.pb .gl-p{color:#5A534B}
+.pb-hint{margin:28px 0 0;font:500 11px 'DM Sans',sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#B8955A;transition:opacity .6s}
+.pb.done .pb-hint{opacity:0}
+.pb-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(2,auto);justify-content:start;justify-self:center;gap:clamp(28px,3.4vw,56px) clamp(28px,3.4vw,56px)}
+.pb-blk{display:flex;align-items:stretch;gap:clamp(12px,1.2vw,18px)}
+.pb-g9{display:grid;grid-template-columns:repeat(3,var(--ts));gap:var(--g)}
+.pb-slot{width:var(--ts);height:var(--ts)}
+.pb-card{width:calc(var(--ts)*1.12);background:#fff;border-radius:3px;box-shadow:0 22px 40px -24px rgba(60,45,30,.45),0 0 0 1px rgba(60,45,30,.05);display:flex;flex-direction:column;opacity:0;transform:translateY(26px) rotate(3deg);transition:opacity .9s ease,transform 1.1s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--k)*140ms)}
+.pb.done .pb-card{opacity:1;transform:none}
+.pb-card:hover{transform:translateY(-6px) rotate(-1deg)!important;transition-delay:0s}
+.pb-chip{flex:1;position:relative;border-radius:3px 3px 0 0;margin:6px 6px 0;overflow:hidden}
+.pb-strips{position:absolute;left:0;right:0;bottom:0;display:flex;height:22%}.pb-strips i{flex:1}
+.pb-cap{padding:10px 10px 12px;display:flex;flex-direction:column;gap:3px}
+.pb-cap small{font:500 7.5px 'DM Sans',sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#9A8F80}
+.pb-cap b{font:500 15px/1.1 'DM Sans',sans-serif;letter-spacing:.04em;color:#1F1C19}
+.pb-cap em{white-space:nowrap;font:400 9px 'DM Sans',sans-serif;font-style:normal;letter-spacing:.12em;color:#7A7168}
+.pb-tiles{position:absolute;inset:0;z-index:2;pointer-events:none}
+.pb-t{position:absolute;left:0;top:0;margin:0;width:var(--ts);height:var(--ts);background-size:300% 300%;background-repeat:no-repeat;will-change:transform;transform-origin:center;box-shadow:0 0 0 var(--bw,5px) #fff,0 18px 30px -16px rgba(60,45,30,calc(.45 * var(--sh,1)))}
+@media(max-width:900px){.pb{height:240vh;--ts:calc((100vw - 120px)/8.6)}.pb-stick{grid-template-columns:1fr;align-content:center;padding-top:72px}.pb-txt .gl-p{display:none}.pb-grid{gap:18px}.pb-card{width:calc(var(--ts)*1.5)}.pb-cap{padding:6px}.pb-cap small{display:none}.pb-cap b{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.pb{height:auto}.pb-stick{position:relative;height:auto}}
+</style>
+<script>(function(){var raf=0;function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+function upd(){raf=0;var sec=document.querySelector('.pb');if(!sec)return;var st=sec.querySelector('.pb-stick'),sr=st.getBoundingClientRect(),r=sec.getBoundingClientRect(),span=r.height-innerHeight;
+var red=matchMedia('(prefers-reduced-motion: reduce)').matches,p=red?1:Math.min(1,Math.max(0,(-r.top)/(span*0.85)));
+var slots=sec.querySelectorAll('.pb-slot'),tiles=sec.querySelectorAll('.pb-t'),n=tiles.length;
+for(var i=0;i<n;i++){var t=tiles[i],s=slots[i];if(!s)continue;var b=s.getBoundingClientRect(),tx=b.left-sr.left,ty=b.top-sr.top;
+var sx=+t.dataset.x/100*sr.width,sy=+t.dataset.y/100*sr.height,rot=+t.dataset.r;var d=(i%9)*0.028+Math.floor(i/9)*0.07,q=ease(Math.min(1,Math.max(0,(p-d)/0.55)));
+var x=sx+(tx-sx)*q,y=sy+(ty-sy)*q,rr=rot*(1-q),sc=1.18-0.18*q;t.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) rotate('+rr.toFixed(2)+'deg) scale('+sc.toFixed(3)+')';
+t.style.setProperty('--bw',(5*(1-q)).toFixed(2)+'px');t.style.setProperty('--sh',(1-q*0.7).toFixed(2));t.style.zIndex=q<1?100-Math.round(q*60)+i:1}
+sec.classList.toggle('done',p>0.97)}
+function q(){if(!raf)raf=requestAnimationFrame(upd)}addEventListener('scroll',q,{passive:true});addEventListener('resize',q);setInterval(q,400)})();</script>
+<script src="./assets/brief.js"></script>
+<script src="./assets/nowidow.js"></script>
+<script src="./assets/wix.js?v=2"></script>
+<style id="er-tile-r2">.er-tile video{position:absolute!important;inset:0!important;left:0!important;top:0!important;width:100%!important;height:100%!important;transform:none!important;object-fit:cover!important;-webkit-mask-image:none!important;mask-image:none!important}</style>
+</body>
+</html>

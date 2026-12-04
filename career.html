@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en" id="top" class="overlap">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Career · Juliana Reveiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;0,9..40,800;1,9..40,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/wix.css">
+<style>
+body{background:var(--night)}
+
+.tl{background:var(--night);color:#fff;padding:clamp(64px,8vw,110px) max(5vw,18px)}
+.tl .wrap{max-width:1040px}
+.tl-head{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:40px}
+.legend{display:flex;gap:22px;font:700 12px/1 'DM Sans',sans-serif;letter-spacing:.16em;color:#BDBDC2}
+.legend span{display:flex;align-items:center;gap:8px}
+.legend i{width:9px;height:9px;display:inline-block}
+.track{position:relative;padding-left:120px}
+.track .rail{position:absolute;left:52px;top:0;bottom:0;border-left:3px dotted #3A3A40}
+.track .trail{position:absolute;left:51px;top:0;width:5px;border-radius:3px;height:var(--p,0%);background:linear-gradient(#E8102E,#4379B5 55%,#A8DCFF);box-shadow:0 0 14px rgba(67,121,181,.6)}
+.rocket{position:absolute;left:25px;top:max(8px,calc(var(--p,0%) - 70px));width:56px;height:104px;z-index:2;pointer-events:none;filter:drop-shadow(0 0 18px rgba(168,220,255,.45));animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{margin-left:4px}}
+.flame{animation:flame .25s ease-in-out infinite alternate;transform-origin:50% 0}
+@keyframes flame{from{transform:scaleY(.8)}to{transform:scaleY(1.15)}}
+.stop{position:relative;display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;border-top:1px solid #2c2c33;padding:28px 0}
+.stop .dot{position:absolute;left:-76px;top:34px;width:18px;height:18px;border-radius:50%;box-sizing:border-box;border:3px solid var(--a);background:#0d0e14;transition:all .3s}
+.stop.e .dot{border-radius:4px;transform:rotate(45deg)}
+.stop.hit .dot{background:var(--a);box-shadow:0 0 0 6px color-mix(in srgb,var(--a) 38%,transparent)}
+.stop .yr{font:500 32px/1 Antonio,sans-serif}
+.stop .kind{display:flex;align-items:center;gap:10px;font:700 12px/1 'DM Sans',sans-serif;letter-spacing:.14em;color:#BDBDC2}
+.stop .kind i{width:8px;height:8px;background:var(--a)}
+.stop strong{display:block;margin-top:10px;font-weight:500;font-size:21px;line-height:1.25}
+.stop .where{display:block;margin-top:4px;font-size:15px;color:#A9A9AF}
+.stop p{margin:8px 0 0;font-size:17px;line-height:1.55;color:#D9D9DE}
+
+.tl{border-top:1px solid rgba(255,255,255,.08)}
+.certs{background:var(--night);color:#fff;padding:clamp(64px,8vw,110px) max(5vw,18px)}
+.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:clamp(36px,5vw,56px)}
+.cert{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);color:#fff;border-radius:6px;padding:26px;display:flex;flex-direction:column;gap:8px}
+.cert .lg{height:78px;display:flex;align-items:center;gap:16px;margin-bottom:6px}
+.cert .lg img{width:auto;display:block}
+.cert strong{font-weight:500;font-size:18px}
+.cert .c{font-size:15px;color:#e2e2e6}
+.cert p{margin:0;font-size:15px;line-height:1.55;color:#A9A9AF}
+
+@media (max-width:860px){
+  .track{padding-left:64px}
+  .track .rail{left:20px}.track .trail{left:19px}
+  .rocket{left:-6px;transform:scale(.8)}
+  .stop{grid-template-columns:1fr;gap:10px}
+  .stop .dot{left:-53px;top:31px}
+  .cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){.cgrid{grid-template-columns:1fr}}
+</style>
+<style id="no-glass">*:not(.mv-play){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.bar{background:rgba(14,14,20,.94)!important}.bar-light .bar{background:rgba(255,255,255,.95)!important}.menu-open .bar{background:rgba(8,8,12,.97)!important}header.is-solid{background-color:rgba(22,22,25,.94)!important}.drawer{background:rgba(8,8,12,.97)!important}</style></head>
+<body>
+<header class="bar">
+  <a class="logo" href="index.html" aria-label="Juliana Reveiz, home"><img src="./assets/logo-juliana-reveiz.svg" alt="Juliana Reveiz"></a>
+  <div class="right">
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Home</a><a href="work.html">Work</a><a href="career.html">About</a>
+    </nav>
+    <div class="soc">
+      <a href="https://www.linkedin.com/in/julianareveiz/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a>
+      
+      <a class="talk" href="contact.html">Let’s talk ↗</a>
+    </div>
+  </div>
+  <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><i></i></button>
+</header>
+<div class="drawer" id="drawer">
+  <a href="index.html">Home</a><a href="work.html">Work</a><a href="career.html">About</a><a href="contact.html">Let’s talk</a>
+  <div class="soc"><a href="https://www.linkedin.com/in/julianareveiz/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a></div>
+</div>
+
+<main>
+<section class="phero">
+  <video src="./assets/career-hero.mp4" poster="./assets/career-hero-poster.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true" style="object-position:50% 35%"></video>
+  <div class="in">
+    <div>
+      <span class="ptag">About</span>
+      <h1>From design school to making <em>innovation</em> easy to understand.</h1>
+      <p class="pintro" style="margin:16px 0 0;max-width:640px;font:400 clamp(17px,1.5vw,21px)/1.5 'DM Sans',sans-serif;color:rgba(255,255,255,.88);text-shadow:0 2px 18px rgba(0,0,0,.35)">I studied design, learned business, and spent seven years explaining technology to the world. Now I do all three at once.</p>
+      <div class="meta"><span><b>13</b> stops</span><span>1998 → now</span><span>Cali · Bogotá · Barcelona · Berlin</span></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;align-items:flex-end"><a class="down" href="#timeline">Read the flight log ↓</a><a class="down" href="contact.html#message">Send a message ↗</a></div>
+  </div>
+</section>
+
+<section class="certs" aria-label="Most recent certifications">
+  <div class="wrap">
+    <p class="slbl">Most recent certifications</p>
+    <p class="lead" style="margin-left:0;text-align:left;color:#fff">Extra fuel for the journey.</p>
+    <div class="cgrid" id="certs"></div>
+  </div>
+</section>
+
+<section class="tl stars" id="timeline" aria-label="Timeline">
+  <div class="wrap">
+    <div class="tl-head"><p class="slbl">Flight log</p><div class="legend"><span><i style="background:#F2546A;transform:rotate(45deg)"></i>EDUCATION</span><span><i style="background:#A8DCFF;border-radius:50%"></i>CAREER</span></div></div>
+    <div class="track" id="track">
+      <div class="rail"></div><div class="trail"></div>
+      <div class="rocket" aria-hidden="true"><svg width="56" height="104" viewBox="0 0 56 104"><defs><linearGradient id="rkBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#A8DCFF"/></linearGradient><linearGradient id="rkFin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8102E"/><stop offset="1" stop-color="#8A1E6E"/></linearGradient><linearGradient id="rkFlame" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#E8102E"/><stop offset="1" stop-color="#FF8A9A"/></linearGradient><radialGradient id="rkWin"><stop offset="0" stop-color="#4379B5"/><stop offset="1" stop-color="#12318F"/></radialGradient></defs><g class="flame"><path d="M19 2 Q28 -10 37 2 Q33 22 28 30 Q23 22 19 2z" fill="url(#rkFlame)" opacity="0.9"/><path d="M24 2 Q28 -3 32 2 Q30 13 28 17 Q26 13 24 2z" fill="#FFFFFF" opacity="0.85"/></g><path d="M14 40 L3 31 L6 54 L14 58z M42 40 L53 31 L50 54 L42 58z" fill="url(#rkFin)"/><path d="M28 100 C14 84 12 60 14 34 L42 34 C44 60 42 84 28 100z" fill="url(#rkBody)"/><path d="M16 34 L40 34 L38 28 L18 28z" fill="#E8102E"/><circle cx="28" cy="62" r="7.5" fill="url(#rkWin)" stroke="#FFFFFF" stroke-width="2"/></svg></div>
+      <div id="stops"></div>
+    </div>
+  </div>
+</section>
+
+<a class="nextband night" href="work.html">
+  <div class="wrap"><div><p class="slbl">Next mission</p><b>See the work</b></div><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
+</a>
+</main>
+<footer class="space foot" id="contact">
+  <video class="bgv" src="./assets/stars.mp4" poster="./assets/stars-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+  <div class="peace" aria-hidden="true">✌🏻</div>
+  <h2>Let’s fly together</h2>
+  <a class="mail" href="mailto:julianareveize@gmail.com">julianareveize@gmail.com</a>
+  <div class="find">Or find me on
+    <span class="soc"><a href="https://www.linkedin.com/in/julianareveiz/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a></span>
+  </div>
+  <div class="legal"><span>© 2027 Juliana Reveiz · Berlin · Remote worldwide</span><a href="#top">Back to top ↑</a></div>
+</footer>
+
+<script src="./assets/wix.js?v=2"></script>
+<script>
+{
+  const stops = [
+    ['E','1998 – 2012','EDUCATION · LAUNCH PAD','Colegio Colombo Británico, Cali','IB Diploma · 32/45',["Art was the part of school I always wanted more time for, so I kept making things outside class.", "I started experimenting with digital art on my own, figuring out the tools as I went.", "When I found a summer program at an art and design college in Savannah, those early pieces became my application."]],
+    ['E','2011','EDUCATION · LIFT-OFF','Savannah College of Art & Design','Summer seminars · full scholarship',["That application took me to Savannah on a full scholarship to spend the summer studying advertising.", "I was used to making images because I liked how they looked. Advertising gave me another question to play with. What might someone think or feel when they saw one?", "Spending a summer around people who cared as much about making things as I did convinced me to study design."]],
+    ['E','2012 – 2016','EDUCATION','B.A. Design & Visual Communication, Universidad de los Andes','Bogotá · minor in Business Management',["In Bogotá, I learned how to work my way through a design brief, from the first questions and rough sketches to a finished piece.", "Critiques helped me develop my own judgment. I got better at explaining a choice and recognizing when an idea still needed work.", "I finished my degree at Colombia’s top-ranked university, where my thesis, Nothing like doing nothing, was chosen as one of the semester’s 20 best design theses."]],
+    ['E','2015','EDUCATION · SEMESTER ABROAD','ELISAVA School of Design and Engineering','Barcelona',["Studying at ELISAVA gave me a fresh perspective on design. Seeing which details my classmates noticed made me look twice at things I’d usually pass by.", "Outside class, I loved how much care went into the city’s everyday details. Even a street sign or a shop window could catch my eye.", "That semester made me fall in love with Europe. I went home to Colombia knowing I wanted to come back and spend more time there."]],
+    ['C','2017','CAREER · ID SOLUTIONS','Communication Designer','Colombia',["From insurance companies to candy stores, my clients spanned seven industries. Each had its own audience, and part of my job was figuring out what would catch their attention.", "Managing online communities for startups let me hear directly from the people I was designing for and see what sparked a conversation.", "Across those projects, I kept coming back to one question. How do you make a brand feel familiar when someone goes from seeing it on their phone to encountering it in person?"]],
+    ['E','2017 – 2019','EDUCATION','M.A. Brand Management, Macromedia University','Germany · academic merit scholarship',["A scholarship brought me back to Europe, this time to Germany to study the business side of branding.", "After a few years of answering design briefs, I wanted to understand the decisions behind them. Who are we trying to reach, and why does this matter to the business?", "I got to put that thinking into practice with my team when we won best strategy for ERGO’s insurance offer for digital nomads."]],
+    ['C','2018','CAREER · CREALYTICS','Video Animation Intern','Berlin',["My first job in tech came with a good challenge. How do you explain retail technology to someone who can give you about a minute?", "I worked with colleagues in Berlin and New York to storyboard and produce five short videos for customers and investors.", "Deciding what to leave out turned out to be half the work. It was also my first taste of product storytelling."]],
+    ['C','2018 – 2019','CAREER · CREALYTICS','Working Student, Brand Management','Berlin',["I stayed on while finishing my master’s, and my work expanded from video into the website, social posts, and industry white papers.", "The same research finding could fill several pages in a report or become a single visual someone could understand at a glance.", "I started making more of the editorial decisions myself, especially which details a reader needed and which ones could wait."]],
+    ['C','2019','CAREER · CREALYTICS','Junior Brand Manager','Berlin · London · NYC',["Organizing events brought me face to face with the people I’d been designing for. I finally got to hear their questions in the room.", "I helped coordinate events across Berlin, London, and New York, with speakers including Scott Galloway, Nate Silver, and Christopher Wylie.", "Before I’d finished my master’s, Crealytics sponsored my work visa so I could keep growing with the team."]],
+    ['C','2020','CAREER · CREALYTICS','Brand Manager','Berlin',["When the pandemic moved our events online, I had to rethink how we held people’s attention once everyone was watching from home.", "The change helped us grow. People who might never have made it to an event in Berlin, London, or New York could now join us.", "As we adapted our content for a growing online audience, engagement on LinkedIn grew to five times its previous level."]],
+    ['C','2022','CAREER · CREALYTICS','Senior Brand Manager','Berlin · remote',["Working with our CEO gave me a bigger say in which retail media topics we covered and what perspective we could bring to them.", "Together, we developed his writing on LinkedIn and grew impressions on his posts by 150%.", "I also introduced Midjourney to our creative process so the team could put several visual ideas side by side before committing to one."]],
+    ['C','2024','CAREER · CREALYTICS','Marketing Director','Berlin',["Six years after joining as an intern, I was leading marketing and deciding where a small team could make the biggest difference.", "I worked with sales and product to agree on how we explained Crealytics, from the first thing a customer read to the conversation that followed.", "I introduced templates and AI-assisted workflows for recurring content, giving the team more time for the work that called for an original idea."]],
+    ['C','NOW','CAREER · BETTERMILE','Product Marketing Manager','Berlin · since Nov 2025',["I joined Bettermile to go deeper into tech. Our products support depot teams, drivers, and recipients, who each experience the same parcel delivery from a different angle.", "I shaped Bettermile’s independent brand identity and led our move to Webflow, including new product pages that explain how the technology fits into a working day.", "I’ve also had room to pursue what interests me most about AI, from creating Bekki, our 3D mascot, to building workflows that help us produce a whole series of visuals in a consistent style."]]
+  ];
+  const esc = s => s.replace(/&/g, '&amp;');
+  document.getElementById('stops').innerHTML = stops.map(s => {
+    const a = s[0] === 'E' ? '#F2546A' : '#A8DCFF';
+    return `<div class="stop ${s[0] === 'E' ? 'e' : 'c'}${/CREALYTICS/.test(s[2]) ? ' cr' : ''}" style="--a:${a}"><span class="dot" aria-hidden="true"></span><span class="yr">${s[1].replace(' – ', '–')}</span><div><span class="kind"><i></i>${s[2]}</span><strong>${esc(s[3])}</strong><span class="where">${esc(s[4])}</span><details class="st-more"><summary>Read more</summary>${Array.isArray(s[5])?`<ul class="st-list">${s[5].map(b=>`<li>${esc(b)}</li>`).join('')}</ul>`:`<p>${esc(s[5])}</p>`}</details></div></div>`;
+  }).join('');
+
+  const C = [
+    [[['20-harvard.svg',78,'Harvard']],'HarvardX','Computer Science for Artificial Intelligence','How AI actually works: search, machine learning, neural networks and language models, built in Python.'],
+    [[['21-ibm.svg',44,'IBM']],'IBM','Generative AI for Business Leaders','Where generative AI creates business value, and how to roll it out responsibly.'],
+    [[['22-parsons.svg',68,'Parsons School of Design']],'Parsons School of Design','Creativity & AI Specialization','Using AI as a creative partner, from ideation to finished visuals.'],
+    [[['23-ual.svg',56,'University of the Arts London']],'University of the Arts London','Content Marketing','Content strategy and storytelling that builds audiences over time.'],
+    [[['24-ideo.svg',34,'IDEO'],['24-google.svg',38,'Google']],'IDEO · Google Digital Garage','Design Thinking · Digital Marketing','Human-centered problem solving, plus the fundamentals of digital marketing.'],
+    [[['25-udemy.svg',44,'Udemy']],'Udemy','After Effects & Motion Graphics, 40+ hours','Animation and motion design, the skill behind my explainer videos.']
+  ];
+  document.getElementById('certs').innerHTML = C.map(c => `<div class="cert"><span class="lg">${c[0].map(l => `<img src="./assets/logos/${l[0]}" alt="${l[2]}" style="height:${l[1]}px">`).join('')}</span><strong>${esc(c[1])}</strong><span class="c">${esc(c[2])}</span><p>${esc(c[3])}</p></div>`).join('');
+
+  const track = document.getElementById('track');
+  const els = [...track.querySelectorAll('.stop')];
+  function onScroll() {
+    const r = track.getBoundingClientRect(), vh = innerHeight || 800;
+    const p = Math.max(0, Math.min(1, (vh * .55 - r.top) / Math.max(r.height - 100, 1)));
+    track.style.setProperty('--p', (p * 100).toFixed(2) + '%');
+    els.forEach((el, i) => el.classList.toggle('hit', p >= i / (els.length - 1) - .02));
+  }
+  addEventListener('scroll', () => requestAnimationFrame(onScroll), { passive: true });
+  addEventListener('resize', onScroll);
+  onScroll();
+}
+</script>
+<style id="st-more">
+.st-more{margin-top:12px}
+.st-more summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;border:1px solid #3a3a44;font:600 12px/1 'DM Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#D9D9DE;transition:border-color .25s,background .25s}
+.st-more summary::-webkit-details-marker{display:none}
+.st-more summary::after{content:'';width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .3s}
+.st-more[open] summary::after{transform:translateY(1px) rotate(-135deg)}
+.st-more summary:hover{border-color:var(--a);background:color-mix(in srgb,var(--a) 14%,transparent)}
+.st-more summary:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+.st-more p{margin:14px 0 0!important;animation:stIn .4s ease}
+@keyframes stIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+</style>
+<style id="cr-group">.stop.cr+.stop.cr{border-top-color:transparent;padding-top:10px}.stop.cr:has(+.stop.cr){padding-bottom:18px}</style>
+<style id="st-list">.st-list{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:10px;animation:stIn .4s ease}.st-list li{position:relative;padding-left:22px;font-size:17px;line-height:1.55;color:#D9D9DE}.st-list li::before{content:"\2726";position:absolute;left:0;top:1px;font-size:12px;color:var(--a)}</style>
+<style id="tl-wide">.tl .wrap{max-width:1280px}.stop{grid-template-columns:200px minmax(0,1fr)}.stop .yr{white-space:nowrap}@media(max-width:760px){.stop{grid-template-columns:1fr}}</style>
+</body>
+</html>

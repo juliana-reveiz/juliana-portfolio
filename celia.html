@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Celia · Case study · Juliana Reveiz</title>
+<script src="./runtime/react.js"></script>
+<script src="./runtime/react-dom.js"></script>
+<script src="./runtime/support.js"></script>
+<link rel="stylesheet" href="./assets/mobile.css">
+<link rel="stylesheet" href="./assets/nav.css">
+<style id="cel-pick-css">
+.cel-pick-in{position:relative;overflow:hidden;border-radius:6px}
+.cel-pick-hl{position:absolute;left:8.4%;top:35%;width:40.1%;height:29.4%;z-index:2;pointer-events:none;border-radius:3px;outline:3px solid #1E1E22;outline-offset:6px;box-shadow:0 0 0 9999px rgba(220,213,205,0);opacity:0;transition:opacity .35s ease,box-shadow .45s ease}
+.cel-pick-tag{position:absolute;right:8px;bottom:8px;white-space:nowrap;background:#1E1E22;color:#fff;font:600 10px/1 'DM Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:8px 12px;border-radius:999px}
+.cel-pick-cap{display:none;margin:14px 0 0;text-align:center;font:600 11px/1.4 'DM Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#5E5850}
+.cel-pick-in:hover .cel-pick-hl{opacity:1;box-shadow:0 0 0 9999px rgba(220,213,205,.72)}
+@media (hover:none){.cel-pick-hl{opacity:1;box-shadow:none;outline-width:2px;outline-offset:4px}.cel-pick-tag{display:none}.cel-pick-cap{display:block!important}}
+</style><style id="no-glass">*:not(.mv-play){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.bar{background:rgba(14,14,20,.94)!important}.bar-light .bar{background:rgba(255,255,255,.95)!important}.menu-open .bar{background:rgba(8,8,12,.97)!important}header.is-solid{background-color:rgba(22,22,25,.94)!important}.drawer{background:rgba(8,8,12,.97)!important}</style></head>
+<body>
+<header class="bar">
+  <a class="logo" href="index.html" aria-label="Juliana Reveiz, home"><img src="./assets/logo-juliana-reveiz.svg" alt="Juliana Reveiz"></a>
+  <div class="right">
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Home</a><a href="work.html">Work</a><a href="career.html">About</a>
+    </nav>
+    <div class="soc">
+      <a href="https://www.linkedin.com/in/julianareveiz/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a>
+      
+      <a class="talk" href="contact.html">Let’s talk ↗</a>
+    </div>
+  </div>
+  <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><i></i></button>
+</header>
+<div class="drawer" id="drawer">
+  <a href="index.html">Home</a><a href="work.html">Work</a><a href="career.html">About</a><a href="contact.html">Let’s talk</a>
+  <div class="soc"><a href="https://www.linkedin.com/in/julianareveiz/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a></div>
+</div>
+
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;500;600&amp;family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#1E1E1E}
+a{color:#FFFFFF}a:hover{color:#A8DCFF}
+.v2 *{box-sizing:border-box}
+.dots{background-image:radial-gradient(rgba(255,255,255,0.09) 1px,transparent 1.2px);background-size:18px 18px}
+.grad{position:relative;isolation:isolate;overflow:hidden}
+.grad::before{content:'';position:absolute;inset:-6%;z-index:-2;background:url(./assets/0db6cc8218d48a4e5be054d5b9413b77.jpg) center/cover no-repeat;animation:v2drift 20s ease-in-out infinite alternate}
+.grad::after{content:'';position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(255,255,255,0.10) 1px,transparent 1.2px);background-size:18px 18px}
+@keyframes v2drift{0%{transform:scale(1) translate3d(0,0,0)}100%{transform:scale(1.1) translate3d(-2.5%,2%,0)}}
+.roll{display:inline-flex;flex-direction:column;height:1.2em;overflow:hidden;line-height:1.2}
+.roll span{display:block;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.pill:hover .roll span{transform:translateY(-100%)}
+.pill{transition:background .4s ease}
+.pill:hover{background:rgba(255,255,255,0.22) !important}
+.card{transition:transform 1.6s cubic-bezier(.16,1,.3,1),opacity .9s ease}
+.card .media{position:relative;isolation:isolate}
+.card .media::before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:url(./assets/0db6cc8218d48a4e5be054d5b9413b77.jpg) center/cover;mix-blend-mode:screen;opacity:0;transition:opacity 1.4s ease}
+.card .media::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,0.22) 1px,transparent 1.2px);background-size:18px 18px;opacity:0;transition:opacity 1.4s ease}
+.card:hover .media::before{opacity:.5}.card:hover .media::after{opacity:1}
+.card .arr{position:absolute;right:16px;top:16px;z-index:2;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,0.18);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;font-size:18px;color:#FFFFFF;opacity:0;transform:translate(-10px,10px) scale(.85);transition:opacity .9s ease,transform 1.4s cubic-bezier(.16,1,.3,1)}
+.card:hover .arr{opacity:1;transform:none}
+.card strong{display:inline-block;transition:transform 1.4s cubic-bezier(.16,1,.3,1),color .9s ease}
+.card:hover strong{transform:translateX(6px);color:#A8DCFF}
+.g3:hover > .card:not(:hover){opacity:.5}
+@media (hover: none){.card .arr{opacity:1;transform:none}.g3:hover > .card:not(:hover){opacity:1}}
+.card:hover{transform:translateY(-6px)}
+.card .ph{transition:transform 3s cubic-bezier(.16,1,.3,1)}
+.card:hover .ph{transform:scale(1.04)}
+.more{display:inline-flex;align-items:center;gap:10px;font-size:15px;text-decoration:none;color:#FFFFFF}
+.more:hover{color:#A8DCFF}
+.lbl{margin:0;display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#BDBDC2}
+.lbl::before{content:'';width:7px;height:7px;background:#A8DCFF;display:inline-block;flex:none}
+.story .row{align-items:start !important}.story .row > .lbl{padding-top:9px;align-self:start}
+.story ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
+.story li{position:relative;padding-left:22px}
+.story li::before{content:'\2726';position:absolute;left:0;top:0;color:#A8DCFF;font-size:13px}
+@media (prefers-reduced-motion: reduce){.grad::before{animation:none}.card,.card .ph,.roll span{transition:none}}
+@media (max-width: 860px){.v2 .split{grid-template-columns:1fr !important}.v2 .g3{grid-template-columns:1fr 1fr !important}.v2 .g2{grid-template-columns:1fr !important}.v2 .navlinks{display:none !important}.v2 .fcols{flex-direction:column !important}.v2 .row{grid-template-columns:1fr !important;gap:10px !important}}
+@media (max-width: 560px){.v2 .g3{grid-template-columns:1fr !important}}
+</style>
+</helmet>
+<div class="v2" style="position: relative; padding-top: 0; font-family: 'DM Sans', system-ui, sans-serif; color: #FFFFFF; background: #1E1E1E">
+
+<div class="cl-hero" style="margin: 0; border-radius: 0; overflow: hidden; height: 100svh; min-height: 560px; background: #252528"><div class="clh-in" aria-label="Great days start with great coffee."><span class="cw-zz clh-zz" aria-hidden="true"></span><p class="clh-t" aria-hidden="true">Great days start<br>with great coffee.</p><span class="cw-zz b clh-zz" aria-hidden="true"></span></div><video src="./assets/celia-beans.mp4" poster="./assets/celia-beans-poster.jpg" autoPlay muted loop playsInline preload="auto" aria-label="Close-up of roasted coffee beans" style="width: 100%; height: 100%; object-fit: cover; display: block"></video></div>
+<section style="max-width: 1240px; margin: 0 auto; padding: 96px clamp(20px, 5vw, 96px) 48px; display: flex; flex-direction: column; gap: 24px">
+<p class="lbl">CELIA · CONCEPT PROJECT · 2018</p>
+<h1 style="margin: 0; font-family: Antonio, sans-serif; font-weight: 500; font-size: clamp(40px, 6.4vw, 96px); line-height: 0.98; text-transform: uppercase; letter-spacing: 0">A new generation<br><span style="color: #8A8A90">of coffee drinkers</span></h1>
+<p style="margin: 0; font-size: clamp(20px, 1.9vw, 26px); line-height: 1.4; max-width: 820px; color: #D9D9DE">A minimal re-brand for Celia, a Munich coffee label, built to stand out on the shelf.</p>
+</section>
+<section style="max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 96px) 40px"><div class="g3" data-nowidow="off" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px"><div class="dots" style="background-color: #252528; border-radius: 8px; padding: 24px; display: flex; flex-direction: column; gap: 10px"><span style="font-size: 11px; letter-spacing: 2px; color: #A8DCFF">MY ROLE</span><span style="font-size: 16px; line-height: 1.5">Brand &amp; label designer</span></div><div class="dots" style="background-color: #252528; border-radius: 8px; padding: 24px; display: flex; flex-direction: column; gap: 10px"><span style="font-size: 11px; letter-spacing: 2px; color: #A8DCFF">YEAR</span><span style="font-size: 16px; line-height: 1.5">2018</span></div><div class="dots" style="background-color: #252528; border-radius: 8px; padding: 24px; display: flex; flex-direction: column; gap: 10px"><span style="font-size: 11px; letter-spacing: 2px; color: #A8DCFF">LOCATION</span><span style="font-size: 16px; line-height: 1.5">Munich</span></div></div></section>
+<section class="story" style="max-width: 1240px; margin: 0 auto; padding: 40px clamp(20px, 5vw, 96px) 40px"><div class="row" style="display: grid; grid-template-columns: 150px 1fr; gap: 24px; border-top: 1px solid #3A3A40; padding: 24px 0"><p class="lbl">CHALLENGE</p><div style="font-size: 18px; line-height: 1.65; color: #D9D9DE"><p style="margin: 0">The founders had designed the original labels when they started out. They worked, but they disappeared on the shelf.</p></div></div><div class="row" style="display: grid; grid-template-columns: 150px 1fr; gap: 24px; border-top: 1px solid #3A3A40; padding: 24px 0"><p class="lbl">PROCESS</p><div style="font-size: 18px; line-height: 1.65; color: #D9D9DE"><p style="margin: 0">The old palette had two very similar colors, so I re-developed it: same essence, more contrast between blends. With those tones I built six label proposals and let the client pick the one closest to what they had imagined.</p></div></div><div class="row" style="display: grid; grid-template-columns: 150px 1fr; gap: 24px; border-top: 1px solid #3A3A40; padding: 24px 0"><p class="lbl">SOLUTION</p><div style="font-size: 18px; line-height: 1.65; color: #D9D9DE"><p style="margin: 0">A complete logo redesign and a label system that welcomes new blend combinations, separates every mix at a glance and stands out on the supermarket shelf.</p></div></div><div style="border-top: 1px solid #3A3A40"></div></section>
+<section style="margin: 40px 16px; border-radius: 8px; background: #FFFFFF; color: #1E1E22; padding: clamp(48px, 7vw, 110px) clamp(20px, 5vw, 96px)"><div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: clamp(72px, 9vw, 130px)"><div style="display: flex; flex-direction: column; gap: clamp(32px, 4vw, 56px)"><p class="lbl" style="color: #6A6A72">PREVIOUS DESIGN GIVEN BY CLIENT</p>
+<figure style="margin: 0"><img src="./assets/celia-previous-labels.jpg" alt="The four original Celia labels designed by the founders: Gran Crema, Gran Bio, Gran Bistro and Gran Presso" style="width: 100%; height: auto; display: block"></figure></div><div style="display: flex; flex-direction: column; gap: clamp(32px, 4vw, 56px)"><p class="lbl" style="color: #6A6A72">LOGO · TYPOGRAPHY · COLOR PALETTE</p>
+<figure style="margin: 0"><div class="cl-ident"><div class="cl-logo"><video src="./assets/celia-logo.mp4" poster="./assets/celia-logo-poster.jpg" autoPlay muted loop playsInline aria-label="Animated Celia logo, Nº 1 Gran Crema"></video></div><img src="./assets/celia-type-palette.jpg" alt="Celia typography, Kelpt Sans Medium and Regular, and the four-color palette"></div></figure></div></div></section>
+<section style="margin: 40px 16px; border-radius: 8px; background: #DCD5CD; color: #1E1E22; padding: clamp(40px, 5vw, 72px) clamp(20px, 5vw, 96px)"><div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px"><p class="lbl" style="color: #5E5850">INITIAL PROPOSALS</p>
+<figure class="cel-pick" style="margin: 0 auto; width: 100%; max-width: 700px"><div class="cel-pick-in"><span class="cel-pick-hl" aria-hidden="true"><span class="cel-pick-tag">The chosen one</span></span><img src="./assets/celia-initial-proposals.jpg" alt="Six initial label proposals for Celia Gran Crema" style="width: 100%; height: auto; display: block"></div><figcaption class="cel-pick-cap">Outlined: the chosen one</figcaption></figure></div></section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 40px clamp(20px, 5vw, 96px); display: flex; flex-direction: column; gap: 24px"><p class="lbl" style="margin-top: 24px">THE RESULT ON THE SHELF</p>
+<div id="celia-shelf" style="min-height: 400px"></div></section>
+<section class="cw" aria-label="In coffee we trust"><video src="./assets/celia-closing.mp4" poster="./assets/celia-closing.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video><div class="cw-in"><span class="cw-zz" aria-hidden="true"></span><h2 class="cw-t">In coffee we trust</h2><span class="cw-zz b" aria-hidden="true"></span></div></section>
+<section style="max-width: 1240px; margin: 0 auto; padding: 72px clamp(20px, 5vw, 96px) 110px">
+<div class="mm-wrap"><div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 48px"><div><p class="lbl" style="margin-bottom: 18px">More missions</p>
+<p style="margin: 0; font-size: clamp(26px, 2.8vw, 40px); line-height: 1.25">Where to next?</p></div><div class="mm-nav"><button class="mm-btn mm-prev" type="button" aria-label="Previous projects">←</button><button class="mm-btn mm-next" type="button" aria-label="More projects">→</button></div></div>
+<div class="mm-track"><a class="card" href="bettermile.html" style="text-decoration: none; display: flex; flex-direction: column; gap: 16px"><div class="media" style="aspect-ratio: 4 / 5; border-radius: 8px; overflow: hidden; background: #252528"><span class="tile wt-art t-bm" style="--c:#151C6E"><span class="bm-bg" aria-hidden="true"></span><video src="./assets/bettermile-hero-b.mp4" poster="./assets/bettermile-hero-b-poster.jpg" autoPlay muted loop playsInline preload="metadata" aria-label="Bettermile"></video></span><span class="arr" aria-hidden="true">↗</span></div><div style="display: flex; flex-direction: column; gap: 6px"><strong style="font-weight: 500; font-size: 20px">Bettermile</strong><span style="font-size: 15px; line-height: 1.45; color: #A9A9AF">Making the last mile better</span></div></a><a class="card" href="la-guajira-enciende.html" style="text-decoration: none; display: flex; flex-direction: column; gap: 16px"><div class="media" style="aspect-ratio: 4 / 5; border-radius: 8px; overflow: hidden; background: #252528"><span class="tile wt-art t-lg" style="--c:#15143A"><span class="lg3" role="img" aria-label="La Guajira Enciende characters: the sun, the heart and the robot"><span class="lg3-s s1"><i class="lg3-c"><svg viewBox="0 0 300 300"><defs><linearGradient id="lgR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFA640"/><stop offset=".55" stop-color="#FFB24D"/><stop offset="1" stop-color="#FFD58A"/></linearGradient><radialGradient id="lgF" cx="50%" cy="30%" r="75%"><stop offset="0" stop-color="#FFF3D4"/><stop offset=".55" stop-color="#FCD99A"/><stop offset="1" stop-color="#F2B866"/></radialGradient></defs><circle cx="150" cy="150" r="150" fill="url(#lgR)"/><circle cx="150" cy="150" r="127" fill="#13123A"/><circle cx="150" cy="150" r="111" fill="url(#lgF)"/><ellipse class="sun-eye" cx="114" cy="122" rx="13" ry="18" fill="#5A2A0C"/><ellipse class="sun-eye" cx="186" cy="122" rx="13" ry="18" fill="#5A2A0C"/><ellipse class="sun-cheek" cx="96" cy="160" rx="21" ry="12" fill="#F59A86" opacity=".85"/><ellipse class="sun-cheek" cx="204" cy="160" rx="21" ry="12" fill="#F59A86" opacity=".85"/><path class="sun-smile" d="M113 156 Q150 200 187 156" fill="none" stroke="#5A2A0C" stroke-width="11" stroke-linecap="round"/></svg></i></span><span class="lg3-s s2"><i class="lg3-c"><svg viewBox="0 0 24 22"><defs><radialGradient id="lgH" cx=".38" cy=".3" r=".75"><stop offset="0" stop-color="#ffd0d7"/><stop offset=".45" stop-color="#ff8f9f"/><stop offset="1" stop-color="#ff5d72"/></radialGradient></defs><path fill="url(#lgH)" d="M12 21.4l-1.5-1.3C5.4 15.4 2 12.3 2 8.5 2 5.4 4.4 3 7.5 3c1.7 0 3.4.8 4.5 2.1C13.1 3.8 14.8 3 16.5 3 19.6 3 22 5.4 22 8.5c0 3.8-3.4 6.9-8.5 11.5L12 21.4z"/></svg></i></span><span class="lg3-s s3"><i class="lg3-c"><svg viewBox="-10 -10 92 104"><defs><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a1f5c"/><stop offset="1" stop-color="#17123a"/></linearGradient><radialGradient id="lgE"><stop offset=".3" stop-color="#f2fffe"/><stop offset=".45" stop-color="#3fe0d0"/></radialGradient></defs><rect x="34.5" y="4" width="3" height="16" rx="1.5" fill="#bda4ff"/><circle cx="36" cy="4" r="6" fill="url(#lgE)"/><rect x="1.5" y="17.5" width="69" height="53" rx="17" fill="url(#lgB)" stroke="#bda4ff" stroke-width="3"/><circle cx="20" cy="38" r="7" fill="url(#lgE)"/><circle cx="52" cy="38" r="7" fill="url(#lgE)"/><rect x="26" y="52" width="20" height="3" rx="1.5" fill="#7fe0d8"/></svg></i></span></span></span><span class="arr" aria-hidden="true">↗</span></div><div style="display: flex; flex-direction: column; gap: 6px"><strong style="font-weight: 500; font-size: 20px">La Guajira Enciende</strong><span style="font-size: 15px; line-height: 1.45; color: #A9A9AF">Energy literacy and a digital classroom for Wayúu communities</span></div></a><a class="card" href="crealytics.html" style="text-decoration: none; display: flex; flex-direction: column; gap: 16px"><div class="media" style="aspect-ratio: 4 / 5; border-radius: 8px; overflow: hidden; background: #252528"><span class="tile wt-art t-cr" style="--c:#23A8AF"><svg class="cr-tile" viewBox="0 0 482 634" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Crealytics: a performance line climbs and the yellow arrow rides it to the top"><rect width="482" height="634" fill="#23A8AF"/><line x1="40" x2="442" y1="170" y2="170" stroke="#ffffff" stroke-opacity=".18" stroke-width="2"/><line x1="40" x2="442" y1="280" y2="280" stroke="#ffffff" stroke-opacity=".18" stroke-width="2"/><line x1="40" x2="442" y1="390" y2="390" stroke="#ffffff" stroke-opacity=".18" stroke-width="2"/><line x1="40" x2="442" y1="500" y2="500" stroke="#ffffff" stroke-opacity=".18" stroke-width="2"/><rect x="70" y="470" width="34" height="90" rx="8" fill="#ffffff" fill-opacity=".14"/><rect x="140" y="440" width="34" height="120" rx="8" fill="#ffffff" fill-opacity=".14"/><rect x="210" y="420" width="34" height="140" rx="8" fill="#ffffff" fill-opacity=".14"/><rect x="280" y="380" width="34" height="180" rx="8" fill="#ffffff" fill-opacity=".14"/><rect x="350" y="300" width="34" height="260" rx="8" fill="#ffffff" fill-opacity=".14"/><rect x="420" y="230" width="34" height="330" rx="8" fill="#ffffff" fill-opacity=".14"/><path d="M60 500 C 120 490, 150 430, 200 440 S 270 470, 300 380 S 360 300, 410 170" fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="10" stroke-linecap="round"/><path d="M60 500 C 120 490, 150 430, 200 440 S 270 470, 300 380 S 360 300, 410 170" fill="none" stroke="#FFFEE8" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"><animate attributeName="stroke-dashoffset" values="100;0;0" keyTimes="0;.7;1" dur="5s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.82;.95;1" dur="5s" repeatCount="indefinite"/></path><g><animateMotion dur="5s" repeatCount="indefinite" rotate="auto" keyPoints="0;1;1" keyTimes="0;.7;1" calcMode="linear" path="M60 500 C 120 490, 150 430, 200 440 S 270 470, 300 380 S 360 300, 410 170"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.06;.8;.9;1" dur="5s" repeatCount="indefinite"/><circle r="40" fill="#FCB711" stroke="#23A8AF" stroke-width="7"/><path d="M-8 -16 L8 0 L-8 16" fill="none" stroke="#FFFEE8" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></g><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.62;.7;.9;.97" dur="5s" repeatCount="indefinite"/><rect x="318" y="82" width="124" height="56" rx="28" fill="#FCB711"/><text x="380" y="119" text-anchor="middle" font-family="DM Sans,Arial,sans-serif" font-size="28" font-weight="700" fill="#1d1d1f">5×</text></g></svg></span><span class="arr" aria-hidden="true">↗</span></div><div style="display: flex; flex-direction: column; gap: 6px"><strong style="font-weight: 500; font-size: 20px">Crealytics</strong><span style="font-size: 15px; line-height: 1.45; color: #A9A9AF">Setting the retail media agenda</span></div></a><a class="card" href="pentaleap.html" style="text-decoration: none; display: flex; flex-direction: column; gap: 16px"><div class="media" style="aspect-ratio: 4 / 5; border-radius: 8px; overflow: hidden; background: #252528"><span class="tile wt-art t-pl" style="--c:#1B1428"><span class="pl-tile" role="img" aria-label="Pentaleap logo on red, a fine line tracing a pentagon around it"><i class="pl-mark"></i><i class="pl-sheen"></i><i class="pl-word"></i></span></span><span class="arr" aria-hidden="true">↗</span></div><div style="display: flex; flex-direction: column; gap: 6px"><strong style="font-weight: 500; font-size: 20px">Pentaleap</strong><span style="font-size: 15px; line-height: 1.45; color: #A9A9AF">A quantum leap for retail media: a brand built from zero</span></div></a><a class="card" href="blacklane.html" style="text-decoration: none; display: flex; flex-direction: column; gap: 16px"><div class="media" style="aspect-ratio: 4 / 5; border-radius: 8px; overflow: hidden; background: #252528"><span class="tile wt-art t-bl" style="--c:#2d2b38"><span class="bl-tile" role="img" aria-label="Blacklane PASS: a plane crosses a sunset sky"><i class="bl-glow"></i><i class="bl-plane"><svg viewBox="0 0 24 24" fill="#fff"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></i><img class="bl-logo" src="./assets/blacklane-logo-white.png" alt=""><b class="bl-pass">PASS</b></span></span><span class="arr" aria-hidden="true">↗</span></div><div style="display: flex; flex-direction: column; gap: 6px"><strong style="font-weight: 500; font-size: 20px">Blacklane</strong><span style="font-size: 15px; line-height: 1.45; color: #A9A9AF">Stay in airplane mode for longer</span></div></a><a class="card" href="garbarino.html" style="text-decoration: none; display: flex; flex-direction: column; gap: 16px"><div class="media" style="aspect-ratio: 4 / 5; border-radius: 8px; overflow: hidden; background: #252528"><video class="ph" src="./assets/garbarino-loop.mp4" poster="./assets/garbarino-loop-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Garbarino" style="width:100%;height:100%;object-fit:cover;display:block"></video><span class="arr" aria-hidden="true">↗</span></div><div style="display: flex; flex-direction: column; gap: 6px"><strong style="font-weight: 500; font-size: 20px">Garbarino</strong><span style="font-size: 15px; line-height: 1.45; color: #A9A9AF">Brand story: one global ocean</span></div></a><a class="card" href="insuring-digital-nomads.html" style="text-decoration: none; display: flex; flex-direction: column; gap: 16px"><div class="media" style="aspect-ratio: 4 / 5; border-radius: 8px; overflow: hidden; background: #252528"><span class="tile wt-art t-er" style="--c:#282D4B"><span class="er-tile" role="img" aria-label="ERGO Nomad: the logo with a spinning globe, looping"><video src="./assets/ergo-nomad-logo-loop.mp4?v=3" poster="./assets/ergo-nomad-logo-loop.jpg?v=3" autoPlay muted loop playsInline preload="metadata"></video></span></span><span class="arr" aria-hidden="true">↗</span></div><div style="display: flex; flex-direction: column; gap: 6px"><strong style="font-weight: 500; font-size: 20px">ERGO</strong><span style="font-size: 15px; line-height: 1.45; color: #A9A9AF">A research-led go-to-market for digital nomads</span></div></a><a class="card" href="del-costat.html" style="text-decoration: none; display: flex; flex-direction: column; gap: 16px"><div class="media" style="aspect-ratio: 4 / 5; border-radius: 8px; overflow: hidden; background: #252528"><video class="ph" src="./assets/dc-thumb.mp4" poster="./assets/dc-thumb.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Del Costat" style="width:100%;height:100%;object-fit:cover;display:block"></video><span class="arr" aria-hidden="true">↗</span></div><div style="display: flex; flex-direction: column; gap: 6px"><strong style="font-weight: 500; font-size: 20px">Del Costat</strong><span style="font-size: 15px; line-height: 1.45; color: #A9A9AF">Concept project: branding for a tapas bar in Barcelona</span></div></a><a class="card" href="sostenme.html" style="text-decoration: none; display: flex; flex-direction: column; gap: 16px"><div class="media" style="aspect-ratio: 4 / 5; border-radius: 8px; overflow: hidden; background: #252528"><video class="ph" src="./assets/sm-thumb.mp4?v=2" poster="./assets/sm-thumb.jpg?v=2" autoplay muted loop playsinline preload="metadata" aria-label="SosténME" style="width:100%;height:100%;object-fit:cover;display:block"></video><span class="arr" aria-hidden="true">↗</span></div><div style="display: flex; flex-direction: column; gap: 6px"><strong style="font-weight: 500; font-size: 20px">SosténME</strong><span style="font-size: 15px; line-height: 1.45; color: #A9A9AF">Concept project: an exhibition about everything you didn’t know about the bra</span></div></a><a class="card" href="nothing-like-doing-nothing.html" style="text-decoration: none; display: flex; flex-direction: column; gap: 16px"><div class="media" style="aspect-ratio: 4 / 5; border-radius: 8px; overflow: hidden; background: #252528"><video class="ph" src="./assets/nd-thumb.mp4?v=3" poster="./assets/nd-thumb.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Nothing like doing nothing" style="width:100%;height:100%;object-fit:cover;display:block"></video><span class="arr" aria-hidden="true">↗</span></div><div style="display: flex; flex-direction: column; gap: 6px"><strong style="font-weight: 500; font-size: 20px">Nothing like doing nothing</strong><span style="font-size: 15px; line-height: 1.45; color: #A9A9AF">Bachelor thesis: a pop-up trench that gave students permission to rest</span></div></a><a class="card" href="hombre-pieza.html" style="text-decoration: none; display: flex; flex-direction: column; gap: 16px"><div class="media" style="aspect-ratio: 4 / 5; border-radius: 8px; overflow: hidden; background: #252528"><img class="ph" src="./assets/work-hombre-pieza.webp" alt="Hombre/Pieza" loading="lazy"><span class="arr" aria-hidden="true">↗</span></div><div style="display: flex; flex-direction: column; gap: 6px"><strong style="font-weight: 500; font-size: 20px">Hombre/Pieza</strong><span style="font-size: 15px; line-height: 1.45; color: #A9A9AF">A book on the stories techno spaces borrow to transform us</span></div></a></div></div></section>
+<section class="grad" aria-label="Let's talk" style="margin: 0 16px; border-radius: 8px; min-height: 360px; padding: 56px 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 18px">
+<h2 style="margin: 0; font-family: Antonio, sans-serif; font-weight: 500; font-size: clamp(52px, 6vw, 92px); line-height: 0.95; text-transform: uppercase">Ready for take-off?</h2>
+<p style="margin: 0; font-size: 18px; color: rgba(255,255,255,0.88)">Let’s talk.</p>
+<a class="pill" href="mailto:julianareveize@gmail.com" style="display: inline-flex; padding: 16px 30px; border-radius: 999px; background: rgba(255,255,255,0.14); text-decoration: none; font-size: 13px; font-weight: 700; letter-spacing: 1px; margin-top: 14px"><span class="roll"><span>GET IN TOUCH ↗</span><span>GET IN TOUCH ↗</span></span></a>
+</section>
+<footer style="max-width: 1240px; margin: 0 auto; padding: 72px clamp(20px, 5vw, 96px) 40px; display: flex; flex-direction: column; gap: 56px">
+<div class="fcols" style="display: flex; justify-content: space-between; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 18px"><a href="index.html" aria-label="Juliana Reveiz home" style="display: inline-flex; align-self: flex-start"><img src="./assets/logo-juliana-reveiz.svg" alt="Juliana Reveiz" style="height: 40px; width: auto; align-self: flex-start"></a><span style="font-size: 14px; line-height: 1.6; color: #A9A9AF">Based in Berlin<br>Open to interesting remote missions worldwide</span></div>
+<div style="display: flex; gap: 72px; font-size: 14px">
+<div style="display: flex; flex-direction: column; gap: 12px"><span style="color: #BDBDC2">Pages</span><a href="work.html" style="text-decoration: none; color: #A9A9AF">Work</a><a href="career.html" style="text-decoration: none; color: #A9A9AF">About</a><a href="bonus.html" style="text-decoration: none; color: #A9A9AF">Bonus</a><a href="contact.html" style="text-decoration: none; color: #A9A9AF">Let’s talk</a></div>
+<div class="ft-social" style="display: flex; gap: 12px; align-items: flex-start"><a href="https://www.linkedin.com/in/julianareveiz/" aria-label="LinkedIn" style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #3A3A40; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7V21h-4z"></path></svg></a><a href="mailto:julianareveize@gmail.com" aria-label="Email" style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #3A3A40; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3.5 6.5 8.5 6.5 8.5-6.5"></path></svg></a></div>
+</div>
+</div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding-top: 24px; border-top: 1px solid #3A3A40; font-size: 13px; color: #77777F"><span>© 2027 Juliana Reveiz</span><a href="#" style="text-decoration: none; color: #77777F">Back to top ↑</a></div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6880}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+<style>.ft-social a{transition:background .3s ease,border-color .3s ease,transform .3s ease}.ft-social a:hover{background:#2A2A30;border-color:#A8DCFF!important;transform:translateY(-2px)}</style>
+<style>
+.mm-wrap{position:relative}
+.mm-nav{display:flex;gap:10px}
+.mm-btn{width:48px;height:48px;border-radius:50%;border:1px solid #3A3A40;background:transparent;color:#FFFFFF;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .3s ease,border-color .3s ease,opacity .3s ease}
+.mm-btn:hover{background:#2A2A30;border-color:#A8DCFF}
+.mm-btn:disabled{opacity:.3;cursor:default;background:transparent;border-color:#3A3A40}
+.mm-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 44px) / 3);gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:10px 0 8px}
+.mm-track::-webkit-scrollbar{display:none}
+.mm-track>.card{scroll-snap-align:start}
+.mm-track>.card strong{font-size:18px!important}
+@media (max-width:900px){.mm-track{grid-auto-columns:calc((100% - 22px) / 2)}}
+@media (max-width:560px){.mm-track{grid-auto-columns:82%}}
+</style>
+<script>(function(){
+function upd(tr){var w=tr.closest('.mm-wrap');var p=w.querySelector('.mm-prev'),n=w.querySelector('.mm-next');p.disabled=tr.scrollLeft<4;n.disabled=tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.mm-btn');if(!b)return;var tr=b.closest('.mm-wrap').querySelector('.mm-track');var c=tr.querySelector('.card');var step=c?c.getBoundingClientRect().width+22:tr.clientWidth;tr.scrollBy({left:b.classList.contains('mm-next')?step:-step,behavior:'smooth'})});
+document.addEventListener('scroll',function(e){var t=e.target;if(t&&t.classList&&t.classList.contains('mm-track'))upd(t)},true);
+var n=0,i=setInterval(function(){var trs=document.querySelectorAll('.mm-track');if(trs.length){trs.forEach(upd);clearInterval(i)}if(++n>60)clearInterval(i)},100);
+})();</script>
+<style>
+/* ================= Celia · four blends grid ================= */
+.cg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2.4vw,32px);max-width:1060px;margin:0 auto}
+.cg-c{position:relative;aspect-ratio:505/633;overflow:hidden;background:var(--bg);cursor:pointer;outline:none;perspective:900px;isolation:isolate}
+.cg-c::before{content:'';position:absolute;inset:0;z-index:-1;background:var(--own);clip-path:circle(0% at var(--mx,50%) var(--my,50%));transition:clip-path .8s cubic-bezier(.7,0,.2,1)}
+.cg-c:hover::before,.cg-c:focus-visible::before{clip-path:circle(150% at var(--mx,50%) var(--my,50%))}
+.cg-p{position:absolute;left:50%;top:50%;width:47%;transform:translate(-50%,-52%) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotate(0deg);transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.cg-p img{display:block;width:100%;height:auto;filter:drop-shadow(0 18px 18px rgba(0,0,0,.14));transition:filter .7s}
+.cg-sheen{position:absolute;inset:0;pointer-events:none;-webkit-mask:var(--m) center/100% 100% no-repeat;mask:var(--m) center/100% 100% no-repeat;background:linear-gradient(110deg,transparent 38%,rgba(255,255,255,.7) 50%,transparent 62%);background-size:260% 100%;background-position:130% 0;mix-blend-mode:soft-light}
+.cg-c:hover .cg-p,.cg-c:focus-visible .cg-p{transform:translate(-50%,-60%) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotate(-6deg) scale(1.06)}
+.cg-c:hover .cg-p img,.cg-c:focus-visible .cg-p img{filter:drop-shadow(0 34px 26px rgba(0,0,0,.22))}
+.cg-c:hover .cg-sheen,.cg-c:focus-visible .cg-sheen{animation:cgSheen 1.1s cubic-bezier(.3,0,.2,1) .1s forwards}
+@keyframes cgSheen{from{background-position:130% 0}to{background-position:-30% 0}}
+.cg-num{position:absolute;right:6%;top:4%;font:500 clamp(44px,7vw,96px)/1 'DM Sans',sans-serif;color:rgba(0,0,0,.85);opacity:0;transform:translateY(-14px);transition:opacity .5s .15s,transform .7s cubic-bezier(.2,.8,.2,1) .15s;pointer-events:none}
+.cg-info{position:absolute;left:7%;right:7%;bottom:6%;color:#141414;opacity:0;transform:translateY(16px);transition:opacity .5s .2s,transform .7s cubic-bezier(.2,.8,.2,1) .2s;pointer-events:none}
+.cg-info b{display:block;font-weight:500;font-size:clamp(16px,1.6vw,21px)}
+.cg-info span{display:block;margin-top:4px;font-size:clamp(12.5px,1.1vw,14px);color:rgba(0,0,0,.7)}
+.cg-c:hover .cg-num,.cg-c:focus-visible .cg-num,.cg-c:hover .cg-info,.cg-c:focus-visible .cg-info{opacity:1;transform:none}
+.cg-c:focus-visible{box-shadow:0 0 0 3px #A8DCFF}
+@media (hover:none){.cg-info{opacity:1;transform:none}.cg-num{opacity:.9;transform:none}}
+@media (max-width:560px){.cg{gap:10px}.cg-info span{display:none}}
+@media (prefers-reduced-motion: reduce){.cg *,.cg-c::before{transition:none!important;animation:none!important}}
+</style>
+<script>
+(function(){
+var B=[
+ {n:1,bg:'#9AC796',own:'#F6DE5C',name:'Gran Crema',d:'Mild and balanced · 100% Arabica'},
+ {n:2,bg:'#F4D35E',own:'#AFC0C1',name:'Gran Bistro',d:'Strong espresso, unique crema · 50% Arabica, 50% Robusta'},
+ {n:3,bg:'#94A6A7',own:'#F2A385',name:'Gran Presso',d:'Mild and premium · 50% Arabica, 50% Robusta'},
+ {n:4,bg:'#F2AB8E',own:'#9BD09D',name:'Gran Bio',d:'Organic, less caffeine · 100% Arabica'}];
+var HTML='<div class="cg">'+B.map(function(b){return '<div class="cg-c" tabindex="0" role="img" aria-label="Celia Nº '+b.n+' '+b.name+': '+b.d+'" style="--bg:'+b.bg+';--own:'+b.own+';--m:url(./assets/celia-pouch-'+b.n+'.png)"><div class="cg-p"><img src="./assets/celia-pouch-'+b.n+'.png" alt="" loading="lazy"><span class="cg-sheen"></span></div><span class="cg-num" aria-hidden="true">Nº'+b.n+'</span><span class="cg-info" aria-hidden="true"><b>'+b.name+'</b><span>'+b.d+'</span></span></div>';}).join('')+'</div>';
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var t=setInterval(function(){
+  var m=document.getElementById('celia-shelf'); if(!m) return; 
+  if(m.dataset.done) return; m.dataset.done=1; m.innerHTML=HTML;
+  m.querySelectorAll('.cg-c').forEach(function(c){
+    function pos(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.setProperty('--mx',(x*100).toFixed(1)+'%');c.style.setProperty('--my',(y*100).toFixed(1)+'%');if(!reduce){c.style.setProperty('--ry',((x-.5)*22).toFixed(1)+'deg');c.style.setProperty('--rx',(-(y-.5)*14).toFixed(1)+'deg');}}
+    c.addEventListener('mouseenter',pos);c.addEventListener('mousemove',pos);
+    c.addEventListener('mouseleave',function(){c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg');});
+  });
+},150);
+})();
+</script>
+
+
+<style>
+@font-face{font-family:'Barlow Condensed';font-weight:700;font-display:swap;src:url(./assets/fonts/barlow-condensed-latin-700-normal.woff2) format('woff2')}
+.cw{position:relative;width:calc(100vw - 32px);margin:56px auto 0;border-radius:8px;overflow:hidden;aspect-ratio:2.74/1;min-height:300px;background:#c9a36e url(./assets/celia-closing.jpg) center/cover}
+.cw video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 6s ease-out}
+.cw.in video{transform:scale(1)}
+.cw-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,1.6vw,22px);text-align:center;padding:0 20px}
+.cw-t{margin:0;font-family:Antonio,sans-serif;font-weight:500;text-transform:uppercase;font-size:clamp(34px,6vw,88px);line-height:1;letter-spacing:.01em;color:#3B332D;text-shadow:3px 3px 0 #fff,4px 4px 0 rgba(0,0,0,.12);opacity:0;transform:translateY(18px);transition:opacity 1s ease .2s,transform 1.1s cubic-bezier(.2,.8,.2,1) .2s}
+.cw-zz{display:block;width:clamp(70px,8vw,120px);height:clamp(9px,1vw,13px);background:#fff;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 6'%3E%3Cpath d='M0 0h12v3l-3 3-3-3-3 3-3-3z'/%3E%3C/svg%3E") left/auto 100% repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 6'%3E%3Cpath d='M0 0h12v3l-3 3-3-3-3 3-3-3z'/%3E%3C/svg%3E") left/auto 100% repeat-x;transform:scaleX(0);transition:transform .9s cubic-bezier(.7,0,.2,1)}
+.cw-zz.b{transform:scaleX(0) rotate(180deg)}
+.cw.in .cw-zz{transform:scaleX(1)}.cw.in .cw-zz.b{transform:scaleX(1) rotate(180deg)}
+.cw.in .cw-t{opacity:1;transform:none}
+@media (max-width:640px){.cw{aspect-ratio:4/3}}
+@media (prefers-reduced-motion: reduce){.cw *{transition:none!important}.cw-t{opacity:1;transform:none}.cw-zz,.cw-zz.b{transform:none}.cw-zz.b{transform:rotate(180deg)}}
+</style>
+<script>
+(function(){var t=setInterval(function(){var c=document.querySelector('.cw');if(!c)return;clearInterval(t);var v=c.querySelector('video'),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;v.muted=true;if(rm){v.pause();c.classList.add('in');return;}
+if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){c.classList.add('in');var p=v.play();if(p&&p.catch)p.catch(function(){});}else v.pause();});},{threshold:.3}).observe(c);}else{c.classList.add('in');}},150);})();
+</script>
+<style id="h1-2lines">h1,h1 span{white-space:nowrap}@media (max-width:860px){h1:not(.lgh-title){font-size:clamp(26px,7.4vw,40px)!important}}</style><script>(function(){function fit(){var h=document.querySelector('h1');if(!h||h.classList.contains('h-title'))return;if(h.dataset.fs0===undefined)h.dataset.fs0=h.style.getPropertyValue('font-size')+'|'+h.style.getPropertyPriority('font-size');var o=h.dataset.fs0.split('|');if(o[0])h.style.setProperty('font-size',o[0],o[1]);else h.style.removeProperty('font-size');var cs=parseFloat(getComputedStyle(h).fontSize),n=0;while(h.scrollWidth>h.clientWidth+1&&n<40){cs*=.96;h.style.setProperty('font-size',cs+'px','important');n++}}
+addEventListener('load',fit);addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);setTimeout(fit,600);setTimeout(fit,2000)})();</script>
+
+<style id="mm-tilecss">.t-bm .bm-bg{position:absolute;inset:-10%;background:radial-gradient(34% 46% at 68% 18%,rgba(108,104,214,.95),rgba(108,104,214,0) 100%),radial-gradient(30% 42% at 30% 98%,rgba(66,150,170,.9),rgba(66,150,170,0) 100%),radial-gradient(45% 60% at 50% 55%,rgba(52,64,190,.85),rgba(52,64,190,0) 100%),linear-gradient(120deg,#070A2E 0%,#151C6E 38%,#2A2E9A 62%,#11155A 100%);animation:bmdrift 16s ease-in-out infinite alternate}/* La Guajira tile: the sun, the heart and the robot take turns, each on its own gradient */
+.lg3{position:absolute;inset:0;overflow:hidden;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}.lg3-s{position:absolute;inset:0;display:grid;place-items:center;opacity:0;animation:lg3Show 9s ease-in-out infinite}.lg3{background:linear-gradient(180deg,#232A5A 0%,#1A1F47 55%,#151938 100%)}.lg3::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(1.3px 1.3px at 14% 22%,#fff 60%,transparent),radial-gradient(1px 1px at 82% 16%,#fff 60%,transparent),radial-gradient(1.4px 1.4px at 74% 78%,#fff 60%,transparent),radial-gradient(1px 1px at 22% 84%,#fff 60%,transparent),radial-gradient(1px 1px at 90% 52%,#fff 60%,transparent);opacity:.6}.lg3-s{--g:255,194,75}.lg3-s::before{content:'';position:absolute;left:50%;top:50%;width:62%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:1.5px solid rgba(var(--g),.45)}.lg3-s.s1{--g:255,194,75;background:radial-gradient(95% 70% at 50% 0%,rgba(var(--g),.62),transparent 80%),radial-gradient(70% 50% at 50% 50%,rgba(var(--g),.42),transparent 75%),radial-gradient(90% 55% at 50% 105%,rgba(var(--g),.34),transparent 80%)}.lg3-s.s2{--g:255,93,114;background:radial-gradient(95% 70% at 50% 0%,rgba(var(--g),.62),transparent 80%),radial-gradient(70% 50% at 50% 50%,rgba(var(--g),.42),transparent 75%),radial-gradient(90% 55% at 50% 105%,rgba(var(--g),.34),transparent 80%);animation-delay:3s}.lg3-s.s3{--g:169,139,255;background:radial-gradient(95% 70% at 50% 0%,rgba(var(--g),.62),transparent 80%),radial-gradient(70% 50% at 50% 50%,rgba(var(--g),.42),transparent 75%),radial-gradient(90% 55% at 50% 105%,rgba(var(--g),.34),transparent 80%);animation-delay:6s}.lg3-c{display:block;width:40%;filter:drop-shadow(0 0 26px rgba(var(--g),.55));animation:lg3Pop 9s ease-in-out infinite}.lg3-s.s2 .lg3-c{width:34%;animation-delay:3s}.lg3-s.s3 .lg3-c{width:36%;animation-delay:6s}.lg3-c svg{width:100%;height:auto;display:block}.lg3-s.s1{animation-delay:0s}.tile:hover .lg3{transform:scale(1.05)}@media (prefers-reduced-motion:reduce){.lg3-s,.lg3-c{animation:none!important}.lg3-s.s1{opacity:1}}/* the sun reacts like on the website: a double blink, rosy cheeks and a bigger grin */
+.lg3 .sun-eye,.lg3 .sun-smile,.lg3 .sun-cheek{transform-box:fill-box;transform-origin:center}.lg3 .sun-eye{animation:sunBlink 9s ease-in-out infinite}.lg3 .sun-smile{animation:sunGrin 9s ease-in-out infinite}.lg3 .sun-cheek{animation:sunBlush 9s ease-in-out infinite}.lg3-s.s1 .lg3-c svg{animation:sunWiggle 9s ease-in-out infinite;transform-origin:50% 60%}@media (prefers-reduced-motion:reduce){.lg3 .sun-eye,.lg3 .sun-smile,.lg3 .sun-cheek,.lg3-s.s1 .lg3-c svg{animation:none}}/* Pentaleap tile: sleek and still; red field, the logo never moves, a fine line slowly traces a pentagon around it and a soft sheen passes */
+.pl-tile{position:absolute;inset:0;overflow:hidden;background:conic-gradient(from 200deg at 50% 46%,#18233A 0deg,#3A4566 60deg,#7A4A6C 130deg,#B2414E 185deg,#E8332A 230deg,#A73A44 290deg,#18233A 360deg)}.pl-tile::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 45% at 50% 46%,transparent 40%,rgba(12,10,24,.35));pointer-events:none}.pl-mark{animation:plTurn 9s cubic-bezier(.65,0,.35,1) infinite;transform-origin:50% 54%;position:absolute;left:33%;right:33%;top:41%;aspect-ratio:362/344;translate:0 -50%;background:url(./assets/pl-logo-mark.png) center/contain no-repeat;filter:drop-shadow(0 18px 34px rgba(10,8,22,.55))}.pl-sheen{position:absolute;inset:-20%;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.16) 50%,transparent 58%);transform:translateX(-70%);animation:plSheen 9s ease-in-out infinite;pointer-events:none}.pl-word{position:absolute;z-index:1;left:27%;right:27%;top:61%;height:7%;background:url(./assets/pl-logo-word.png) center/contain no-repeat}@media (prefers-reduced-motion:reduce){.pl-mark{animation:none}.pl-sheen{display:none}}/* Crealytics tile: a performance line draws itself and the yellow arrow rides it up to a 5× result */
+.tile .cr-tile{position:absolute;inset:0;width:100%;height:100%;display:block}/* ERGO tile: the logo big and whole, a plane circling the globe on a dotted route */
+.er-tile{position:absolute;inset:0;overflow:hidden;background:#FFC32F}.er-tile::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(80% 40% at 50% 0%,rgba(255,255,255,.12),transparent 75%),radial-gradient(85% 40% at 50% 100%,rgba(120,100,70,.08),transparent 75%)}.tile .er-tile video{position:absolute;left:-8%;top:50%;width:116%;height:auto;transform:translateY(-50%);object-fit:fill;-webkit-mask-image:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent)}.tile:hover .er-tile video{transform:translateY(-50%) scale(1.04)}/* Blacklane tile: sunset sky, a plane drifts across, the horizon glow breathes */
+.bl-tile{position:absolute;inset:0;overflow:hidden;background:linear-gradient(180deg,#0D0D11 0%,#151419 20%,#18181E 30%,#352A32 40%,#574143 50%,#856558 60%,#92725B 65%,#825E55 70%,#643D4E 80%,#37232A 90%,#22181F 100%);transition:transform 1.2s cubic-bezier(.16,1,.3,1)}.bl-glow{position:absolute;left:-20%;right:-20%;top:52%;height:26%;background:radial-gradient(50% 50% at 50% 50%,rgba(255,214,170,.26),transparent 70%)}.bl-plane{position:absolute;top:21%;left:0;width:7%;aspect-ratio:1;transform:rotate(90deg);animation:blFly 11s linear infinite}.bl-plane svg{width:100%;height:100%;display:block;filter:drop-shadow(0 0 6px rgba(255,255,255,.5))}.bl-plane::after{content:'';position:absolute;left:50%;top:100%;width:2px;height:520%;margin-left:-1px;background:linear-gradient(180deg,rgba(255,255,255,.55),transparent)}.bl-logo{position:absolute!important;left:50%;top:45%;width:80%!important;height:auto!important;transform:translate(-50%,-50%)!important;object-fit:contain!important;transition:none!important}.bl-pass{position:absolute;left:0;right:0;top:51.5%;padding-left:.9em;text-align:center;font:500 clamp(10px,1vw,15px)/1 Montserrat,sans-serif;letter-spacing:.9em;color:rgba(255,255,255,.8)}.bl-tag{position:absolute;left:0;right:0;bottom:3.5%;text-align:center;font:500 clamp(6px,.6vw,9px)/1 Montserrat,sans-serif;letter-spacing:.35em;color:rgba(255,255,255,.7)}@media (prefers-reduced-motion:reduce){.bl-tile *{animation:none!important}.bl-plane{left:46%;top:21%}}.tile.t-bm video{position:relative;object-fit:cover;transform:scale(.62);mix-blend-mode:screen}.tile.t-bm:hover video{transform:scale(.68)}@keyframes bmdrift{to{transform:translate3d(-3%,2%,0) scale(1.06)}}@keyframes lg3Show{0%{opacity:0}6%,30%{opacity:1}36%,100%{opacity:0}}@keyframes lg3Pop{0%{transform:scale(.7) translateY(8%)}8%{transform:scale(1.04)}14%,30%{transform:scale(1)}36%,100%{transform:scale(.9)}}@keyframes sunBlink{0%,11%,13.5%,15%,17.5%,100%{transform:scaleY(1)}12.2%,16.3%{transform:scaleY(.08)}}@keyframes sunGrin{0%,8%,30%,100%{transform:scale(1)}14%,24%{transform:scale(1.18,1.35)}}@keyframes sunBlush{0%,8%,30%,100%{opacity:.85;transform:scale(1)}14%,24%{opacity:1;transform:scale(1.2)}}@keyframes sunWiggle{0%,9%,27%,100%{transform:rotate(0)}12%{transform:rotate(-6deg)}16%{transform:rotate(5deg)}20%{transform:rotate(-3deg)}23%{transform:rotate(0)}}@keyframes plTurn{0%,48%{transform:rotate(0)}76%,100%{transform:rotate(360deg)}}@keyframes plSheen{0%,50%{transform:translateX(-70%)}72%,100%{transform:translateX(70%)}}@keyframes blFly{from{left:-10%;top:24%}to{left:105%;top:16%}}.mm-track .media .wt-art.tile{position:absolute!important;inset:0;width:100%;height:100%;aspect-ratio:auto;display:block;overflow:hidden;background:var(--c)}
+.mm-track .media .wt-art img,.mm-track .media .wt-art video{width:100%;height:100%;object-fit:cover;display:block}
+.mm-track .media .arr{z-index:3}
+</style>
+<script src="./assets/brief.js"></script>
+<script src="./assets/nowidow.js"></script>
+<script src="./assets/wix.js?v=2"></script>
+<style>
+/* ===== Celia: light mode ===== */
+body{background:#FAF9F6!important}
+.v2{background:#FAF9F6!important;color:#1d1d1f!important}
+.v2 a{color:#1d1d1f}
+.v2 a:hover{color:#2B4BF6}
+.v2 [style^="color: #FFFFFF"],.v2 [style*="; color: #FFFFFF"],.v2 [style^="color: rgb(255, 255, 255)"],.v2 [style*="; color: rgb(255, 255, 255)"]{color:#1d1d1f!important}
+.v2 [style^="color: #D9D9DE"],.v2 [style*="; color: #D9D9DE"],.v2 [style^="color: rgb(217, 217, 222)"],.v2 [style*="; color: rgb(217, 217, 222)"]{color:#3b3b40!important}
+.v2 [style^="color: #A9A9AF"],.v2 [style*="; color: #A9A9AF"],.v2 [style^="color: rgb(169, 169, 175)"],.v2 [style*="; color: rgb(169, 169, 175)"]{color:#55555c!important}
+.v2 [style^="color: #8A8A90"],.v2 [style*="; color: #8A8A90"],.v2 [style^="color: rgb(138, 138, 144)"],.v2 [style*="; color: rgb(138, 138, 144)"]{color:#6f6f76!important}
+.v2 [style^="color: #BDBDC2"],.v2 [style*="; color: #BDBDC2"],.v2 [style^="color: rgb(189, 189, 194)"],.v2 [style*="; color: rgb(189, 189, 194)"]{color:#5f5f66!important}
+.v2 [style^="color: #77777F"],.v2 [style*="; color: #77777F"],.v2 [style^="color: rgb(119, 119, 127)"],.v2 [style*="; color: rgb(119, 119, 127)"]{color:#6f6f76!important}
+.v2 [style^="color: #6A6A72"],.v2 [style*="; color: #6A6A72"],.v2 [style^="color: rgb(106, 106, 114)"],.v2 [style*="; color: rgb(106, 106, 114)"]{color:#5f5f66!important}
+.v2 [style^="color: #A8DCFF"],.v2 [style*="; color: #A8DCFF"],.v2 [style^="color: rgb(168, 220, 255)"],.v2 [style*="; color: rgb(168, 220, 255)"]{color:#A07800!important}
+.v2 [style*="background-color: #252528"],.v2 [style*="background-color: rgb(37, 37, 40)"],.v2 [style*="background: #252528"],.v2 [style*="background: rgb(37, 37, 40)"]{background-color:#FFFFFF!important;box-shadow:0 0 0 1px #E8E4DB}
+.v2 [style*="background-color: #2A2A30"],.v2 [style*="background-color: rgb(42, 42, 48)"],.v2 [style*="background: #2A2A30"],.v2 [style*="background: rgb(42, 42, 48)"]{background-color:#F1EEE7!important}
+.v2 [style*="border-top: 1px solid rgb(58, 58, 64)"],.v2 [style*="border-top: 1px solid #3A3A40"],.v2 [style*="border-bottom: 1px solid rgb(58, 58, 64)"],.v2 [style*="border-bottom: 1px solid #3A3A40"]{border-color:#E2DED5!important}
+.v2 [style*="border: 1px solid rgb(58, 58, 64)"],.v2 [style*="border: 1px solid #3A3A40"]{border-color:#D6D1C6!important}
+.v2 .dots{background-image:radial-gradient(rgba(0,0,0,.07) 1px,transparent 1.2px)!important}
+.v2 .lbl{color:#5f5f66!important}
+.v2 .lbl::before{background:#F2C100!important}
+.v2 .more,.v2 .mm-btn,.v2 button{color:#1d1d1f!important}
+.v2 .mm-btn,.v2 button{border-color:#D6D1C6!important}
+.v2 h1,.v2 h2,.v2 h3,.v2 strong{color:#1d1d1f}
+.v2 .grad,.v2 .grad *{color:#fff!important}
+.v2 footer img[src*="logo-juliana"]{filter:invert(1)}
+.v2 footer svg[fill],.v2 footer svg path[fill]{fill:#1d1d1f}
+.v2 footer svg[stroke]{stroke:#1d1d1f}
+.v2 .ft-social a{color:#1d1d1f!important}
+/* logo animation next to type + palette */
+.cl-ident{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:center}
+.cl-logo{background:#fff;border-radius:12px;box-shadow:0 0 0 1px #ECE8E0;display:flex;align-items:center;justify-content:center;padding:clamp(8px,2vw,24px)}
+.cl-logo video{width:100%;height:auto;display:block}
+.cl-ident>img{width:100%;height:auto;display:block}
+@media (max-width:760px){.cl-ident{grid-template-columns:1fr}}
+/* shelf: no big numbers, just title + description */
+.cg-num{display:none!important}
+</style>
+
+<style id="er-tile-r2">.er-tile video{position:absolute!important;inset:0!important;left:0!important;top:0!important;width:100%!important;height:100%!important;transform:none!important;object-fit:cover!important;-webkit-mask-image:none!important;mask-image:none!important}</style>
+<style id="celia-hero-txt">
+.cl-hero{position:relative}
+.clh-in{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(16px,2vw,28px);text-align:center;padding:0 20px;pointer-events:none;background:radial-gradient(60% 45% at 50% 50%,rgba(40,20,10,.28),transparent 70%)}
+.clh-t{margin:0;font-family:Antonio,sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(40px,6.2vw,104px);line-height:1.04;letter-spacing:.015em;color:#fff;text-shadow:4px 4px 0 rgba(78,44,26,.55);opacity:0;transform:translateY(22px);animation:clhIn 1.2s cubic-bezier(.2,.8,.2,1) .5s forwards}
+.cl-hero .clh-zz{width:clamp(80px,8vw,130px);transform:scaleX(0);transition:none;animation:clhZz 1s cubic-bezier(.7,0,.2,1) .2s forwards}
+.cl-hero .clh-zz.b{transform:scaleX(0) rotate(180deg);animation-name:clhZzB}
+@keyframes clhIn{to{opacity:1;transform:none}}
+@keyframes clhZz{to{transform:scaleX(1)}}
+@keyframes clhZzB{to{transform:scaleX(1) rotate(180deg)}}
+@media(prefers-reduced-motion:reduce){.clh-t,.cl-hero .clh-zz{animation:none;opacity:1;transform:none}.cl-hero .clh-zz.b{transform:rotate(180deg)}}
+</style></body>
+</html>

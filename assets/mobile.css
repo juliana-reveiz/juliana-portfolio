@@ -1,0 +1,72 @@
+/* Mobile polish shared by every page */
+html,body{overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+img,video,svg,canvas,iframe{max-width:100%}
+@media (max-width:640px){
+  .dn-hero-tag{font-size:clamp(40px,14vw,60px)!important;white-space:normal!important;text-align:center;width:90%}
+  .lgc-tab small{font-size:10.5px!important}
+}
+@media (hover:none){a,button{-webkit-tap-highlight-color:rgba(168,220,255,.18)}}
+@media (max-width:640px){
+  .herotext{width:auto!important;max-width:calc(100% - 32px)!important}
+  .herotext p{white-space:normal!important}
+  .pill{white-space:nowrap}
+}
+@media (max-width:640px){
+  .herotext h1{font-size:clamp(30px,9vw,40px)!important}
+  h1[style*="Antonio"]{font-size:clamp(32px,9.4vw,48px)!important}
+  .row>div{min-width:0}
+  section[aria-label="Timeline"]>div[style*="padding-left: 120px"]{padding-left:52px!important}
+  section[aria-label="Timeline"] [style*="left: 52px"]{left:17px!important}
+  section[aria-label="Timeline"] [style*="left: 51px"]{left:16px!important}
+  section[aria-label="Timeline"] .bob{left:0!important;width:36px!important}
+  section[aria-label="Timeline"] .bob svg{width:36px;height:67px}
+  section[aria-label="Timeline"] [style*="left: -76px"]{left:-44px!important}
+}
+@media (max-width:640px){
+  .pal-sw{min-height:64px}
+  .pal-sw .pal-role{display:none}
+  .pal-sw .pal-name{font-size:15px!important;letter-spacing:.06em}
+  .pal-sw .pal-hex{font-size:12px!important}
+}
+@media (max-width:560px){
+  .lgc-tab strong{display:none}
+  .lgc-tab small{font-size:11px!important;letter-spacing:.12em!important}
+}
+@media (max-width:640px){
+  header+div[style*="height: 640px"]{height:auto!important;aspect-ratio:16/10}
+}
+@media (max-width:640px){
+  header+div[style*="height: 640px"]{margin-top:88px!important}
+}
+@media (max-width:860px){
+  .fcols>div:last-child{width:100%;justify-content:space-between}
+  .ft-social{margin-left:auto}
+}
+@media (max-width:800px){
+  .lmi-tiles{display:flex!important;flex-wrap:wrap;justify-content:center}
+  .lmi-tiles>.lmi-tile{flex:0 0 calc((100% - 24px)/3)}
+}
+@media (max-width:640px){
+  section.grad.herox{height:600px!important}
+  section.grad.herox::before{filter:blur(22px) saturate(1.1)!important;transform:scale(1.15)!important;background-position:42% center!important}
+  section.grad.herox::after{display:block!important;content:'';position:absolute;inset:0;z-index:-1;background:url(./b7f10c895fce1757a0617ff4705650bf.jpg) 46% 0/auto 68% no-repeat!important;-webkit-mask:linear-gradient(180deg,#000 0%,#000 44%,transparent 64%);mask:linear-gradient(180deg,#000 0%,#000 44%,transparent 64%)}
+}
+@media (max-width:640px){
+  .tkit{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px!important}
+  .tkit>span{justify-content:center;gap:6px!important;padding:6px 8px 6px 6px!important;font-size:12px!important;min-width:0;white-space:normal!important;line-height:1.1;text-align:left}
+  .tkit>span .tlogo{width:20px!important;height:20px!important}
+  .tkit>span .tlogo img{width:12px!important;height:12px!important}
+  .tkit>.tk-br{display:none!important}
+}
+@media (max-width:640px){
+  .mcard{align-items:center;text-align:center;padding:32px 24px 30px!important;gap:12px!important;transform:none!important}
+  .mcard .morb{width:168px!important;height:168px!important;margin:-6px auto 4px!important}
+  .mcard>strong{font-size:24px!important}
+  .mcard>span:not(.m-glare){max-width:280px;font-size:15.5px!important}
+  .mcard>strong,.mcard>span:not(.m-glare){transform:none!important}
+  .mcard.is-on .morb{transform:scale(1.06)}
+}
+
+/* ===== Sticky nav, sitewide ===== */
+body>div header:first-of-type,#dc-root header:first-of-type{position:fixed!important;top:10px!important;left:16px!important;right:16px!important;border-radius:14px;transition:background-color .4s ease,box-shadow .4s ease,padding .4s ease,-webkit-backdrop-filter .4s ease,backdrop-filter .4s ease}
+header.is-solid{background-color:rgba(22,22,25,.72)!important;-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 12px 34px -14px rgba(0,0,0,.65),inset 0 0 0 1px rgba(255,255,255,.06);padding-top:12px!important;padding-bottom:12px!important}

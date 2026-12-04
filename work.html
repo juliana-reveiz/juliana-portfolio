@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en" id="top" class="overlap">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work · Juliana Reveiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;500;600&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;0,9..40,800;1,9..40,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/wix.css">
+<style>
+body{background:var(--night);color:#fff;font-family:"DM Sans",system-ui,sans-serif}
+#work-index .lbl{display:flex;align-items:center;gap:12px;font:700 12px/1 'DM Sans',sans-serif;letter-spacing:.2em;color:rgba(255,255,255,.72);text-align:left}
+#work-index .lbl::before{content:'';width:22px;height:2px;background:var(--blue);flex:none}
+.wh-stage{top:var(--bar)!important;height:calc(100vh - var(--bar))!important}
+.wh-info,.wh-idx{padding-top:0!important}
+.wh-deck{top:50%!important}
+@media (max-width:860px){.wm{padding-top:40px!important}.wm-bar{top:var(--bar)!important;background:rgba(20,20,22,.85)!important;backdrop-filter:blur(8px)}.wm-c{top:calc(var(--bar) + 54px)!important;max-height:calc(100svh - var(--bar) - 70px)!important}}
+
+/* hero wall of missions */
+.wall{position:absolute;inset:-30% -10%;z-index:-3;display:flex;gap:16px;transform:rotate(-8deg) scale(1.05);opacity:.9}
+.wall .col{flex:1;display:flex;flex-direction:column;gap:16px;animation:wallUp var(--d,60s) linear infinite}
+.wall .col:nth-child(even){animation-direction:reverse}
+.wall img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;display:block;filter:saturate(1.05) brightness(.82)}
+@keyframes wallUp{to{transform:translateY(-50%)}}
+.phero.work::after{background:radial-gradient(70% 60% at 30% 70%,rgba(13,14,20,.75),transparent 70%),linear-gradient(180deg,rgba(13,14,20,.55) 0%,rgba(13,14,20,.25) 35%,rgba(13,14,20,.7) 75%,var(--night) 100%)}
+@media (max-width:860px){.wall .col:nth-child(n+4){display:none}.wm-head{display:none}}
+@media (prefers-reduced-motion:reduce){.wall .col{animation:none}}
+/* accent + rocket progress */
+.wh-idx button.on i{background:var(--blue)!important}
+.wh-cur a:hover{background:var(--blue)!important}
+.wh-prog{position:absolute;left:50%;bottom:58px;z-index:5;width:min(320px,40vw);height:2px;margin-left:calc(min(320px,40vw) / -2);background:rgba(255,255,255,.14);border-radius:2px}
+.wh-prog::before{content:'';position:absolute;left:0;top:0;bottom:0;width:calc(var(--p,0) * 100%);background:linear-gradient(90deg,#E8102E,#4379B5 55%,var(--blue));border-radius:2px;box-shadow:0 0 12px rgba(67,121,181,.6)}
+.wh-prog .rk{position:absolute;top:50%;left:calc(var(--p,0) * 100%);width:26px;height:48px;transform:translate(-50%,-50%) rotate(-90deg);filter:drop-shadow(0 0 10px rgba(168,220,255,.5))}
+.wh-prog .rk svg{width:100%;height:100%;display:block}
+@media (max-width:860px){
+  .wm-bar i{overflow:visible!important}
+  .wm-bar i::after{background:linear-gradient(90deg,#E8102E,#4379B5 55%,var(--blue))!important}
+  .wm-bar .rk{position:absolute;top:50%;left:calc(var(--p,0) * 100%);width:12px;height:24px;transform:translate(-50%,-50%) rotate(-90deg);transition:left .3s;filter:drop-shadow(0 0 6px rgba(168,220,255,.5))}
+  .wm-bar .rk svg{width:100%;height:100%;display:block}
+}
+</style>
+<style id="wall-er-fix">.wall .er-tile{isolation:isolate}.wall .er-tile video{z-index:0!important}</style><style id="no-glass">*:not(.mv-play){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.bar{background:rgba(14,14,20,.94)!important}.bar-light .bar{background:rgba(255,255,255,.95)!important}.menu-open .bar{background:rgba(8,8,12,.97)!important}header.is-solid{background-color:rgba(22,22,25,.94)!important}.drawer{background:rgba(8,8,12,.97)!important}</style></head>
+<body>
+<header class="bar">
+  <a class="logo" href="index.html" aria-label="Juliana Reveiz, home"><img src="./assets/logo-juliana-reveiz.svg" alt="Juliana Reveiz"></a>
+  <div class="right">
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Home</a><a href="work.html">Work</a><a href="career.html">About</a>
+    </nav>
+    <div class="soc">
+      <a href="https://www.linkedin.com/in/julianareveiz/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a>
+      
+      <a class="talk" href="contact.html">Let’s talk ↗</a>
+    </div>
+  </div>
+  <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><i></i></button>
+</header>
+<div class="drawer" id="drawer">
+  <a href="index.html">Home</a><a href="work.html">Work</a><a href="career.html">About</a><a href="contact.html">Let’s talk</a>
+  <div class="soc"><a href="https://www.linkedin.com/in/julianareveiz/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a></div>
+</div>
+
+<main>
+<section class="phero work">
+  <div class="wall" aria-hidden="true"><div class="col" style="--d:70s"><span class="wall-t" data-href="bettermile.html"><img src="./assets/cover-bettermile.jpg" alt="" loading="eager"></span><video src="./assets/celia-thumb.mp4" poster="./assets/celia-thumb.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="wall-t" data-href="pentaleap.html"><img src="./assets/cover-pentaleap.jpg" alt="" loading="eager"></span><img src="./assets/sm-thumb.jpg?v=2" alt="" loading="eager"><span class="wall-t" data-href="crealytics.html"><img src="./assets/cover-crealytics.jpg" alt="" loading="eager"></span><span class="wall-t" data-href="bettermile.html"><img src="./assets/cover-bettermile.jpg" alt="" loading="eager"></span><video src="./assets/celia-thumb.mp4" poster="./assets/celia-thumb.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="wall-t" data-href="pentaleap.html"><img src="./assets/cover-pentaleap.jpg" alt="" loading="eager"></span><img src="./assets/sm-thumb.jpg?v=2" alt="" loading="eager"><span class="wall-t" data-href="crealytics.html"><img src="./assets/cover-crealytics.jpg" alt="" loading="eager"></span></div><div class="col" style="--d:55s"><span class="wall-t" data-href="insuring-digital-nomads.html"><img src="./assets/cover-insuring-digital-nomads.jpg" alt="" loading="eager"></span><video src="./assets/garbarino-loop.mp4" poster="./assets/garbarino-loop-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><video src="./assets/dc-thumb.mp4" poster="./assets/dc-thumb.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><img src="./assets/work-hombre-pieza.webp" alt="" loading="eager"><span class="wall-t" data-href="la-guajira-enciende.html"><img src="./assets/cover-la-guajira-enciende.jpg" alt="" loading="eager"></span><span class="wall-t" data-href="insuring-digital-nomads.html"><img src="./assets/cover-insuring-digital-nomads.jpg" alt="" loading="eager"></span><video src="./assets/garbarino-loop.mp4" poster="./assets/garbarino-loop-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><video src="./assets/dc-thumb.mp4" poster="./assets/dc-thumb.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><img src="./assets/work-hombre-pieza.webp" alt="" loading="eager"><span class="wall-t" data-href="la-guajira-enciende.html"><img src="./assets/cover-la-guajira-enciende.jpg" alt="" loading="eager"></span></div><div class="col" style="--d:80s"><img src="./assets/sm-thumb.jpg?v=2" alt="" loading="eager"><span class="wall-bl"><span class="bl-tile"><i class="bl-glow"></i><i class="bl-plane"><svg viewBox="0 0 24 24" fill="#fff"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></i><img class="bl-logo" src="./assets/blacklane-logo-white.png" alt=""><b class="bl-pass">PASS</b></span></span><span class="wall-t" data-href="crealytics.html"><img src="./assets/cover-crealytics.jpg" alt="" loading="eager"></span><video src="./assets/celia-thumb.mp4" poster="./assets/celia-thumb.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><video src="./assets/nd-thumb.mp4?v=3" poster="./assets/nd-thumb.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><img src="./assets/sm-thumb.jpg?v=2" alt="" loading="eager"><span class="wall-bl"><span class="bl-tile"><i class="bl-glow"></i><i class="bl-plane"><svg viewBox="0 0 24 24" fill="#fff"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></i><img class="bl-logo" src="./assets/blacklane-logo-white.png" alt=""><b class="bl-pass">PASS</b></span></span><span class="wall-t" data-href="crealytics.html"><img src="./assets/cover-crealytics.jpg" alt="" loading="eager"></span><video src="./assets/celia-thumb.mp4" poster="./assets/celia-thumb.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><video src="./assets/nd-thumb.mp4?v=3" poster="./assets/nd-thumb.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video></div><div class="col" style="--d:62s"><video src="./assets/dc-thumb.mp4" poster="./assets/dc-thumb.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="wall-t" data-href="la-guajira-enciende.html"><img src="./assets/cover-la-guajira-enciende.jpg" alt="" loading="eager"></span><span class="wall-t" data-href="bettermile.html"><img src="./assets/cover-bettermile.jpg" alt="" loading="eager"></span><span class="wall-t" data-href="insuring-digital-nomads.html"><img src="./assets/cover-insuring-digital-nomads.jpg" alt="" loading="eager"></span><span class="wall-t" data-href="pentaleap.html"><img src="./assets/cover-pentaleap.jpg" alt="" loading="eager"></span><video src="./assets/dc-thumb.mp4" poster="./assets/dc-thumb.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="wall-t" data-href="la-guajira-enciende.html"><img src="./assets/cover-la-guajira-enciende.jpg" alt="" loading="eager"></span><span class="wall-t" data-href="bettermile.html"><img src="./assets/cover-bettermile.jpg" alt="" loading="eager"></span><span class="wall-t" data-href="insuring-digital-nomads.html"><img src="./assets/cover-insuring-digital-nomads.jpg" alt="" loading="eager"></span><span class="wall-t" data-href="pentaleap.html"><img src="./assets/cover-pentaleap.jpg" alt="" loading="eager"></span></div><div class="col" style="--d:74s"><img src="./assets/work-hombre-pieza.webp" alt="" loading="eager"><video src="./assets/nd-thumb.mp4?v=3" poster="./assets/nd-thumb.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><video src="./assets/garbarino-loop.mp4" poster="./assets/garbarino-loop-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="wall-bl"><span class="bl-tile"><i class="bl-glow"></i><i class="bl-plane"><svg viewBox="0 0 24 24" fill="#fff"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></i><img class="bl-logo" src="./assets/blacklane-logo-white.png" alt=""><b class="bl-pass">PASS</b></span></span><span class="wall-t" data-href="bettermile.html"><img src="./assets/cover-bettermile.jpg" alt="" loading="eager"></span><img src="./assets/work-hombre-pieza.webp" alt="" loading="eager"><video src="./assets/nd-thumb.mp4?v=3" poster="./assets/nd-thumb.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><video src="./assets/garbarino-loop.mp4" poster="./assets/garbarino-loop-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="wall-bl"><span class="bl-tile"><i class="bl-glow"></i><i class="bl-plane"><svg viewBox="0 0 24 24" fill="#fff"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></i><img class="bl-logo" src="./assets/blacklane-logo-white.png" alt=""><b class="bl-pass">PASS</b></span></span><span class="wall-t" data-href="bettermile.html"><img src="./assets/cover-bettermile.jpg" alt="" loading="eager"></span></div></div>
+  <div class="in">
+    <div>
+      <span class="ptag">Work</span>
+      <h1>Missions I’ve launched, from <em>brand</em> to product.</h1>
+      <div class="meta"><span><b>12</b> missions</span><span>2016 → now</span><span>Brand · Product marketing · Motion · AI</span></div>
+    </div>
+    <a class="down" href="#work-index">Scroll the mission log ↓</a>
+  </div>
+</section>
+<div id="work-index" style="min-height:900px"></div>
+<a class="nextband night" href="career.html">
+  <div class="wrap"><div><p class="slbl">Next mission</p><b>Meet the pilot</b></div><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
+</a>
+</main>
+<footer class="space foot" id="contact">
+  <video class="bgv" src="./assets/stars.mp4" poster="./assets/stars-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+  <div class="peace" aria-hidden="true">✌🏻</div>
+  <h2>Let’s fly together</h2>
+  <a class="mail" href="mailto:julianareveize@gmail.com">julianareveize@gmail.com</a>
+  <div class="find">Or find me on
+    <span class="soc"><a href="https://www.linkedin.com/in/julianareveiz/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a></span>
+  </div>
+  <div class="legal"><span>© 2027 Juliana Reveiz · Berlin · Remote worldwide</span><a href="#top">Back to top ↑</a></div>
+</footer>
+
+<script src="./assets/wix.js?v=2"></script>
+<style>
+/* ================= Work · launch sequence (4:5) ================= */
+.wh{position:relative;background:var(--night)}
+.wh-stage{position:sticky;top:0;height:100vh;overflow:hidden;isolation:isolate}
+.wh-glow{position:absolute;inset:0;z-index:-2;background:radial-gradient(42% 55% at 50% 58%,rgb(var(--acc,60 60 70) / .55),transparent 70%),radial-gradient(80% 60% at 50% 120%,rgb(var(--acc,60 60 70) / .35),transparent 70%);transition:background 1s ease}
+.wh-stars{position:absolute;inset:-50% 0;z-index:-2;background-image:radial-gradient(rgba(255,255,255,.5) 1px,transparent 1.3px),radial-gradient(rgba(255,255,255,.25) 1px,transparent 1.3px);background-size:120px 120px,47px 47px;background-position:0 0,23px 31px;opacity:.35;transform:translateY(calc(var(--p,0) * 40%))}
+.wh-big{position:absolute;left:0;right:0;top:50%;z-index:-1;height:1em;margin-top:-.5em;font-family:Antonio,sans-serif;font-weight:600;text-transform:uppercase;font-size:clamp(140px,22vw,360px);line-height:1;pointer-events:none}
+.wh-big span{position:absolute;left:50%;top:0;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.16);transform:translate(-50%,calc(var(--d) * 70%));opacity:calc(1 - min(1, abs(var(--d)) * 1.4))}
+.wh-deck{position:absolute;left:50%;top:calc(50% + 34px);width:var(--w);aspect-ratio:4/5;transform:translate(-50%,-50%)}
+.wh-c{position:absolute;inset:0;display:block;border-radius:10px;overflow:hidden;text-decoration:none;color:#fff;background:#252528;box-shadow:0 50px 90px -40px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.06);will-change:transform;
+  transform:translate3d(var(--x,0px),var(--y,0px),0) rotate(var(--r,0deg)) scale(var(--s,1));opacity:var(--o,1)}
+.wh-c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;filter:brightness(var(--br,1));transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.wh-c:hover img{transform:scale(1.05)}
+.wh-c .arr{position:absolute;right:14px;top:14px;width:42px;height:42px;border-radius:50%;background:#fff;color:#1E1E1E;display:flex;align-items:center;justify-content:center;font-size:17px;opacity:0;transform:scale(.7) rotate(-45deg);transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.wh-c.on .arr{opacity:1;transform:none}
+.wh-c:focus-visible{outline:3px solid #A8DCFF;outline-offset:4px}
+.wh-trail{position:absolute;left:50%;bottom:-40%;width:2px;height:40%;margin-left:-1px;background:linear-gradient(rgb(var(--acc,255 255 255) / .9),transparent);opacity:var(--t,0);filter:blur(.5px)}
+.wh-info{position:absolute;left:clamp(24px,5vw,80px);top:0;bottom:0;z-index:5;display:flex;flex-direction:column;justify-content:center;width:min(320px,24vw);padding-top:60px}
+.wh-info .lbl{margin:0}
+.wh-cur{margin-top:22px;min-height:250px}
+.wh-cur .i{font-size:12px;letter-spacing:.2em;color:#8A8A90;font-variant-numeric:tabular-nums}
+.wh-cur h2{margin:10px 0 0;font-family:Antonio,sans-serif;font-weight:500;text-transform:uppercase;font-size:clamp(40px,4vw,64px);line-height:.95}
+.wh-cur p{margin:12px 0 0;font-size:16px;line-height:1.5;color:#B4B4BA}
+.wh-cur .tg{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.wh-cur .tg span{font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.22);color:#D0D0D5}
+.wh-cur a{display:inline-flex;margin-top:22px;padding:14px 24px;border-radius:999px;background:#fff;color:#1E1E1E!important;text-decoration:none;font-size:13px;font-weight:700;letter-spacing:1px}
+.wh-swap>*{transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+.wh-swap.out>*{opacity:0;transform:translateY(14px)}
+.wh-swap>*:nth-child(2){transition-delay:.04s}.wh-swap>*:nth-child(3){transition-delay:.08s}.wh-swap>*:nth-child(4){transition-delay:.12s}.wh-swap>*:nth-child(5){transition-delay:.16s}
+.wh-idx{position:absolute;right:clamp(24px,5vw,80px);top:0;bottom:0;z-index:5;display:flex;flex-direction:column;justify-content:center;gap:4px;padding-top:60px;list-style:none;margin:0}
+.wh-idx button{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:flex-start;gap:12px;padding:5px 0;font-size:14px;color:#6E6E75;transition:color .3s}
+.wh-idx button b{font-weight:400;font-size:11px;letter-spacing:.18em;font-variant-numeric:tabular-nums}
+.wh-idx button i{display:block;width:14px;height:1px;background:currentColor;transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.wh-idx button:hover{color:#C8C8CE}
+.wh-idx button.on{color:#fff}.wh-idx button.on i{width:44px}
+.wh-idx button:focus-visible{outline:2px solid #A8DCFF;outline-offset:3px}
+.wh-cnt{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:5;font-size:11px;letter-spacing:.24em;color:#8A8A90;font-variant-numeric:tabular-nums;white-space:nowrap}
+.wh-cnt b{color:#fff;font-weight:500}
+.wh-be{background:radial-gradient(120% 90% at 20% 0%,#2E6BFF 0%,#0057FF 45%,#0039B3 100%)!important;display:flex!important;flex-direction:column;justify-content:space-between;padding:clamp(22px,2.4vw,34px)}
+.wh-be .be-logo{position:relative;font-family:"DM Sans",sans-serif;font-weight:700;font-size:clamp(70px,8vw,120px);line-height:.8;letter-spacing:-.04em;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.wh-be .be-txt{position:relative;font-family:Antonio,sans-serif;font-weight:500;text-transform:uppercase;font-size:clamp(34px,3.4vw,54px);line-height:.95}
+.wh-be .be-txt small{display:block;margin-bottom:14px;font-family:"DM Sans",sans-serif;font-size:11px;letter-spacing:.22em;font-weight:400;opacity:.8}
+.wh-be::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.22) 1px,transparent 1.3px);background-size:18px 18px;opacity:.5;pointer-events:none}
+.wh-be:hover .be-logo{transform:translateY(-4px)}
+/* reduced motion: plain grid */
+.wh.flat .wh-stage{position:relative;height:auto;overflow:visible;padding:140px clamp(20px,5vw,80px) 60px}
+.wh.flat .wh-big,.wh.flat .wh-idx,.wh.flat .wh-cnt,.wh.flat .wh-cur,.wh.flat .wh-stars{display:none}
+.wh.flat .wh-info{position:relative;left:auto;width:auto;margin-bottom:30px}
+.wh.flat .wh-deck{position:static;transform:none;width:auto;aspect-ratio:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.wh.flat .wh-c{position:relative;aspect-ratio:4/5;transform:none!important;opacity:1!important}
+
+
+</style>
+<style>.t-bm .bm-bg{position:absolute;inset:-10%;background:radial-gradient(34% 46% at 68% 18%,rgba(108,104,214,.95),rgba(108,104,214,0) 100%),radial-gradient(30% 42% at 30% 98%,rgba(66,150,170,.9),rgba(66,150,170,0) 100%),radial-gradient(45% 60% at 50% 55%,rgba(52,64,190,.85),rgba(52,64,190,0) 100%),linear-gradient(120deg,#070A2E 0%,#151C6E 38%,#2A2E9A 62%,#11155A 100%);animation:bmdrift 16s ease-in-out infinite alternate}/* La Guajira tile: the sun, the heart and the robot take turns, each on its own gradient */
+.lg3{position:absolute;inset:0;overflow:hidden;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}.lg3-s{position:absolute;inset:0;display:grid;place-items:center;opacity:0;animation:lg3Show 9s ease-in-out infinite}.lg3{background:linear-gradient(180deg,#232A5A 0%,#1A1F47 55%,#151938 100%)}.lg3::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(1.3px 1.3px at 14% 22%,#fff 60%,transparent),radial-gradient(1px 1px at 82% 16%,#fff 60%,transparent),radial-gradient(1.4px 1.4px at 74% 78%,#fff 60%,transparent),radial-gradient(1px 1px at 22% 84%,#fff 60%,transparent),radial-gradient(1px 1px at 90% 52%,#fff 60%,transparent);opacity:.6}.lg3-s{--g:255,194,75}.lg3-s::before{content:'';position:absolute;left:50%;top:50%;width:62%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:1.5px solid rgba(var(--g),.45)}.lg3-s.s1{--g:255,194,75;background:radial-gradient(95% 70% at 50% 0%,rgba(var(--g),.62),transparent 80%),radial-gradient(70% 50% at 50% 50%,rgba(var(--g),.42),transparent 75%),radial-gradient(90% 55% at 50% 105%,rgba(var(--g),.34),transparent 80%)}.lg3-s.s2{--g:255,93,114;background:radial-gradient(95% 70% at 50% 0%,rgba(var(--g),.62),transparent 80%),radial-gradient(70% 50% at 50% 50%,rgba(var(--g),.42),transparent 75%),radial-gradient(90% 55% at 50% 105%,rgba(var(--g),.34),transparent 80%);animation-delay:3s}.lg3-s.s3{--g:169,139,255;background:radial-gradient(95% 70% at 50% 0%,rgba(var(--g),.62),transparent 80%),radial-gradient(70% 50% at 50% 50%,rgba(var(--g),.42),transparent 75%),radial-gradient(90% 55% at 50% 105%,rgba(var(--g),.34),transparent 80%);animation-delay:6s}.lg3-c{display:block;width:40%;filter:drop-shadow(0 0 26px rgba(var(--g),.55));animation:lg3Pop 9s ease-in-out infinite}.lg3-s.s2 .lg3-c{width:34%;animation-delay:3s}.lg3-s.s3 .lg3-c{width:36%;animation-delay:6s}.lg3-c svg{width:100%;height:auto;display:block}.lg3-s.s1{animation-delay:0s}.tile:hover .lg3{transform:scale(1.05)}@media (prefers-reduced-motion:reduce){.lg3-s,.lg3-c{animation:none!important}.lg3-s.s1{opacity:1}}/* the sun reacts like on the website: a double blink, rosy cheeks and a bigger grin */
+.lg3 .sun-eye,.lg3 .sun-smile,.lg3 .sun-cheek{transform-box:fill-box;transform-origin:center}.lg3 .sun-eye{animation:sunBlink 9s ease-in-out infinite}.lg3 .sun-smile{animation:sunGrin 9s ease-in-out infinite}.lg3 .sun-cheek{animation:sunBlush 9s ease-in-out infinite}.lg3-s.s1 .lg3-c svg{animation:sunWiggle 9s ease-in-out infinite;transform-origin:50% 60%}@media (prefers-reduced-motion:reduce){.lg3 .sun-eye,.lg3 .sun-smile,.lg3 .sun-cheek,.lg3-s.s1 .lg3-c svg{animation:none}}/* Pentaleap tile: sleek and still; red field, the logo never moves, a fine line slowly traces a pentagon around it and a soft sheen passes */
+.pl-tile{position:absolute;inset:0;overflow:hidden;background:conic-gradient(from 200deg at 50% 46%,#18233A 0deg,#3A4566 60deg,#7A4A6C 130deg,#B2414E 185deg,#E8332A 230deg,#A73A44 290deg,#18233A 360deg)}.pl-tile::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 45% at 50% 46%,transparent 40%,rgba(12,10,24,.35));pointer-events:none}.pl-mark{animation:plTurn 9s cubic-bezier(.65,0,.35,1) infinite;transform-origin:50% 54%;position:absolute;left:33%;right:33%;top:41%;aspect-ratio:362/344;translate:0 -50%;background:url(./assets/pl-logo-mark.png) center/contain no-repeat;filter:drop-shadow(0 18px 34px rgba(10,8,22,.55))}.pl-sheen{position:absolute;inset:-20%;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.16) 50%,transparent 58%);transform:translateX(-70%);animation:plSheen 9s ease-in-out infinite;pointer-events:none}.pl-word{position:absolute;z-index:1;left:27%;right:27%;top:61%;height:7%;background:url(./assets/pl-logo-word.png) center/contain no-repeat}@media (prefers-reduced-motion:reduce){.pl-mark{animation:none}.pl-sheen{display:none}}/* Crealytics tile: a performance line draws itself and the yellow arrow rides it up to a 5× result */
+.tile .cr-tile{position:absolute;inset:0;width:100%;height:100%;display:block}/* ERGO tile: the logo big and whole, a plane circling the globe on a dotted route */
+.er-tile{position:absolute;inset:0;overflow:hidden;background:#FFC32F}.er-tile::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(80% 40% at 50% 0%,rgba(255,255,255,.12),transparent 75%),radial-gradient(85% 40% at 50% 100%,rgba(120,100,70,.08),transparent 75%)}.tile .er-tile video{position:absolute;left:-8%;top:50%;width:116%;height:auto;transform:translateY(-50%);object-fit:fill;-webkit-mask-image:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent)}.tile:hover .er-tile video{transform:translateY(-50%) scale(1.04)}/* Blacklane tile: sunset sky, a plane drifts across, the horizon glow breathes */
+.bl-tile{position:absolute;inset:0;overflow:hidden;background:linear-gradient(180deg,#0D0D11 0%,#151419 20%,#18181E 30%,#352A32 40%,#574143 50%,#856558 60%,#92725B 65%,#825E55 70%,#643D4E 80%,#37232A 90%,#22181F 100%);transition:transform 1.2s cubic-bezier(.16,1,.3,1)}.bl-glow{position:absolute;left:-20%;right:-20%;top:52%;height:26%;background:radial-gradient(50% 50% at 50% 50%,rgba(255,214,170,.26),transparent 70%)}.bl-plane{position:absolute;top:21%;left:0;width:7%;aspect-ratio:1;transform:rotate(90deg);animation:blFly 11s linear infinite}.bl-plane svg{width:100%;height:100%;display:block;filter:drop-shadow(0 0 6px rgba(255,255,255,.5))}.bl-plane::after{content:'';position:absolute;left:50%;top:100%;width:2px;height:520%;margin-left:-1px;background:linear-gradient(180deg,rgba(255,255,255,.55),transparent)}.bl-tile .bl-logo{inset:auto!important;left:50%!important;top:45%!important}.bl-logo{position:absolute!important;left:50%!important;top:45%!important;width:80%!important;height:auto!important;transform:translate(-50%,-50%)!important;object-fit:contain!important;transition:none!important}.bl-pass{position:absolute;left:0;right:0;top:51.5%;padding-left:.9em;text-align:center;font:500 clamp(10px,1vw,15px)/1 'DM Sans',sans-serif;letter-spacing:.9em;color:rgba(255,255,255,.8)}.bl-tag{position:absolute;left:0;right:0;bottom:3.5%;text-align:center;font:500 clamp(6px,.6vw,9px)/1 'DM Sans',sans-serif;letter-spacing:.35em;color:rgba(255,255,255,.7)}@media (prefers-reduced-motion:reduce){.bl-tile *{animation:none!important}.bl-plane{left:46%;top:21%}}.tile.t-bm video{position:relative;object-fit:cover;transform:scale(.62);mix-blend-mode:screen}.tile.t-bm:hover video{transform:scale(.68)}@keyframes bmdrift{to{transform:translate3d(-3%,2%,0) scale(1.06)}}@keyframes lg3Show{0%{opacity:0}6%,30%{opacity:1}36%,100%{opacity:0}}@keyframes lg3Pop{0%{transform:scale(.7) translateY(8%)}8%{transform:scale(1.04)}14%,30%{transform:scale(1)}36%,100%{transform:scale(.9)}}@keyframes sunBlink{0%,11%,13.5%,15%,17.5%,100%{transform:scaleY(1)}12.2%,16.3%{transform:scaleY(.08)}}@keyframes sunGrin{0%,8%,30%,100%{transform:scale(1)}14%,24%{transform:scale(1.18,1.35)}}@keyframes sunBlush{0%,8%,30%,100%{opacity:.85;transform:scale(1)}14%,24%{opacity:1;transform:scale(1.2)}}@keyframes sunWiggle{0%,9%,27%,100%{transform:rotate(0)}12%{transform:rotate(-6deg)}16%{transform:rotate(5deg)}20%{transform:rotate(-3deg)}23%{transform:rotate(0)}}@keyframes plTurn{0%,48%{transform:rotate(0)}76%,100%{transform:rotate(360deg)}}@keyframes plSheen{0%,50%{transform:translateX(-70%)}72%,100%{transform:translateX(70%)}}@keyframes blFly{from{left:-10%;top:24%}to{left:105%;top:16%}}.wt-art.tile{position:absolute!important;inset:0;width:100%;height:100%;aspect-ratio:auto;display:block;overflow:hidden;background:var(--c);border-radius:inherit}
+.wt-art img,.wt-art video{width:100%;height:100%;object-fit:cover;display:block}
+</style>
+<script>(function(){
+  var work = [
+    ['bettermile.html','Bettermile','Making the last mile better','./assets/bettermile-hero-b-poster.jpg','#151C6E','./assets/bettermile-hero-b.mp4','bm'],
+    ['la-guajira-enciende.html','La Guajira Enciende','Switching on young minds','./assets/lg-sun.svg','#15143A',null,'lg'],
+    ['crealytics.html','Crealytics','Setting the retail media agenda','./assets/16c5e7f023970782b320c5b78b07375a.jpg','#23A8AF',null,'cr'],
+    ['pentaleap.html','Pentaleap','A quantum leap for retail media','./assets/pentaleap-clean.jpg','#1B1428',null,'pl'],
+    ['blacklane.html','Blacklane','Stay in airplane mode for longer','./assets/work-blacklane.jpg','#2d2b38',null,'bl'],
+    ['insuring-digital-nomads.html','ERGO','Insuring digital nomads','./assets/ergo-nomad-logo-loop.jpg?v=3','#282D4B',null,'er'],
+    ['garbarino.html','Garbarino','Brand story: one global ocean','./assets/garbarino-loop-poster.jpg','#b8975a','./assets/garbarino-loop.mp4','gb'],
+    ['celia.html','Celia','Coffee packaging for a new generation','./assets/celia-thumb.jpg','#91A6A9','./assets/celia-thumb.mp4','ce'],
+    ['del-costat.html','Del Costat','Branding for a tapas bar in Barcelona','./assets/dc-thumb.jpg','#c8102e','./assets/dc-thumb.mp4','dc'],
+  ['sostenme.html','SosténME','An exhibition about everything you didn’t know about the bra','./assets/sm-thumb.jpg?v=2','#F46B9F','./assets/sm-thumb.mp4?v=2','sm'],
+  ['nothing-like-doing-nothing.html','Nothing like doing nothing','A pop-up trench that gave students permission to rest','./assets/nd-thumb.jpg','#111111','./assets/nd-thumb.mp4?v=3','nd']
+  ];
+var keys={};work.forEach(function(w){if(w[6])keys[w[0]]=w;});
+window.TILEART=function(href){var w=keys[href];if(!w)return '';
+ return '<span class="tile wt-art'+(w[6]?' t-'+w[6]:'')+'" style="--c:'+w[4]+'">'+(function(w){return `${w[6] === 'bm' ? '<span class="bm-bg" aria-hidden="true"></span>' : ''}${w[6] === 'er' ? '<span class="er-tile" role="img" aria-label="ERGO Nomad: the logo with a spinning globe, looping"><video src="./assets/ergo-nomad-logo-loop.mp4?v=3" poster="./assets/ergo-nomad-logo-loop.jpg?v=3" autoplay muted loop playsinline preload="metadata"></video></span>' : w[6] === 'cr' ? '<svg class="cr-tile" viewBox="0 0 482 634" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Crealytics: a performance line climbs and the yellow arrow rides it to the top"><rect width="482" height="634" fill="#23A8AF"/><line x1="40" x2="442" y1="170" y2="170" stroke="#ffffff" stroke-opacity=".18" stroke-width="2"/><line x1="40" x2="442" y1="280" y2="280" stroke="#ffffff" stroke-opacity=".18" stroke-width="2"/><line x1="40" x2="442" y1="390" y2="390" stroke="#ffffff" stroke-opacity=".18" stroke-width="2"/><line x1="40" x2="442" y1="500" y2="500" stroke="#ffffff" stroke-opacity=".18" stroke-width="2"/><rect x="70" y="470" width="34" height="90" rx="8" fill="#ffffff" fill-opacity=".14"/><rect x="140" y="440" width="34" height="120" rx="8" fill="#ffffff" fill-opacity=".14"/><rect x="210" y="420" width="34" height="140" rx="8" fill="#ffffff" fill-opacity=".14"/><rect x="280" y="380" width="34" height="180" rx="8" fill="#ffffff" fill-opacity=".14"/><rect x="350" y="300" width="34" height="260" rx="8" fill="#ffffff" fill-opacity=".14"/><rect x="420" y="230" width="34" height="330" rx="8" fill="#ffffff" fill-opacity=".14"/><path d="M60 500 C 120 490, 150 430, 200 440 S 270 470, 300 380 S 360 300, 410 170" fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="10" stroke-linecap="round"/><path d="M60 500 C 120 490, 150 430, 200 440 S 270 470, 300 380 S 360 300, 410 170" fill="none" stroke="#FFFEE8" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"><animate attributeName="stroke-dashoffset" values="100;0;0" keyTimes="0;.7;1" dur="5s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.82;.95;1" dur="5s" repeatCount="indefinite"/></path><g><animateMotion dur="5s" repeatCount="indefinite" rotate="auto" keyPoints="0;1;1" keyTimes="0;.7;1" calcMode="linear" path="M60 500 C 120 490, 150 430, 200 440 S 270 470, 300 380 S 360 300, 410 170"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.06;.8;.9;1" dur="5s" repeatCount="indefinite"/><circle r="40" fill="#FCB711" stroke="#23A8AF" stroke-width="7"/><path d="M-8 -16 L8 0 L-8 16" fill="none" stroke="#FFFEE8" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></g><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.62;.7;.9;.97" dur="5s" repeatCount="indefinite"/><rect x="318" y="82" width="124" height="56" rx="28" fill="#FCB711"/><text x="380" y="119" text-anchor="middle" font-family="DM Sans,Arial,sans-serif" font-size="28" font-weight="700" fill="#1d1d1f">5×</text></g></svg>' : w[6] === 'pl' ? '<span class="pl-tile" role="img" aria-label="Pentaleap logo on red, a fine line tracing a pentagon around it"><i class="pl-mark"></i><i class="pl-sheen"></i><i class="pl-word"></i></span>' : w[6] === 'lg' ? '<span class="lg3" role="img" aria-label="La Guajira Enciende characters: the sun, the heart and the robot"><span class="lg3-s s1"><i class="lg3-c"><svg viewBox="0 0 300 300"><defs><linearGradient id="lgR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFA640"/><stop offset=".55" stop-color="#FFB24D"/><stop offset="1" stop-color="#FFD58A"/></linearGradient><radialGradient id="lgF" cx="50%" cy="30%" r="75%"><stop offset="0" stop-color="#FFF3D4"/><stop offset=".55" stop-color="#FCD99A"/><stop offset="1" stop-color="#F2B866"/></radialGradient></defs><circle cx="150" cy="150" r="150" fill="url(#lgR)"/><circle cx="150" cy="150" r="127" fill="#13123A"/><circle cx="150" cy="150" r="111" fill="url(#lgF)"/><ellipse class="sun-eye" cx="114" cy="122" rx="13" ry="18" fill="#5A2A0C"/><ellipse class="sun-eye" cx="186" cy="122" rx="13" ry="18" fill="#5A2A0C"/><ellipse class="sun-cheek" cx="96" cy="160" rx="21" ry="12" fill="#F59A86" opacity=".85"/><ellipse class="sun-cheek" cx="204" cy="160" rx="21" ry="12" fill="#F59A86" opacity=".85"/><path class="sun-smile" d="M113 156 Q150 200 187 156" fill="none" stroke="#5A2A0C" stroke-width="11" stroke-linecap="round"/></svg></i></span><span class="lg3-s s2"><i class="lg3-c"><svg viewBox="0 0 24 22"><defs><radialGradient id="lgH" cx=".38" cy=".3" r=".75"><stop offset="0" stop-color="#ffd0d7"/><stop offset=".45" stop-color="#ff8f9f"/><stop offset="1" stop-color="#ff5d72"/></radialGradient></defs><path fill="url(#lgH)" d="M12 21.4l-1.5-1.3C5.4 15.4 2 12.3 2 8.5 2 5.4 4.4 3 7.5 3c1.7 0 3.4.8 4.5 2.1C13.1 3.8 14.8 3 16.5 3 19.6 3 22 5.4 22 8.5c0 3.8-3.4 6.9-8.5 11.5L12 21.4z"/></svg></i></span><span class="lg3-s s3"><i class="lg3-c"><svg viewBox="-10 -10 92 104"><defs><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a1f5c"/><stop offset="1" stop-color="#17123a"/></linearGradient><radialGradient id="lgE"><stop offset=".3" stop-color="#f2fffe"/><stop offset=".45" stop-color="#3fe0d0"/></radialGradient></defs><rect x="34.5" y="4" width="3" height="16" rx="1.5" fill="#bda4ff"/><circle cx="36" cy="4" r="6" fill="url(#lgE)"/><rect x="1.5" y="17.5" width="69" height="53" rx="17" fill="url(#lgB)" stroke="#bda4ff" stroke-width="3"/><circle cx="20" cy="38" r="7" fill="url(#lgE)"/><circle cx="52" cy="38" r="7" fill="url(#lgE)"/><rect x="26" y="52" width="20" height="3" rx="1.5" fill="#7fe0d8"/></svg></i></span></span>' : w[6] === 'bl' ? '<span class="bl-tile" role="img" aria-label="Blacklane PASS: a plane crosses a sunset sky"><i class="bl-glow"></i><i class="bl-plane"><svg viewBox="0 0 24 24" fill="#fff"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></i><img class="bl-logo" src="./assets/blacklane-logo-white.png" alt=""><b class="bl-pass">PASS</b></span>' : w[5] ? `<video src="${w[5]}" poster="${w[3]}" autoplay muted loop playsinline preload="metadata" aria-label="${w[1]}"></video>` : `<img src="${w[3]}" alt="${w[1]}" loading="lazy">`}`;})(w)+'</span>';};
+})();</script>
+<script>(function(){
+var P=[
+ ['bettermile.html','Bettermile','Making the last mile better.','2025 – now',['Brand','Product marketing','Motion'],'./assets/work-bettermile.jpg','26 49 213'],
+ ['la-guajira-enciende.html','La Guajira Enciende','Energy literacy and a digital classroom for Wayúu communities.','2026',['Social impact','Product'],'./assets/work-la-guajira-enciende.jpg','255 155 61'],
+ ['crealytics.html','Crealytics','Setting the retail media agenda.','2018 – 2025',['Product marketing','Content','Motion'],'./assets/16c5e7f023970782b320c5b78b07375a.jpg','22 140 120'],
+ ['pentaleap.html','Pentaleap','A quantum leap for retail media: a brand built from zero.','2024',['Brand','Web'],'./assets/work-pentaleap.jpg','179 38 58'],
+ ['blacklane.html','Blacklane','Stay in airplane mode for longer.','2018',['Brand','Launch campaign'],'./assets/work-blacklane.jpg','208 147 122'],
+ ['garbarino.html','Garbarino','Brand story: one global ocean.','2021',['Motion','Brand'],'./assets/garbarino-loop-poster.jpg','184 151 90'],
+ ['insuring-digital-nomads.html','ERGO','A research-led go-to-market for digital nomads.','2018',['Product marketing','Research'],'./assets/work-insuring-digital-nomads.jpg','227 43 54'],
+ ['celia.html','Celia','Concept project: coffee packaging for a new generation.','2018',['Concept project','Packaging'],'./assets/celia-thumb.jpg','150 100 70'],
+ ['del-costat.html','Del Costat','Concept project: branding for a tapas bar in Barcelona.','2016',['Concept project','Brand'],'./assets/dc-thumb.jpg','175 29 29'],
+ ['sostenme.html','SosténME','Concept project: an exhibition about everything you didn’t know about the bra.','2015',['Concept project','Exhibition design','Brand'],'./assets/sm-thumb.jpg?v=2','244 107 159'],
+ ['nothing-like-doing-nothing.html','Nothing like doing nothing','Bachelor thesis: a pop-up trench that gave students permission to rest.','2016',['Bachelor thesis','Installation','Research'],'./assets/nd-thumb.jpg','20 163 163'],
+ ['hombre-pieza.html','Hombre/Pieza','A book on the stories techno spaces borrow to transform us.','2016',['Book','Research','Editorial design'],'./assets/work-hombre-pieza.webp','59 242 160']];
+var N=P.length;
+function esc(s){return s.replace(/&/g,'&amp;');}
+function nn(i){return String(i+1).padStart(2,'0');}
+var HTML='<section class="wh" aria-label="Work"><div class="wh-stage"><div class="wh-glow"></div><div class="wh-stars"></div>'
++'<div class="wh-big" aria-hidden="true">'+P.map(function(p,i){return '<span data-i="'+i+'">'+esc(p[1])+'</span>';}).join('')+'</div>'
++'<div class="wh-info"><p class="lbl">WORK · MISSION LOG</p><div class="wh-cur wh-swap" aria-live="polite"></div></div>'
++'<div class="wh-deck"><span class="wh-trail"></span>'+P.map(function(p,i){return (p[7]?'<a class="wh-c wh-be" href="'+p[0]+'" target="_blank" rel="noopener" data-i="'+i+'" aria-label="More work on Behance (opens in a new tab)" style="z-index:'+(N-i)+'"><span class="be-logo" aria-hidden="true">Bē</span><span class="be-txt"><small>END OF LOG · ARCHIVE</small>More missions<br>on Behance</span><span class="arr" aria-hidden="true">↗</span></a>':'<a class="wh-c" href="'+p[0]+'" data-i="'+i+'" aria-label="'+esc(p[1])+'" style="z-index:'+(N-i)+'">'+(TILEART(p[0])||'<img src="'+p[5]+'" alt="" loading="'+(i<3?'eager':'lazy')+'">')+'<span class="arr" aria-hidden="true">↗</span></a>');}).join('')+'</div>'
++'<ul class="wh-idx">'+P.map(function(p,i){return '<li><button data-i="'+i+'"><b>'+nn(i)+'</b><i></i>'+esc(p[1])+(p[7]?' ↗':'')+'</button></li>';}).join('')+'</ul>'
++'<div class="wh-cnt"><b class="n">01</b> / '+String(N).padStart(2,'0')+' &nbsp;·&nbsp; SCROLL TO LAUNCH ↓</div>'
++'</div></section>';
+var t=setInterval(function(){
+  var m=document.getElementById('work-index'); if(!m) return; 
+  if(m.dataset.done) return; m.dataset.done=1; m.innerHTML=HTML;
+  var wh=m.querySelector('.wh'),stage=wh.querySelector('.wh-stage'),deck=wh.querySelector('.wh-deck'),cs=[].slice.call(wh.querySelectorAll('.wh-c')),bigs=[].slice.call(wh.querySelectorAll('.wh-big span')),idx=[].slice.call(wh.querySelectorAll('.wh-idx button')),cur=wh.querySelector('.wh-cur'),cnt=wh.querySelector('.wh-cnt .n'),trail=wh.querySelector('.wh-trail');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,act=-1,ft;
+  function info(i){var p=P[i];cur.classList.add('out');clearTimeout(ft);ft=setTimeout(function(){cur.innerHTML='<span class="i">'+nn(i)+' / '+String(N).padStart(2,'0')+' · '+p[3]+'</span><h2>'+esc(p[1])+'</h2><p>'+esc(p[2])+'</p><span class="tg">'+p[4].map(function(x){return '<span>'+x+'</span>'}).join('')+'</span>'+(p[7]?'<a href="'+p[0]+'" target="_blank" rel="noopener">VISIT MY BEHANCE ↗</a>':'<a href="'+p[0]+'">OPEN MISSION ↗</a>');cur.classList.add('out');requestAnimationFrame(function(){requestAnimationFrame(function(){cur.classList.remove('out')})});},act<0?0:220);}
+  if(reduce){wh.classList.add('flat');info(0);return;}
+  function size(){
+    var vw=innerWidth,vh=innerHeight;
+    deck.style.setProperty('--w',Math.min((vh-230)*.8,vw*.3,520)+'px');
+    wh.style.height=(vh+(N-1)*vh*.6)+'px';update();
+  }
+  function update(){
+    var r=wh.getBoundingClientRect(),total=wh.offsetHeight-innerHeight,p=Math.max(0,Math.min(1,-r.top/Math.max(1,total)));
+    var pos=p*(N-1),vh=innerHeight;stage.style.setProperty('--p',p.toFixed(3));
+    cs.forEach(function(c,i){var d=i-pos,x,y,ro,s,o,br;
+      if(d<=0){var k=-d;y=-k*vh*1.15;x=k*40;ro=k*-7;s=1-k*.04;o=k>.95?0:1;br=1;}
+      else{var k=Math.min(d,3);y=k*26;x=0;ro=(i%2?1:-1)*k*3.2;s=1-k*.07;o=d>3?0:1;br=1-Math.min(d,1)*.45-Math.max(0,d-1)*.1;}
+      c.style.setProperty('--x',x.toFixed(1)+'px');c.style.setProperty('--y',y.toFixed(1)+'px');c.style.setProperty('--r',ro.toFixed(2)+'deg');c.style.setProperty('--s',s.toFixed(3));c.style.setProperty('--o',o);c.style.setProperty('--br',br.toFixed(2));});
+    bigs.forEach(function(b,i){b.style.setProperty('--d',(i-pos).toFixed(3));});
+    var f=pos-Math.floor(pos);trail.style.setProperty('--t',(Math.sin(f*Math.PI)*.8).toFixed(2));
+    var i=Math.round(pos);
+    if(i!==act){if(act>-1){cs[act].classList.remove('on');idx[act].classList.remove('on');}act=i;cs[i].classList.add('on');idx[i].classList.add('on');stage.style.setProperty('--acc',P[i][6]);cnt.textContent=nn(i);info(i);}
+  }
+  function go(i){i=Math.max(0,Math.min(N-1,i));var total=wh.offsetHeight-innerHeight;scrollTo({top:wh.getBoundingClientRect().top+scrollY+total*(i/(N-1)),behavior:'smooth'});}
+  cs.forEach(function(c,i){c.addEventListener('click',function(e){if(i!==act){e.preventDefault();go(i);}});});
+  idx.forEach(function(b,i){b.addEventListener('click',function(){go(i)});});
+  addEventListener('keydown',function(e){var r=wh.getBoundingClientRect();if(r.top>1||r.bottom<innerHeight-1)return;if(e.key==='ArrowRight'){e.preventDefault();go(act+1)}else if(e.key==='ArrowLeft'){e.preventDefault();go(act-1)}});
+  addEventListener('scroll',function(){requestAnimationFrame(update)},{passive:true});addEventListener('resize',size);
+  size();
+},150);
+})();
+</script>
+
+<style>
+/* ================= Work · mobile stack ================= */
+.wm{display:none}
+@media (max-width:860px){
+  .wh{display:none!important}
+  .wm{display:block;padding:112px 16px 40px}
+  .wm-head{padding:0 6px}
+  .wm-head h1{margin:12px 0 0;font-family:Antonio,sans-serif;font-weight:500;text-transform:uppercase;font-size:clamp(44px,13vw,64px);line-height:.95}
+  .wm-head p{margin:12px 0 0;font-size:16px;line-height:1.5;color:#A9A9AF}
+  .wm-bar{position:sticky;top:76px;z-index:30;display:flex;align-items:center;gap:12px;margin:22px -16px 14px;padding:14px 22px;background:transparent;font-size:12px;letter-spacing:.18em;color:#A9A9AF;font-variant-numeric:tabular-nums}
+  .wm-bar b{color:#fff;font-weight:500}
+  .wm-bar i{flex:1;height:2px;border-radius:2px;background:#3A3A40;overflow:hidden;position:relative}
+  .wm-bar i::after{content:'';position:absolute;inset:0;background:#fff;transform-origin:0 50%;transform:scaleX(var(--p,0));transition:transform .3s}
+  .wm-c{position:sticky;top:124px;display:block;aspect-ratio:4/5;max-height:calc(100svh - 150px);margin-left:auto;margin-right:auto;margin-bottom:22vh;border-radius:22px;overflow:hidden;text-decoration:none;color:#fff;background:#252528;transform-origin:50% 0;
+    transform:scale(calc(1 - var(--k,0) * .08)) translateY(calc(var(--k,0) * -14px));filter:brightness(calc(1 - var(--k,0) * .45));box-shadow:0 -12px 40px -14px rgba(0,0,0,.7);will-change:transform}
+  .wm-c:last-child{margin-bottom:6vh}
+  .wm-c img,.wm-c video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.18);transition:transform 2.4s cubic-bezier(.16,1,.3,1),opacity .6s}
+  .wm-c video{opacity:0}.wm-c.play video{opacity:1}
+  .wm-c.in img,.wm-c.in video{transform:scale(1.02)}
+  .wm-c::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,transparent 24%,transparent 48%,rgba(0,0,0,.82) 100%);pointer-events:none}
+  .wm-top{position:absolute;left:18px;right:18px;top:16px;z-index:2;display:flex;justify-content:space-between;font-size:12px;letter-spacing:.14em}
+  .wm-top span{padding:6px 11px;border-radius:999px;background:rgba(20,20,22,.5);backdrop-filter:blur(8px)}
+  .wm-bot{position:absolute;left:20px;right:20px;bottom:20px;z-index:2}
+  .wm-name{display:block;overflow:hidden}
+  .wm-name b{display:block;font-family:Antonio,sans-serif;font-weight:500;text-transform:uppercase;font-size:clamp(40px,12vw,64px);line-height:.95;transform:translateY(105%);transition:transform .9s cubic-bezier(.2,.8,.2,1) .15s}
+  .wm-c.in .wm-name b{transform:none}
+  .wm-bot p{margin:10px 0 0;font-size:15px;line-height:1.45;color:rgba(255,255,255,.85);opacity:0;transform:translateY(10px);transition:opacity .6s .35s,transform .7s cubic-bezier(.2,.8,.2,1) .35s}
+  .wm-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;opacity:0;transition:opacity .6s .5s}
+  .wm-c.in .wm-bot p{opacity:1;transform:none}.wm-c.in .wm-row{opacity:1}
+  .wm-tags{display:flex;flex-wrap:wrap;gap:6px}
+  .wm-tags span{font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.3)}
+  .wm-go{flex:0 0 auto;width:48px;height:48px;border-radius:50%;background:#fff;color:#1E1E1E;display:flex;align-items:center;justify-content:center;font-size:19px}
+  .wm-c:active{transform:scale(.98)}
+  .wm-be{background:radial-gradient(120% 90% at 20% 0%,#2E6BFF 0%,#0057FF 45%,#0039B3 100%)}
+  .wm-be::after{background:radial-gradient(rgba(255,255,255,.2) 1px,transparent 1.3px) 0 0/18px 18px!important;opacity:.5}
+  .wm-be .be-logo{position:absolute;left:20px;top:64px;z-index:2;font-family:"DM Sans",sans-serif;font-weight:700;font-size:96px;line-height:.8;letter-spacing:-.04em}
+  .wm-c:focus-visible{outline:3px solid #A8DCFF;outline-offset:3px}
+}
+@media (max-width:860px) and (prefers-reduced-motion: reduce){
+  .wm-c{position:relative;top:auto;transform:none!important;filter:none!important;margin-bottom:16px}
+  .wm-c img,.wm-c video,.wm-name b,.wm-bot p,.wm-row{transition:none!important;transform:none!important;opacity:1!important}
+}
+</style>
+<script>
+(function(){
+var P=[
+ ['bettermile.html','Bettermile','Making the last mile better.','2025 – now',['Brand','Product marketing','Motion'],'./assets/work-bettermile.jpg',''],
+ ['la-guajira-enciende.html','La Guajira Enciende','Energy literacy and a digital classroom for Wayúu communities.','2026',['Social impact','Product'],'./assets/work-la-guajira-enciende.jpg',''],
+ ['crealytics.html','Crealytics','Setting the retail media agenda.','2018 – 2025',['Product marketing','Content','Motion'],'./assets/16c5e7f023970782b320c5b78b07375a.jpg',''],
+ ['pentaleap.html','Pentaleap','A quantum leap for retail media: a brand built from zero.','2024',['Brand','Web'],'./assets/work-pentaleap.jpg',''],
+ ['blacklane.html','Blacklane','Stay in airplane mode for longer.','2018',['Brand','Launch campaign'],'./assets/work-blacklane.jpg',''],
+ ['garbarino.html','Garbarino','Brand story: one global ocean.','2021',['Motion','Brand'],'./assets/garbarino-loop-poster.jpg',''],
+ ['insuring-digital-nomads.html','ERGO','A research-led go-to-market for digital nomads.','2018',['Product marketing','Research'],'./assets/work-insuring-digital-nomads.jpg',''],
+ ['celia.html','Celia','Concept project: coffee packaging for a new generation.','2018',['Concept project','Packaging'],'./assets/celia-thumb.jpg',''],
+ ['del-costat.html','Del Costat','Concept project: branding for a tapas bar in Barcelona.','2016',['Concept project','Brand'],'./assets/dc-thumb.jpg',''],
+ ['sostenme.html','SosténME','Concept project: an exhibition about everything you didn’t know about the bra.','2015',['Concept project','Exhibition design','Brand'],'./assets/sm-thumb.jpg?v=2',''],
+ ['nothing-like-doing-nothing.html','Nothing like doing nothing','Bachelor thesis: a pop-up trench that gave students permission to rest.','2016',['Bachelor thesis','Installation','Research'],'./assets/nd-thumb.jpg',''],
+ ['hombre-pieza.html','Hombre/Pieza','A book on the stories techno spaces borrow to transform us.','2016',['Book','Research','Editorial design'],'./assets/work-hombre-pieza.webp','']];
+function esc(s){return s.replace(/&/g,'&amp;');}
+function nn(i){return String(i+1).padStart(2,'0');}
+var HTML='<div class="wm"><div class="wm-head"><p class="lbl">WORK</p><h1>Mission log</h1><p>Twelve missions. Scroll to stack them up, tap one to open it.</p></div>'
++'<div class="wm-bar" aria-hidden="true"><b class="wm-n">01</b> / 13<i></i></div>'
++'<div class="wm-list">'+P.map(function(p,i){return '<a class="wm-c" href="'+p[0]+'" data-i="'+i+'" style="z-index:'+(i+1)+'">'+(TILEART(p[0])||'<img src="'+p[5]+'" alt="" loading="'+(i<2?'eager':'lazy')+'">')+(p[6]&&!TILEART(p[0])?'<video data-src="'+p[6]+'" muted loop playsinline preload="none" aria-hidden="true"></video>':'')+'<span class="wm-top"><span>'+nn(i)+'</span><span>'+p[3]+'</span></span><span class="wm-bot"><span class="wm-name"><b>'+esc(p[1])+'</b></span><p>'+esc(p[2])+'</p><span class="wm-row"><span class="wm-tags">'+p[4].map(function(t){return '<span>'+t+'</span>'}).join('')+'</span><span class="wm-go" aria-hidden="true">↗</span></span></span></a>';}).join('')+'</div></div>';
+var t=setInterval(function(){
+  var m=document.getElementById('work-index'); if(!m||!m.querySelector('.wh')) return; clearInterval(t);
+  if(m.querySelector('.wm')) return;
+  m.insertAdjacentHTML('beforeend',HTML);
+  var wm=m.querySelector('.wm'),cs=[].slice.call(wm.querySelectorAll('.wm-c')),bar=wm.querySelector('.wm-bar'),num=wm.querySelector('.wm-n');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,act=-1;
+  function vplay(c,on){var v=c.querySelector('video');if(!v||reduce)return;if(on){if(!v.src)v.src=v.dataset.src;v.muted=true;var p=v.play();if(p&&p.then)p.then(function(){c.classList.add('play')}).catch(function(){});}else{c.classList.remove('play');v.pause();}}
+  function update(){
+    if(getComputedStyle(wm).display==='none')return;
+    var H=cs[0].offsetHeight,mb=parseFloat(getComputedStyle(cs[0]).marginBottom)||0,lt=wm.querySelector('.wm-list').getBoundingClientRect().top,stick=124,front=0;
+    var a=cs.map(function(c,i){var y=lt+i*(H+mb);return Math.max(0,Math.min(1,1-(y-stick)/(H*.9)));});
+    cs.forEach(function(c,i){var k=0;for(var j=i+1;j<cs.length;j++)k+=a[j];k=Math.min(k,1.6);if(!reduce)c.style.setProperty('--k',k.toFixed(3));if(a[i]>.35){c.classList.add('in');front=i;}});
+    if(front!==act){if(act>-1)vplay(cs[act],false);act=front;vplay(cs[act],true);num.textContent=nn(act);}
+    bar.style.setProperty('--p',(act/(cs.length-1)).toFixed(3));
+  }
+  addEventListener('scroll',function(){requestAnimationFrame(update)},{passive:true});addEventListener('resize',update);
+  update();setTimeout(update,400);
+},150);
+})();
+</script>
+<script>
+{
+  const RK = '<svg viewBox="0 0 56 104" class="rkt-svg"><defs><linearGradient id="wkBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#A8DCFF"/></linearGradient><linearGradient id="wkFin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8102E"/><stop offset="1" stop-color="#8A1E6E"/></linearGradient></defs><g class="flame"><path d="M19 2 Q28 -10 37 2 Q33 22 28 30 Q23 22 19 2z" fill="#E8102E" opacity=".9"/><path d="M24 2 Q28 -3 32 2 Q30 13 28 17 Q26 13 24 2z" fill="#fff" opacity=".85"/></g><path d="M14 40 L3 31 L6 54 L14 58z M42 40 L53 31 L50 54 L42 58z" fill="url(#wkFin)"/><path d="M28 100 C14 84 12 60 14 34 L42 34 C44 60 42 84 28 100z" fill="url(#wkBody)"/><path d="M16 34 L40 34 L38 28 L18 28z" fill="#E8102E"/><circle cx="28" cy="62" r="7.5" fill="#12318F" stroke="#fff" stroke-width="2"/></svg>';
+  const addRockets = setInterval(() => {
+    const stage = document.querySelector('.wh-stage'), bar = document.querySelector('.wm-bar i');
+    if (!stage || !bar) return;
+    clearInterval(addRockets);
+    if (!stage.querySelector('.wh-prog')) stage.insertAdjacentHTML('beforeend', '<div class="wh-prog" aria-hidden="true"><span class="rk">' + RK + '</span></div>');
+    if (!bar.querySelector('.rk')) bar.insertAdjacentHTML('beforeend', '<span class="rk" aria-hidden="true">' + RK + '</span>');
+  }, 150);
+}
+</script>
+<style id="er-tile-r2">.er-tile video{position:absolute!important;inset:0!important;left:0!important;top:0!important;width:100%!important;height:100%!important;transform:none!important;object-fit:cover!important;-webkit-mask-image:none!important;mask-image:none!important}</style>
+<style id="wall-bl">.wall video{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;display:block;filter:saturate(1.05) brightness(.82);flex:none}.wall .wall-bl{position:relative;display:block;width:100%;aspect-ratio:4/5;border-radius:10px;overflow:hidden;filter:saturate(1.05) brightness(.82);flex:none}.wall .wall-bl img.bl-logo{width:auto;aspect-ratio:auto;border-radius:0;filter:none}</style>
+<script>(function(){function fill(){if(!window.TILEART)return false;document.querySelectorAll('.wall-t[data-href]').forEach(function(el){var h=window.TILEART(el.getAttribute('data-href'));if(h){el.innerHTML=h;el.removeAttribute('data-href')}});return true}
+var n=0,t=setInterval(function(){if(fill()||++n>60)clearInterval(t)},100)})();</script>
+<style id="wall-t">.wall .wall-t{position:relative;display:block;width:100%;aspect-ratio:4/5;border-radius:10px;overflow:hidden;flex:none;filter:saturate(1.05) brightness(.82)}.wall .wall-t>.tile{position:absolute;inset:0;width:100%;height:100%;border-radius:0}.wall .wall-t>img{filter:none}</style>
+<style id="wall-fix">.wall .col>video,.wall .col>img,.wall .col>.wall-t,.wall .col>.wall-bl{width:100%!important;height:auto!important;aspect-ratio:4/5!important;object-fit:cover!important;display:block!important;margin:0!important;flex:none!important}.wall .wall-t .tile,.wall .wall-t .tile>*{border-radius:0}</style>
+<script id="cr-jump">(function(){var n=0,t=setInterval(function(){var a=document.querySelectorAll('svg.cr-tile:not([data-j])');a.forEach(function(s){s.setAttribute('data-j','1');try{s.setCurrentTime(3.2)}catch(e){}});if(++n>40)clearInterval(t)},250)})();</script></body>
+</html>

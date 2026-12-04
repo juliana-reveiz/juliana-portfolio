@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="sky" cx="50%" cy="46%" r="70%"><stop offset="0" stop-color="#2A2258"/><stop offset=".55" stop-color="#15143A"/><stop offset="1" stop-color="#0E0E27"/></radialGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFB050" stop-opacity=".45"/><stop offset=".6" stop-color="#FF8A30" stop-opacity=".12"/><stop offset="1" stop-color="#FF8A30" stop-opacity="0"/></radialGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFA640"/><stop offset=".55" stop-color="#FFB24D"/><stop offset="1" stop-color="#FFD58A"/></linearGradient>
+    <radialGradient id="face" cx="50%" cy="30%" r="75%"><stop offset="0" stop-color="#FFF3D4"/><stop offset=".55" stop-color="#FCD99A"/><stop offset="1" stop-color="#F2B866"/></radialGradient>
+  </defs>
+  <rect width="400" height="500" fill="url(#sky)"/>
+  <circle cx="200" cy="240" r="210" fill="url(#glow)"/>
+  <circle cx="200" cy="240" r="150" fill="url(#ring)"/>
+  <circle cx="200" cy="240" r="127" fill="#13123A"/>
+  <circle cx="200" cy="240" r="111" fill="url(#face)"/>
+  <ellipse cx="164" cy="212" rx="13" ry="18" fill="#5A2A0C"/>
+  <ellipse cx="236" cy="212" rx="13" ry="18" fill="#5A2A0C"/>
+  <ellipse cx="146" cy="250" rx="21" ry="12" fill="#F59A86" opacity=".85"/>
+  <ellipse cx="254" cy="250" rx="21" ry="12" fill="#F59A86" opacity=".85"/>
+  <path d="M163 246 Q200 290 237 246" fill="none" stroke="#5A2A0C" stroke-width="11" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,116 @@
+/*
+VOICE    playful space-mission portfolio, recreated from alreveiz.com (Wix)
+IDEA     a mission brief: black space bands, white pages, pastel orbit
+PICTURE  hero portrait from the Claude version; mission orbs; rocket timeline
+COLOUR   black #000 + white, Wix pink #FFB3D4, orange #F2795C, purple #6F1A7E
+TYPE     Anton (display) · Montserrat 700 (labels) · DM Sans (body)
+*/
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(./fonts/instrument-serif-latin-400-italic.woff2) format("woff2")}
+:root{--black:#000;--ink:#1d1d1f;--grey:#7d7d7d;--pink:#FFB3D4;--pink2:#FF98D6;--orange:#F2795C;--purple:#6F1A7E;--blue:#A8DCFF;--night:#0d0e14;--bar:70px;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--bar)}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+
+/* ---------- header (Wix black bar) ---------- */
+.bar{position:fixed;inset:0 0 auto 0;z-index:50;height:var(--bar);background:rgba(14,14,20,.42);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);border-bottom:1px solid rgba(255,255,255,.08);transition:background .4s,border-color .4s;display:flex;align-items:center;justify-content:space-between;padding:0 max(4vw,18px)}
+.bar .logo img{height:34px;display:block}
+.bar .right{display:flex;align-items:center;gap:clamp(28px,3.4vw,52px)}
+.nav{display:flex;gap:clamp(28px,3.4vw,52px)}
+.nav a{font:500 16px/1 "DM Sans",sans-serif;color:#fff;text-decoration:none;transition:color .25s}
+.nav a:hover,.nav a.on{color:var(--blue)}
+.soc{display:flex;gap:clamp(18px,2.6vw,40px);align-items:center}
+.soc a{display:flex;align-items:center;justify-content:center;min-width:34px;height:34px;color:#fff;text-decoration:none;font:800 19px/1 "DM Sans",sans-serif;letter-spacing:-.5px;transition:color .25s}
+.soc a:hover{color:var(--blue)}
+.soc .talk{font:700 13px/1 "DM Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.burger{all:unset;display:none;cursor:pointer;width:44px;height:44px;position:relative}
+.burger i,.burger i::before,.burger i::after{position:absolute;left:11px;width:22px;height:2px;background:#fff;content:'';transition:transform .3s,opacity .3s}
+.burger i{top:21px}.burger i::before{left:0;top:-7px}.burger i::after{left:0;top:7px}
+.menu-open .burger i{background:transparent}.menu-open .burger i::before{transform:translateY(7px) rotate(45deg)}.menu-open .burger i::after{transform:translateY(-7px) rotate(-45deg)}
+.drawer{position:fixed;inset:var(--bar) 0 0 0;z-index:49;background:rgba(8,8,12,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:30px;opacity:0;pointer-events:none;transition:opacity .3s}
+.drawer a{font:500 46px/1 Antonio,sans-serif;color:#fff;text-decoration:none;text-transform:uppercase}
+.drawer a:hover{color:var(--blue)}
+.drawer .soc{margin-top:10px}
+.drawer .soc a{width:48px;height:48px;font:800 24px/1 "DM Sans",sans-serif}.drawer .soc svg{width:24px;height:24px}
+.menu-open .drawer{opacity:1;pointer-events:auto}
+.menu-open .bar{background:rgba(8,8,12,.92)}
+.menu-open.bar-light .bar .logo img{filter:none}
+.menu-open.bar-light .burger i::before,.menu-open.bar-light .burger i::after{background:#fff}
+.menu-open{overflow:hidden}
+main{padding-top:var(--bar)}
+.overlap main{padding-top:0}
+/* bar turns to light glass over light sections */
+.bar-light .bar{background:rgba(255,255,255,.62);border-bottom-color:rgba(0,0,0,.06)}
+.bar-light .bar .logo img{filter:invert(1)}
+.bar-light .nav a,.bar-light .bar .soc a{color:#111}
+.bar-light .nav a:hover,.bar-light .nav a.on,.bar-light .bar .soc a:hover{color:#2B4BF6}
+.bar-light .burger i,.bar-light .burger i::before,.bar-light .burger i::after{background:#111}
+.bar-light.menu-open .burger i{background:transparent}
+.bar .logo img,.nav a,.bar .soc a,.burger i,.burger i::before,.burger i::after{transition:color .4s,filter .4s,background .4s}
+
+/* ---------- shared type ---------- */
+.lbl{margin:0;font:700 14px/1 Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#000;text-align:center}
+.lbl.w{color:#fff}
+.lead{margin:22px auto 0;max-width:660px;text-align:center;font-size:clamp(21px,2vw,27px);line-height:1.4;text-wrap:balance}
+.band{padding:clamp(64px,8vw,110px) max(5vw,18px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 28px;border-radius:999px;background:#000;color:#fff;text-decoration:none;font:700 13px/1 Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;transition:background .3s,color .3s}
+.btn:hover{background:var(--blue);color:#000}
+
+/* ---------- starfield (Wix space bands) ---------- */
+.space{position:relative;isolation:isolate;background:#05060b;color:#fff;overflow:hidden}
+.space::before,.space::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none}
+.space::before{background:radial-gradient(1.3px 1.3px at 12% 18%,#fff 60%,transparent),radial-gradient(1px 1px at 33% 62%,#fff 60%,transparent),radial-gradient(1.6px 1.6px at 71% 27%,#fff 60%,transparent),radial-gradient(1px 1px at 86% 74%,#fff 60%,transparent),radial-gradient(1.2px 1.2px at 52% 88%,#fff 60%,transparent),radial-gradient(1px 1px at 92% 12%,#fff 60%,transparent);background-size:340px 340px;opacity:.75;animation:tw 5s ease-in-out infinite alternate}
+.space::after{background:radial-gradient(1px 1px at 22% 40%,rgba(255,255,255,.7) 50%,transparent),radial-gradient(1px 1px at 64% 8%,rgba(255,255,255,.6) 50%,transparent),radial-gradient(1px 1px at 44% 72%,rgba(255,255,255,.55) 50%,transparent),radial-gradient(60% 50% at 70% 40%,rgba(80,70,140,.25),transparent 70%),radial-gradient(50% 60% at 20% 80%,rgba(60,90,160,.18),transparent 70%);background-size:150px 150px,190px 190px,120px 120px,100% 100%,100% 100%}
+@keyframes tw{to{opacity:.35}}
+
+/* ---------- footer (Wix "let's fly together") ---------- */
+.foot .bgv{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.foot.space::before,.foot.space::after{display:none}
+.foot{text-align:center;padding:clamp(80px,10vw,130px) max(5vw,18px) 40px}
+.foot .peace{font-size:42px;line-height:1}
+.foot h2{margin:22px 0 0;font:700 15px/1 Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.foot .mail{display:inline-block;margin-top:22px;font-size:clamp(24px,4.4vw,48px);font-weight:500;color:#fff;text-decoration:none;overflow-wrap:anywhere;transition:color .25s}
+.foot .mail:hover{color:var(--blue)}
+.foot .find{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:30px;font:700 14px/1 Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.foot .find .soc{gap:12px}
+.foot .find .soc a{border:1px solid rgba(255,255,255,.3);border-radius:50%;width:44px;height:44px}
+.foot .legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;max-width:1240px;margin:90px auto 0;padding-top:22px;border-top:1px solid rgba(255,255,255,.14);font-size:14px;color:#8a8a90}
+.foot .legal a{color:#8a8a90;text-decoration:none}.foot .legal a:hover{color:#fff}
+
+@media (max-width:860px){
+  .bar .right{display:none}
+  .burger{display:block}
+  .bar .logo img{height:28px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* ---------- shared page system (Work + About) ---------- */
+.night{background:var(--night);color:#fff}
+.stars{position:relative;isolation:isolate}
+.stars::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.55) 1px,transparent 1.3px),radial-gradient(rgba(255,255,255,.28) 1px,transparent 1.3px);background-size:140px 140px,53px 53px;background-position:0 0,27px 31px;opacity:.28}
+.ptag{display:inline-block;color:#fff;font:700 14px/1 Montserrat,sans-serif;letter-spacing:.22em;text-transform:uppercase;text-shadow:0 2px 16px rgba(0,0,0,.35)}
+.slbl{margin:0;display:flex;align-items:center;gap:12px;font:700 12px/1 Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+.slbl::before{content:'';width:22px;height:2px;background:var(--blue);flex:none}
+.phero{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(560px,100svh,940px);display:flex;align-items:flex-end;color:#fff;padding:0 max(5vw,18px) clamp(40px,6vw,72px);background:#111}
+.phero video,.phero>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.phero::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(13,14,20,.25) 0%,transparent 30%,rgba(13,14,20,.55) 70%,var(--night) 100%)}
+.phero .in{width:100%;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px 40px}
+.phero h1{margin:22px 0 0;max-width:760px;font:500 clamp(34px,4.4vw,60px)/1.04 "DM Sans",sans-serif;letter-spacing:-.02em;text-wrap:balance;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.phero h1 em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;font-size:1.12em;letter-spacing:-.01em}
+.phero .meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px;font:700 12px/1 Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.phero .meta b{color:var(--blue);font-weight:700}
+.down{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;background:rgba(255,255,255,.12);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;text-decoration:none;font:700 13px/1 Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;transition:background .3s,color .3s}
+.down:hover{background:var(--blue);color:#000}
+.nextband{display:block;text-decoration:none;color:#fff;padding:clamp(70px,9vw,120px) max(5vw,18px);border-top:1px solid rgba(255,255,255,.08)}
+.nextband .wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.nextband b{display:block;margin-top:16px;font:500 clamp(54px,9vw,140px)/.9 Antonio,sans-serif;text-transform:uppercase;letter-spacing:-.005em;transition:color .4s}
+.nextband .go{width:clamp(64px,7vw,96px);aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;transition:background .4s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.nextband .go svg{width:40%;height:40%}
+.nextband:hover b{color:var(--blue)}
+.nextband:hover .go{background:var(--blue);color:#000;transform:rotate(45deg)}
+.rkt-svg .flame{animation:flame .25s ease-in-out infinite alternate;transform-origin:50% 0}
+@keyframes flame{from{transform:scaleY(.8)}to{transform:scaleY(1.15)}}
+@media (max-width:700px){.phero .in{grid-template-columns:1fr}.down{justify-self:start}}

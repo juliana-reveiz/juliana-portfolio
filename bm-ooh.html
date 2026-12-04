@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OOH journey steps – interactive 3D preview</title>
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;background:#f5f6fb}.bmj{padding:clamp(20px,3vw,40px)!important}</style>
+<style id="no-glass">*:not(.mv-play){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.bar{background:rgba(14,14,20,.94)!important}.bar-light .bar{background:rgba(255,255,255,.95)!important}.menu-open .bar{background:rgba(8,8,12,.97)!important}header.is-solid{background-color:rgba(22,22,25,.94)!important}.drawer{background:rgba(8,8,12,.97)!important}</style></head><body>
+<!-- Bettermile OOH journey steps (interactive 3D), PART 1 of 2: paste into an Embed element where the section should appear.
+     Part 2 (the script) goes in Page settings > Custom code > Before </body> tag.
+     Headings use Poppins SemiBold, loaded from Google Fonts below; remove that line if your site already loads Poppins 600. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+.bmj{--bmj-blue:#1a31d5;--bmj-blue-700:#11208a;--bmj-blue-50:#eef0fe;--bmj-teal:#16b3b8;--bmj-ink:#161b21;--bmj-text:#3f4456;--bmj-muted:#61667a;--bmj-line:#dcdfea;--bmj-bg:#f5f6fb;--bmj-ease:cubic-bezier(.2,.7,.2,1);
+  --bmj-font-display:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--bmj-font-body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:var(--bmj-bg);color:var(--bmj-text);font-family:var(--bmj-font-body);padding:16px 0 clamp(40px,5vw,64px);box-sizing:border-box}
+.bmj *,.bmj *::before,.bmj *::after{box-sizing:border-box}
+.bmj__wrap{max-width:1240px;margin:0 auto}
+.bmj__tabs{display:inline-flex;flex-wrap:wrap;gap:6px;padding:6px;background:#fff;border:1px solid var(--bmj-line);border-radius:14px;margin-bottom:40px;max-width:100%}
+.bmj__tab{display:grid;gap:2px;text-align:left;padding:10px 18px;min-height:44px;border:0;border-radius:10px;background:transparent;color:var(--bmj-muted);font:inherit;font-size:14px;cursor:pointer;transition:background .2s var(--bmj-ease),box-shadow .2s var(--bmj-ease)}
+.bmj__tab b{font-family:var(--bmj-font-display);font-size:15px;font-weight:600;color:var(--bmj-ink)}
+.bmj__tab:hover b{color:var(--bmj-blue)}
+.bmj__tab:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(26,49,213,.35)}
+.bmj__tab[aria-selected="true"]{background:var(--bmj-blue-50);box-shadow:inset 0 0 0 1.5px var(--bmj-blue)}
+.bmj__tab[aria-selected="true"] b{color:var(--bmj-blue)}
+.bmj__tab[data-bmj-tab="ooh"]:hover b{color:#0b7b7f}
+.bmj__tab[data-bmj-tab="ooh"][aria-selected="true"]{background:#e3f6f7;box-shadow:inset 0 0 0 1.5px #16b3b8}
+.bmj__tab[data-bmj-tab="ooh"][aria-selected="true"] b{color:#0b7b7f}
+[data-bmj-panel="ooh"] .bmj__step.is-done::before{background:#0b7b7f}
+[data-bmj-panel="ooh"] .bmj__btn:hover .bmj__dot{border-color:#0b7b7f;color:#0b7b7f}
+[data-bmj-panel="ooh"] .bmj__btn:focus-visible .bmj__dot{box-shadow:0 0 0 3px rgba(22,179,184,.4)}
+[data-bmj-panel="ooh"] .bmj__step.is-done .bmj__dot{border-color:#0b7b7f;background:#e3f6f7;color:#0b7b7f}
+[data-bmj-panel="ooh"] .bmj__step.is-active .bmj__dot{border-color:#0b7b7f;background:#0b7b7f;color:#fff;box-shadow:0 0 0 6px rgba(22,179,184,.18)}
+[data-bmj-panel="ooh"] .bmj__step.is-active .bmj__name{color:#0b7b7f}
+[data-bmj-panel="ooh"] .bmj__tag{background:#e3f6f7;color:#0b7b7f}
+[data-bmj-panel="ooh"] .bmj__bar i{background:#16b3b8}
+
+.bmj__grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(300px,1fr);gap:clamp(32px,4.5vw,64px);align-items:center}
+.bmj__panel[hidden]{display:none}
+.bmj3d__stage{position:relative;aspect-ratio:5/4;border-radius:28px;overflow:hidden;background:radial-gradient(120% 90% at 30% 10%,#eef0fd 0%,#dfe5fb 55%,#c9d3f7 100%);box-shadow:0 20px 40px rgba(16,24,64,.10)}
+.bmj3d__stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bmj3d__labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.bmj3d__label{position:absolute;left:0;top:0;padding:4px 10px;border-radius:999px;background:var(--bmj-ink);color:#fff;font-size:12.5px;font-weight:600;white-space:nowrap;opacity:0;transition:opacity .3s var(--bmj-ease);box-shadow:0 4px 14px rgba(16,24,64,.18)}
+.bmj3d__label.is-on{opacity:1}
+.bmj3d__label.is-alert{background:#0b7b7f}
+.bmj3d__label.is-home{background:#1a31d5}
+.bmj3d__ui{position:absolute;right:16px;bottom:16px;width:min(260px,46%);pointer-events:none}
+.bmjui{position:absolute;right:0;bottom:0;width:100%;background:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 10px 30px rgba(16,24,64,.16);font-size:12.5px;line-height:1.3;color:var(--bmj-text);opacity:0;transform:translateY(10px);transition:opacity .35s var(--bmj-ease),transform .45s var(--bmj-ease)}
+.bmjui.is-on{opacity:1;transform:none}
+.bmjui__app{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:var(--bmj-muted);margin-bottom:6px}
+.bmjui__app::before{width:18px!important;height:18px!important}
+.bmjui__t{display:block;font-family:var(--bmj-font-display);font-weight:600;font-size:14px;color:var(--bmj-ink)}
+.bmjui__s{display:block;color:var(--bmj-muted);font-size:11.5px;margin-top:2px}
+.bmjui__rows{margin-top:10px;display:grid;gap:5px}
+.bmjui__row{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;background:var(--bmj-bg)}
+.bmjui__row em{margin-left:auto;font-style:normal;font-weight:600;color:var(--bmj-ink);white-space:nowrap}
+.bmjui__row.is-cur{background:var(--bmj-blue-50);box-shadow:inset 0 0 0 1.5px var(--bmj-blue)}
+.bmjui__row i{display:inline-flex;flex:none}
+.bmjui .ic-h{color:var(--bmj-blue)}.bmjui .ic-o{color:#0b7b7f}
+.bmjui__radio{width:14px;height:14px;border-radius:50%;border:2px solid var(--bmj-line);flex:none;background:#fff}
+.bmjui .sel-a .bmjui__radio{border:4px solid var(--bmj-blue)}
+.bmjui.is-b .sel-a .bmjui__radio{border:2px solid var(--bmj-line)}
+.bmjui.is-b .sel-b{background:#e3f6f7}
+.bmjui.is-b .sel-b .bmjui__radio{border:4px solid var(--bmj-teal)}
+.bmjui .bmjui__b{display:none}.bmjui.is-b .bmjui__b{display:flex}.bmjui.is-b .bmjui__a{display:none}
+.bmjui.is-b .bmjui__strike{opacity:.55;text-decoration:line-through}
+.bmjui__foot{margin-top:10px;display:flex;align-items:center;gap:6px;font-weight:600;color:var(--bmj-ink)}
+.bmjui__btn{justify-content:center;padding:7px 10px;border-radius:8px;background:var(--bmj-blue);color:#fff}
+.bmjui__ok{color:#0b7b7f}
+.bmjui__pill{margin-left:auto;font-size:10.5px;padding:2px 7px;border-radius:999px;background:#e3f6f7;color:#0b7b7f;font-weight:600;white-space:nowrap}
+.bmjui__banner{margin-top:8px;padding:6px 8px;border-radius:8px;background:#e3f6f7;color:#0b7b7f;font-weight:600;align-items:center;gap:6px}
+.bmjui__dot{width:10px;height:10px;border-radius:50%;flex:none}
+.bmjui--phone{width:78%;left:auto;right:0;border:6px solid #161b21;border-radius:26px;padding:22px 10px 12px;background:linear-gradient(160deg,#dfe5fb,#c9d3f7)}
+.bmjui--phone::before{content:"";position:absolute;top:7px;left:50%;width:34%;height:6px;margin-left:-17%;border-radius:6px;background:#161b21}
+.bmjui__time{display:block;text-align:center;font-family:var(--bmj-font-display);font-weight:600;font-size:22px;color:#fff;text-shadow:0 1px 4px rgba(16,24,64,.25);margin-bottom:8px}
+.bmjui__note{display:block;background:rgba(255,255,255,.94);border-radius:12px;padding:8px 10px;margin-top:6px;font-size:11.5px;box-shadow:0 2px 6px rgba(16,24,64,.08)}
+.bmjui__note b{display:block;color:var(--bmj-ink);font-size:11.5px;margin-bottom:2px}
+.bmjui__note small{display:block;color:var(--bmj-muted);font-size:10px;margin-bottom:3px}
+.bmjui .bmjui__note.bmjui__b{display:none}.bmjui.is-b .bmjui__note.bmjui__b{display:block}
+.bmjui__chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.bmjui__chips span{font-size:10px;font-weight:600;padding:2px 7px;border-radius:999px;background:#e3f6f7;color:#0b7b7f}
+.bmjui__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:10px}
+.bmjui__grid span{height:15px;border-radius:4px;border:1.5px solid var(--bmj-line);transition:all .3s}
+.bmjui__grid .o{background:#0b7b7f;border-color:#0b7b7f}
+.bmjui.is-b .bmjui__grid .r{background:#fff;border-color:var(--bmj-teal)}
+@media (max-width:600px){.bmj3d__ui{width:64%;right:10px;bottom:10px}.bmjui{font-size:11px;padding:9px 10px}.bmjui__t{font-size:12.5px}}
+
+.bmj3d__chip{position:absolute;left:16px;top:16px;padding:8px 14px;border-radius:12px;background:rgba(255,255,255,.92);color:var(--bmj-ink);font-size:14px;font-weight:600;box-shadow:0 2px 6px rgba(16,24,64,.07);font-variant-numeric:tabular-nums}
+.bmj3d__chip:empty{display:none}
+.bmj3d__fallback{display:none;position:absolute;inset:0;place-items:center;padding:24px;text-align:center;color:var(--bmj-muted)}
+.bmj3d__stage.is-fallback .bmj3d__fallback{display:grid}
+.bmj3d__stage.is-fallback .bmj3d__chip{display:none}
+.bmj__intro{font-family:var(--bmj-font-display);font-weight:600;font-size:clamp(21px,2vw,26px);line-height:1.25;color:var(--bmj-ink);margin:0 0 24px}
+.bmj__steps{list-style:none;margin:0;padding:0}
+.bmj__step{position:relative;padding-bottom:10px}
+.bmj__step:not(:last-child)::before{content:"";position:absolute;left:19px;top:44px;bottom:2px;width:2px;border-radius:2px;background:var(--bmj-line);transition:background .32s var(--bmj-ease)}
+.bmj__step.is-done::before{background:var(--bmj-blue)}
+.bmj__btn{display:flex;align-items:center;gap:16px;width:100%;min-height:44px;padding:2px 0;border:0;background:none;font:inherit;text-align:left;cursor:pointer;color:var(--bmj-ink)}
+.bmj__dot{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:2px solid var(--bmj-line);background:#fff;color:var(--bmj-muted);font-family:var(--bmj-font-display);font-weight:600;font-size:15px;transition:all .2s var(--bmj-ease)}
+.bmj__name{font-family:var(--bmj-font-display);font-weight:600;font-size:18px;transition:color .2s var(--bmj-ease)}
+.bmj__btn:hover .bmj__dot{border-color:var(--bmj-blue);color:var(--bmj-blue)}
+.bmj__btn:focus-visible{outline:none}
+.bmj__btn:focus-visible .bmj__dot{box-shadow:0 0 0 3px rgba(26,49,213,.35)}
+.bmj__step.is-done .bmj__dot{border-color:var(--bmj-blue);background:var(--bmj-blue-50);color:var(--bmj-blue)}
+.bmj__step.is-active .bmj__dot{border-color:var(--bmj-blue);background:var(--bmj-blue);color:#fff;box-shadow:0 0 0 6px rgba(26,49,213,.12)}
+.bmj__step.is-active .bmj__name{color:var(--bmj-blue)}
+.bmj__detail{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s var(--bmj-ease)}
+.bmj__step.is-active .bmj__detail{grid-template-rows:1fr}
+.bmj__detail>div{overflow:hidden;padding-left:56px}
+.bmj__detail p{margin:6px 0 10px;font-size:16px;line-height:1.5;color:var(--bmj-text);max-width:42ch}
+.bmj__tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.bmj__tag{display:inline-flex;align-items:center;gap:6px;padding:4px 12px 4px 8px;border-radius:999px;background:var(--bmj-blue-50);color:var(--bmj-blue-700);font-size:13px;font-weight:600}
+.bmj__bar{height:2px;margin:6px 0;max-width:42ch;border-radius:2px;background:var(--bmj-line);overflow:hidden;opacity:0;transition:opacity .2s}
+.bmj__bar i{display:block;height:100%;width:100%;background:var(--bmj-blue);transform-origin:left;transform:scaleX(0)}
+.bmj.is-auto .bmj__step.is-active .bmj__bar{opacity:1}
+.bmj.is-auto .bmj__step.is-active .bmj__bar i{animation:bmj-fill 6.5s linear forwards}
+@keyframes bmj-fill{to{transform:scaleX(1)}}
+.bmj__outcome{display:flex;flex-direction:column;gap:8px;margin:20px 0 0;padding:16px 0 0;border-top:1px solid var(--bmj-line);list-style:none;font-size:14px;font-weight:600;color:var(--bmj-ink)}
+.bmj__outcome li{display:flex;align-items:center;gap:6px}
+.bmj__outcome svg{color:var(--bmj-teal)}
+.bmj__tag--better-tracking::before{content:"";width:22px;height:22px;flex:none;background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAsCAMAAAApWqozAAAASFBMVEUcKrQYJ80bJModJMQcI70AVf8zM2YcJbsAVaoAAAAAAAAAAAAAAAAAAAAAAAAAAAAaJdMAAAAAAP8cI8YcKegaI8oAAH8AAKotnDNkAAAAGHRSTlMZHqVRYwMFkAMB+1dx0TCN+akBbv7RAgNLClQ1AAABeklEQVR42sXV6ZKDIAwA4KB2dwPhEDze/02XQ1E8Kv2xs0xn6tivIRwBwA8apC/q5V3rRYkFf9uk2GHiXKvbvlXPuchYca7epuo7zrjn4mFgxPWCFZfFL33Ks3i3hAbfiT7gOAmHd2rF9DjB+s/wR2kogTXYThbsttwVke1UgSdk49g4hjhXYWPMYBpI+iGNHwBw42Acvipz/nLGdGgfMXMtCyGDni+xIpVzHgYz+p3pcwdrzzhs9lwMzLnGmBaxGRzCEQcqtdzXThuigu/gEDlSsVRl5AAM3dD40AaKnDONZbnyaQ5RfR7tDkcaH5X2kBSFZMJi42gYdiHpjL2QKtP4Jx7r2uK3X8KuaUscOt5oLEZRnkgbFilT2vKnhK3fGfZlS+wHliZtHSq9iRznwXO5zsoTjtMm8+MT3pF/wVSPt1N6JbuT+VTdet06CW97BS/PDUo84At6qsHIdfic6UXB0nLp0OXVdipYuqE3R4G4vTSFFB/esHXtF+SmSoMyXt7CAAAAAElFTkSuQmCC) center/contain no-repeat}
+.bmj__tag--better-planner::before{content:"";width:22px;height:22px;flex:none;background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAsCAMAAAApWqozAAAASFBMVEUKIrQbJtkAAAAbIrkGBmUdJMgVKc8bI8MZIbQVHJsKCjcJCTUODlUAVf9/AH8AAAAAAAAAAAAAAAAAAAAAAAAAAAAbJtUAAP9AOsu+AAAAGHRSTlMK7GlZBVkll53Yl/9ZAwIA+NBItTaO+gHIfKJsAAABe0lEQVR42s3Vx5LDIAwAUMA122gC/v9PlyLqjLFz2JnVISHxswxCIYS/EeT/YYDHGLQQGh5hFai84aRQqfAWmOJM01QmnERQqVQKJ8OMDwY99tdMoSyMjB/w8H2IlKfBQqtKw6QCBuWDaUyFWAgla4q4RBUwhn8Ma7EnOM9EOS8YYh7VYeRIGyyFZj439Bg55sgYhPavLH+smLcjvKrS6ky8Z8ByHAGWQqb3eeaMeVrkQwxxkWFTyrLqUiVvM8ZFitwbWLBaxNwSTNTQpeviVoi+gGlHJYZ/Wu1nv8lipG0UjO0jrmmH62QeYc/V7Nc64CEcIcQ9xG44KuaZ923bCHf32K3ksJRSuxR9jVd+ULosp7WbH99NY6c0XFosLb9F02PIoeCkCydk5y/7Ec4Po1MjtaWs8bKhbvv3aT/x/IABmxqvmNlxar/C+aFgdpjvdpjzBIdq2GM5rN1zNa6xcz+xzrTWef6fQvwOrq2dYNJ0yH3mte+6P/0f/AVRMHItzWI1dwAAAABJRU5ErkJggg==) center/contain no-repeat}
+.bmj__tag--better-route::before{content:"";width:22px;height:22px;flex:none;background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAsCAMAAAApWqozAAAASFBMVEUYG64cJMgaJMwDCHobJMUaJMgcI70ACTQAVVUAVf//AP8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAaJM8AAP8aJMgdKeYbI8e0qeDvAAAAGHRSTlMQIsoEb4tLCQMDAQL5ki2yc89N9AGw/1HvF5XvAAABxUlEQVR42uWV2XKDMAxFzZKkreVFtoH//9Ne2YZA4qT0rTPV8GLm6KLVKP0LU/8BtoZ+MrPCgYjNzpyc3eElE9kMW2J7/FpgKEHC714RZdiRfQrOiRLvVYJEojS5RipBwvR7ceYMm2bmDiKWydnt/AbWRsKDeDgDB2A+i7+FrTFWYJt1TRF/AecWeYENiW5OdoUfqsE1My9w0XXiXqohvQr2Hqq3Ln+cgqdaxOAcFWXOjqsHvo6ziDM8alj2EIb1qwcaypzbgSjc2iGP6GoY5EzYPFiahaCZ7tmArMrs93HgkVzQDg67Ah1KFzYP3ZiWB1hXDyncHlbpFVyn6/gmqdtZWHXCIxPTGlEJw28LusQ4LbKnn+XcgM0GdzHGGfyQ9VswkqxVG3Qf1TKBv3RN5TKVZUMGPc4LoLGPsV/SExwyuOFdnJKIjnHuGyMqV47L44OLQ+spInI1ItEOykzPmyLzmO8pq6+zZHeBrh5UuREa+1eti70eR9DTF5Rl6YM9mscGFLshjmucL0IrtS7dCwv6ilL386hiVKpO0CvDaERoTvDofr6f0fIemBQlnbvMB/2htDpz86c0YC7kOfubSOnv/K2+AdrHWfFBdWZUAAAAAElFTkSuQmCC) center/contain no-repeat}
+.bmj__tag--better-places::before{content:"";width:22px;height:22px;flex:none;background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAsCAMAAAApWqozAAAASFBMVEUVIK0bI8YaJMkCD28cJMQYJcYAADcdI71/AAAdJbwAVaoAVf9VAP8AAAAAAAAAAAAAAAAAAAAAAAAAAAAaJdAAAAAAAP8cKORcoKeaAAAAGHRSTlMPotEEVRoFXQKeAwMDAfnML1OPsvhvAf7MIBUvAAAB6UlEQVR42p2V6aKcIAyFIy5zu0RAEN//TXsSwUHFuW35MaPwGU42IP6HQQ/zfgnWhmV138IuzMew/jO8gFm8c+z8YoG7Z9hhfa30VK832M1zwF/fc/ldDvoGQ8E+PRLJ4gTj8+ybcFAWaBcxuteXEKBdA/azlc1/d3GLxsS4GeJelIQGbGXDn9xtccAKDQZ0mkScu8FODBO/xCBzwnO3dfK/qI9neIXiiSnGkUcgaWQy8QUhXnXQxT2PlQHW8vyIXfRlnm+whbQeioeU5/tE0ZSVGywzP7ZBdLLKhqb+E1xb5jGaryfYnTWTvqQmvMDBCcYiwTVhExtoajuYdXYaZwKqjz03Q8dSMBMREicZRE5kk3ZSUIxWqxGJi6brDGpj1MCoihqWBrEFH6SK8MGoxLLXItVocOxDwcdhkIJOe0PUJZrR3FXA+33+V6qLnC6oNqtan3pKKZeXPdrKXdB8FoSqK90Z9hUKW6LlzVbdjYqXIFSofH3A9r2HwkFPh6xs3VUV2BbBh+V8mOCoWosDGQ4V+4Z3/PA1wye2hhUP7jhsLhqusJZoBV/Yz/CFLdFowi4w/71lbsGawBMskWnfKetc8AznmD9cQAVX+Al9F/+eOcDPaN1Wa+t+er4H18/o7cgN/n9u2Ob4A6qyY7B7YLn+AAAAAElFTkSuQmCC) center/contain no-repeat}
+.bmj__tag--back-office::before{content:"";width:22px;height:22px;flex:none;background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAsCAMAAAApWqozAAAASFBMVEUcGp0dKNE/FX8ZI8kcJcUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAZJMwZJMoyHK4AADQoJbIdHcwAAFUAAP8dHdUbI8YAAHaG9AjLAAAAGHRSTlMOEQSvWAH5bYhVKq7T9NAMBhAZBgEhiwO2hnfJAAABT0lEQVR42s2V0ZKDIAxFUZdACFhtXfv/f7oB0SoKsm+9T854Jt5cSBTyHxLfBKMK0lkps8IKKqQXWAOQupFnPIwAeG/XeEpIAlXTHIJlGKAuCuYuYEXcj6X0exbMCd5Fo+5grkooh0EihQBKsAVrtpbsgT7BxC1LObTzLF+Df6/zMIbnSY7OjTFck4VtOJ5GMNw0Y+iWcrBZHxluezdO72OlA4ze4tTOPwwL555y4CYwAytO9iUb1zP86AOsP2EnsF7hxwarLLxU/t3D+cre8/sI5z37NKY9XEpjudoR9mmUcl5OUPSz6DrR9aJ8gvFubLYsFCont45R+xlQyNxn5k28z7TNAF3MYDopamflcgatn0HcOccsfNJmpWpvrFbCRjK3+4hTwnXXaYUFmdVKzRaNqdi4nwubmbW4xNPmN4lKvwlKHWABRkr0xb+2Sv0BCTYwPsnz1coAAAAASUVORK5CYII=) center/contain no-repeat}
+.bmj-sr{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@media (max-width:900px){.bmj__grid{grid-template-columns:minmax(0,1fr)}.bmj3d__stage{aspect-ratio:1/1}}
+@media (prefers-reduced-motion:reduce){.bmj *{transition:none!important;animation:none!important}}
+</style>
+<section class="bmj" data-bmj3d aria-label="OOH across the parcel journey">
+<div class="bmj__wrap">
+<div class="bmj__tabs" role="tablist" aria-label="Operating model">
+<button class="bmj__tab" type="button" role="tab" id="bmj-tab-hybrid" aria-controls="bmj-panel-hybrid" aria-selected="true" data-bmj-tab="hybrid"><b>Home + OOH</b></button>
+<button class="bmj__tab" type="button" role="tab" id="bmj-tab-ooh" aria-controls="bmj-panel-ooh" aria-selected="false" data-bmj-tab="ooh"><b>OOH-first</b></button>
+</div>
+<div class="bmj__grid">
+<div class="bmj3d__stage" role="img" aria-label="Animated 3D illustration of the selected step">
+<canvas></canvas>
+<div class="bmj3d__labels" aria-hidden="true"></div>
+<p class="bmj3d__chip" aria-live="polite"></p>
+<div class="bmj3d__ui" aria-hidden="true"><div class="bmjui" data-ui="hybrid-0" data-tb="2.3"><div class="bmjui__app bmj__tag--better-tracking">Better Tracking</div><b class="bmjui__t">Your parcel is on its way</b><span class="bmjui__s">Arriving today, 14:00–16:00</span><div class="bmjui__rows"><div class="bmjui__row sel-a"><span class="bmjui__radio"></span>Home delivery</div><div class="bmjui__row sel-b"><span class="bmjui__radio"></span>Parcel locker, 300 m</div></div><div class="bmjui__foot bmjui__btn bmjui__a">Change delivery</div><div class="bmjui__foot bmjui__ok bmjui__b"><i class=""><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></i>Sent to the locker</div></div><div class="bmjui" data-ui="hybrid-1" data-tb="4.0"><div class="bmjui__app bmj__tag--better-planner">Better Planner</div><b class="bmjui__t">Tour plan, today</b><span class="bmjui__s">OOH capacity: shop 2 free, lockers 6 and 9 free</span><div class="bmjui__rows"><div class="bmjui__row "><span class="bmjui__dot" style="background:#1a31d5"></span>Home tour 1<em class="bmjui__a">10 stops</em><em class="bmjui__b">8 stops</em></div><div class="bmjui__row "><span class="bmjui__dot" style="background:#16b3b8"></span>Milkrun 1<em>2 lockers</em></div></div><div class="bmjui__banner bmjui__a">2 home parcels fit Locker Central Square</div><div class="bmjui__foot bmjui__ok bmjui__b"><i class=""><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></i>2 parcels steered to OOH</div></div><div class="bmjui" data-ui="hybrid-2" data-tb="2.3"><div class="bmjui__app bmj__tag--better-route">Bettermile app</div><b class="bmjui__t">Stop 4 of 8</b><div class="bmjui__rows"><div class="bmjui__row is-cur"><i class="ic-h"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></i>30 Park Avenue</div><div class="bmjui__row "><i class="ic-o"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16l1.5 5h-19z"/><path d="M4.5 9v11h15V9"/></svg></i>Parcel shop Market Square<em>3</em></div><div class="bmjui__row "><i class="ic-h"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></i>8 River Road</div><div class="bmjui__row "><i class="ic-h"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></i>14 Hill Street</div></div></div><div class="bmjui" data-ui="hybrid-3" data-tb="2.3"><div class="bmjui__app bmj__tag--better-route">Bettermile app</div><b class="bmjui__t">Next stops</b><div class="bmjui__banner bmjui__b"><i class=""><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></i>Sequence updated</div><div class="bmjui__rows"><div class="bmjui__row is-cur"><i class="ic-h"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></i><span class="bmjui__strike">14 Hill Street</span></div><div class="bmjui__row bmjui__b"><i class="ic-o"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 3v18M4 9h8M4 15h8M12 12h8"/></svg></i>Locker Central Square<span class="bmjui__pill">+1 parcel</span></div><div class="bmjui__row "><i class="ic-h"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></i>3 Garden Lane</div></div></div><div class="bmjui" data-ui="hybrid-4" data-tb="2.3"><div class="bmjui__app bmj__tag--better-tracking">Better Tracking</div><b class="bmjui__t">Out for delivery</b><span class="bmjui__s bmjui__a">Delivery to: Parcel locker</span><span class="bmjui__s bmjui__b">Delivery to: your door</span><div class="bmjui__foot bmjui__btn bmjui__a">Deliver to my door instead</div><div class="bmjui__foot bmjui__ok bmjui__b"><i class=""><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></i>Added to today’s tour</div></div><div class="bmjui" data-ui="ooh-0" data-tb="2.3"><div class="bmjui__app bmj__tag--better-planner">Better Planner</div><b class="bmjui__t">Milkrun, loop 1</b><div class="bmjui__rows"><div class="bmjui__row "><i class="ic-h"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l9-5 9 5v12"/><path d="M8 21v-6h8v6"/></svg></i>Depot<em>07:30</em></div><div class="bmjui__row "><i class="ic-o"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 3v18M4 9h8M4 15h8M12 12h8"/></svg></i>Locker Central Square<em>12</em></div><div class="bmjui__row "><i class="ic-o"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 3v18M4 9h8M4 15h8M12 12h8"/></svg></i>Locker North Station<em>8</em></div><div class="bmjui__row "><i class="ic-h"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l9-5 9 5v12"/><path d="M8 21v-6h8v6"/></svg></i>Depot<em>09:10</em></div></div></div><div class="bmjui bmjui--phone" data-ui="ooh-1" data-tb="3.0"><span class="bmjui__time">16:42</span><span class="bmjui__note"><small>Parcel update · now</small><b>Your parcel is ready at Locker Central Square</b>Pick up by Thu, 18:00<span class="bmjui__chips"><span>Suggested: today 17:30, on your way home</span></span></span><span class="bmjui__note bmjui__b"><small>Parcel update · reminder</small><b>Pick up today to keep your compartment</b>1 day left</span></div><div class="bmjui" data-ui="ooh-2" data-tb="2.3"><div class="bmjui__app bmj__tag--back-office">Back Office</div><b class="bmjui__t">Locker Central Square</b><div class="bmjui__grid"><span class="o r"></span><span class="o r"></span><span class="o "></span><span class="o r"></span><span class="o r"></span><span class="o "></span><span class="o r"></span><span class="o r"></span><span class="o "></span><span class="o "></span><span class="o "></span><span class="o "></span><span class=" "></span><span class=" "></span><span class=" "></span><span class=" "></span></div><div class="bmjui__foot bmjui__a">12 of 16 occupied</div><div class="bmjui__foot bmjui__ok bmjui__b"><i class=""><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></i>6 compartments free</div></div><div class="bmjui" data-ui="ooh-3" data-tb="2.3"><div class="bmjui__app bmj__tag--back-office">Back Office</div><b class="bmjui__t">Returns to collect</b><div class="bmjui__rows"><div class="bmjui__row "><i class="ic-o"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></i>Compartment 13<span class="bmjui__pill">Return</span></div><div class="bmjui__row "><i class="ic-o"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></i>Compartment 14<span class="bmjui__pill">Return</span></div></div><div class="bmjui__foot bmjui__ok bmjui__b"><i class=""><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></i>Added to the next loop</div></div><div class="bmjui" data-ui="ooh-4" data-tb="2.3"><div class="bmjui__app bmj__tag--better-planner">Better Planner</div><b class="bmjui__t">Milkrun, loop 2</b><span class="bmjui__s">Re-planned around free space and returns</span><div class="bmjui__rows"><div class="bmjui__row "><i class="ic-o"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 3v18M4 9h8M4 15h8M12 12h8"/></svg></i>Locker Central Square<em>+6, −2</em></div><div class="bmjui__row "><i class="ic-o"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 3v18M4 9h8M4 15h8M12 12h8"/></svg></i>Locker North Station<em>+4</em></div></div><div class="bmjui__foot bmjui__ok bmjui__b"><i class=""><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></i>Next loop 14:00</div></div></div>
+<p class="bmj3d__fallback">The 3D view isn’t supported in this browser. The steps on the right explain each stage.</p>
+</div>
+<div>
+<div class="bmj__panel" role="tabpanel" id="bmj-panel-hybrid" aria-labelledby="bmj-tab-hybrid" data-bmj-panel="hybrid">
+<h3 class="bmj__intro">Make OOH an intentional part of the delivery journey.</h3>
+<ol class="bmj__steps" aria-label="Journey steps">
+<li class="bmj__step is-active" data-bmj-step>
+<button class="bmj__btn" type="button" aria-expanded="true"><span class="bmj__dot" aria-hidden="true">1</span><span class="bmj__name"><span class="bmj-sr">Step 1: </span>Choose</span></button>
+<div class="bmj__detail"><div><p>Consignees pick a locker at checkout or redirect from their tracking page while the parcel is in transit.</p><span class="bmj__tags"><span class="bmj__tag bmj__tag--better-tracking">Better Tracking</span></span><div class="bmj__bar" aria-hidden="true"><i></i></div></div></div>
+</li>
+<li class="bmj__step" data-bmj-step>
+<button class="bmj__btn" type="button" aria-expanded="false"><span class="bmj__dot" aria-hidden="true">2</span><span class="bmj__name"><span class="bmj-sr">Step 2: </span>Plan</span></button>
+<div class="bmj__detail"><div><p>Better Planner checks locker and shop capacity, steers suitable home parcels into OOH, and splits the work between a milkrun and a home tour that also serves OOH points.</p><span class="bmj__tags"><span class="bmj__tag bmj__tag--better-planner">Better Planner</span></span><div class="bmj__bar" aria-hidden="true"><i></i></div></div></div>
+</li>
+<li class="bmj__step" data-bmj-step>
+<button class="bmj__btn" type="button" aria-expanded="false"><span class="bmj__dot" aria-hidden="true">3</span><span class="bmj__name"><span class="bmj-sr">Step 3: </span>Deliver</span></button>
+<div class="bmj__detail"><div><p>Drivers follow one sequence that mixes home and OOH stops.</p><span class="bmj__tags"><span class="bmj__tag bmj__tag--better-route">Bettermile app</span></span><div class="bmj__bar" aria-hidden="true"><i></i></div></div></div>
+</li>
+<li class="bmj__step" data-bmj-step>
+<button class="bmj__btn" type="button" aria-expanded="false"><span class="bmj__dot" aria-hidden="true">4</span><span class="bmj__name"><span class="bmj-sr">Step 4: </span>Redirect</span></button>
+<div class="bmj__detail"><div><p>A consignee redirects to a locker while the parcel is out for delivery. The driver’s sequence updates on the spot.</p><span class="bmj__tags"><span class="bmj__tag bmj__tag--better-route">Bettermile app</span><span class="bmj__tag bmj__tag--better-tracking">Better Tracking</span></span><div class="bmj__bar" aria-hidden="true"><i></i></div></div></div>
+</li>
+<li class="bmj__step" data-bmj-step>
+<button class="bmj__btn" type="button" aria-expanded="false"><span class="bmj__dot" aria-hidden="true">5</span><span class="bmj__name"><span class="bmj-sr">Step 5: </span>Upgrade</span></button>
+<div class="bmj__detail"><div><p>A consignee upgrades from locker to door while the parcel is out for delivery. A home stop is added to the tour.</p><span class="bmj__tags"><span class="bmj__tag bmj__tag--better-tracking">Better Tracking</span><span class="bmj__tag bmj__tag--better-route">Bettermile app</span></span><div class="bmj__bar" aria-hidden="true"><i></i></div></div></div>
+</li>
+</ol>
+<ul class="bmj__outcome" aria-label="Outcome"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>Fewer failed attempts</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>Lower cost per parcel</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>Higher productivity</li></ul>
+</div>
+<div class="bmj__panel" role="tabpanel" id="bmj-panel-ooh" aria-labelledby="bmj-tab-ooh" data-bmj-panel="ooh" hidden>
+<h3 class="bmj__intro">Make your OOH network work harder.</h3>
+<ol class="bmj__steps" aria-label="Journey steps">
+<li class="bmj__step is-active" data-bmj-step>
+<button class="bmj__btn" type="button" aria-expanded="true"><span class="bmj__dot" aria-hidden="true">1</span><span class="bmj__name"><span class="bmj-sr">Step 1: </span>First loop</span></button>
+<div class="bmj__detail"><div><p>The milkrun leaves the depot and fills the lockers on its loop.</p><span class="bmj__tags"><span class="bmj__tag bmj__tag--better-planner">Better Planner</span></span><div class="bmj__bar" aria-hidden="true"><i></i></div></div></div>
+</li>
+<li class="bmj__step" data-bmj-step>
+<button class="bmj__btn" type="button" aria-expanded="false"><span class="bmj__dot" aria-hidden="true">2</span><span class="bmj__name"><span class="bmj-sr">Step 2: </span>Activate pickup</span></button>
+<div class="bmj__detail"><div><p>Consignees get a pickup deadline, reminders and pickup times that fit their day, so they collect sooner.</p><span class="bmj__tags"><span class="bmj__tag bmj__tag--better-tracking">Better Tracking</span></span><div class="bmj__bar" aria-hidden="true"><i></i></div></div></div>
+</li>
+<li class="bmj__step" data-bmj-step>
+<button class="bmj__btn" type="button" aria-expanded="false"><span class="bmj__dot" aria-hidden="true">3</span><span class="bmj__name"><span class="bmj-sr">Step 3: </span>Capacity frees up</span></button>
+<div class="bmj__detail"><div><p>Parcels are collected earlier, dwell time falls and compartments free up during the day.</p><span class="bmj__tags"><span class="bmj__tag bmj__tag--back-office">Back Office</span></span><div class="bmj__bar" aria-hidden="true"><i></i></div></div></div>
+</li>
+<li class="bmj__step" data-bmj-step>
+<button class="bmj__btn" type="button" aria-expanded="false"><span class="bmj__dot" aria-hidden="true">4</span><span class="bmj__name"><span class="bmj-sr">Step 4: </span>Returns waiting</span></button>
+<div class="bmj__detail"><div><p>Return parcels dropped at the lockers are flagged for collection.</p><span class="bmj__tags"><span class="bmj__tag bmj__tag--back-office">Back Office</span></span><div class="bmj__bar" aria-hidden="true"><i></i></div></div></div>
+</li>
+<li class="bmj__step" data-bmj-step>
+<button class="bmj__btn" type="button" aria-expanded="false"><span class="bmj__dot" aria-hidden="true">5</span><span class="bmj__name"><span class="bmj-sr">Step 5: </span>Next loop, adjusted</span></button>
+<div class="bmj__detail"><div><p>The next loop is re-planned around free compartments and returns, and repeats through the day.</p><span class="bmj__tags"><span class="bmj__tag bmj__tag--better-planner">Better Planner</span><span class="bmj__tag bmj__tag--better-route">Bettermile app</span></span><div class="bmj__bar" aria-hidden="true"><i></i></div></div></div>
+</li>
+</ol>
+<ul class="bmj__outcome" aria-label="Outcome"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>Lower dwell time</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>Higher capacity turnover</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>More network throughput</li></ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Bettermile OOH journey steps (interactive 3D), PART 2 of 2: paste into Page settings > Custom code > Before </body> tag
+     on the page that holds Part 1. Loads three.js (3D library) from jsDelivr; remove that tag if your site already loads three.js. -->
+<script src="./assets/three.min.js"></script>
+<script>(function () {
+  var root = document.querySelector('[data-bmj3d]');
+  if (!root) return;
+  var STEP_MS = 6500; // autoplay time per step; keep in sync with the 6.5s in @keyframes bmj-fill
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var mode = 'hybrid', idx = 0, auto = !reduce, inView = false, timer = null;
+  var tabs = [].slice.call(root.querySelectorAll('[data-bmj-tab]'));
+  var stage = root.querySelector('.bmj3d__stage');
+  var chip = root.querySelector('.bmj3d__chip');
+  var uiCards = [].slice.call(root.querySelectorAll('[data-ui]'));
+  var scene3d = null;
+
+  /* ---------------- Timeline UI ---------------- */
+  function panel() { return root.querySelector('[data-bmj-panel="' + mode + '"]'); }
+  function steps() { return [].slice.call(panel().querySelectorAll('[data-bmj-step]')); }
+  function render() {
+    tabs.forEach(function (t) {
+      var on = t.getAttribute('data-bmj-tab') === mode;
+      t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+    });
+    [].forEach.call(root.querySelectorAll('[data-bmj-panel]'), function (p) { p.hidden = p.getAttribute('data-bmj-panel') !== mode; });
+    steps().forEach(function (s, i) {
+      var b = s.querySelector('button');
+      s.classList.toggle('is-active', i === idx);
+      s.classList.toggle('is-done', i < idx);
+      b.setAttribute('aria-expanded', i === idx);
+      if (i === idx) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+      var bar = s.querySelector('.bmj__bar i');
+      if (bar && i === idx) { bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ''; }
+    });
+    root.classList.toggle('is-auto', auto && inView);
+    if (scene3d) scene3d.enter(mode, idx);
+    clearTimeout(timer);
+    if (auto && inView) timer = setTimeout(function () { idx = (idx + 1) % steps().length; render(); }, STEP_MS);
+  }
+  root.addEventListener('click', function (e) {
+    var tab = e.target.closest('[data-bmj-tab]');
+    if (tab) { if (tab.getAttribute('data-bmj-tab') !== mode) { mode = tab.getAttribute('data-bmj-tab'); idx = 0; auto = !reduce; render(); } return; }
+    var step = e.target.closest('[data-bmj-step]');
+    if (step) { idx = steps().indexOf(step); auto = false; render(); }
+  });
+  tabs.forEach(function (t, i) {
+    t.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      var n = tabs[(i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+      n.focus(); n.click();
+    });
+  });
+
+  /* ---------------- 3D scene ---------------- */
+  function build() {
+    var T = window.THREE;
+    var canvas = stage.querySelector('canvas');
+    var renderer;
+    try { renderer = new T.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true }); }
+    catch (e) { return null; }
+    if (T.ColorManagement) T.ColorManagement.legacyMode = false;
+    renderer.outputEncoding = T.sRGBEncoding;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = T.PCFShadowMap;
+
+    var C = { blue: 0x1a31d5, teal: 0x16b3b8, tealInk: 0x0b7b7f, orange: 0x16b3b8 /* former orange accents now use Timely Teal */, plat: 0xdce0f6, side: 0xd2d8fa,
+      road: 0xa9b1d9, dark: 0x2b3550, green: 0x58c2a4, led: 0xd2d7e6, homeP: 0xc4cdf8 };
+    renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.76;
+    var scene = new T.Scene();
+    (function () { /* soft studio environment: a bright room with a few light panels, blurred into ambient light */
+      var room = new T.Scene(), bg = new T.Mesh(new T.BoxGeometry(30, 20, 30), new T.MeshBasicMaterial({ color: 0xc9d0f5, side: T.BackSide }));
+      room.add(bg);
+      [[0, 9.5, 0, 14, 0.2, 14, 3.2], [-14.5, 4, 2, 0.2, 8, 12, 1.6], [6, 4, 14.5, 12, 8, 0.2, 1.2]].forEach(function (q) {
+        var pm = new T.MeshBasicMaterial({ color: 0xffffff }); pm.color.multiplyScalar(q[6]);
+        var pn = new T.Mesh(new T.BoxGeometry(q[3], q[4], q[5]), pm); pn.position.set(q[0], q[1], q[2]); room.add(pn);
+      });
+      var pmrem = new T.PMREMGenerator(renderer);
+      scene.environment = pmrem.fromScene(room, 0.06).texture;
+    })();
+    /* 1. soft contact shadows under objects */
+    var shCan = document.createElement('canvas'); shCan.width = shCan.height = 128;
+    var sx = shCan.getContext('2d'); sx.shadowColor = 'rgba(52,62,150,1)'; sx.shadowBlur = 22; sx.shadowOffsetX = 1000; sx.fillRect(-972, 28, 72, 72);
+    var shTex = new T.CanvasTexture(shCan), shGeo = new T.PlaneGeometry(1, 1);
+    function contact(w, d, op, x, z, parent) {
+      var m = new T.Mesh(shGeo, new T.MeshBasicMaterial({ map: shTex, transparent: true, opacity: op || 0.38, depthWrite: false }));
+      m.rotation.x = -Math.PI / 2; m.scale.set(w * 1.78, d * 1.78, 1); m.position.set(x || 0, 0.05, z || 0); (parent || scene).add(m); return m;
+    }
+    var cam = new T.PerspectiveCamera(30, 1, 1, 400);
+    scene.add(new T.HemisphereLight(0xf4f5ff, 0x8f99dc, 0.25));
+    var sun = new T.DirectionalLight(0xffffff, 0.78);
+    sun.position.set(-28, 38, 16); sun.castShadow = true;
+    sun.shadow.mapSize.set(2048, 2048);
+    var sc = sun.shadow.camera; sc.left = -32; sc.right = 32; sc.top = 32; sc.bottom = -32; sc.near = 1; sc.far = 120;
+    sun.shadow.radius = 4.5; sun.shadow.bias = -0.0006;
+    scene.add(sun);
+
+    var BRAND_ENV = 0.12;
+    function mat(c, o) {
+      var m = new T.MeshStandardMaterial(Object.assign({ color: c, roughness: 0.85, metalness: 0 }, o || {}));
+      var hsl = {}; m.color.getHSL(hsl); if (hsl.s > 0.35 && hsl.l < 0.75) { m.toneMapped = false; m.envMapIntensity = BRAND_ENV; m.roughness = Math.max(m.roughness, 0.85); } /* keep brand colours true to the palette */
+      return m;
+    }
+    var M = { white: mat(0xeceffb, { roughness: 0.78, envMapIntensity: 0.6 }), leaf: mat(0xedf0ff, { roughness: 0.9 }), trunk: mat(0xa7afd8, { roughness: 1 }), plat: mat(C.plat), side: mat(C.side), road: mat(C.road, { roughness: 1 }),
+      blue: mat(C.blue, { roughness: 0.55 }), teal: mat(C.teal, { roughness: 0.55 }), dark: mat(C.dark, { roughness: 0.35 }),
+      green: mat(C.green), tire: mat(0x262b36), win: mat(0xb9c6fb, { roughness: 0.3 }) };
+    function mesh(geo, m, parent) { var o = new T.Mesh(geo, m); o.castShadow = true; o.receiveShadow = true; (parent || scene).add(o); return o; }
+    function box(w, h, d, m, x, y, z, parent) { var o = mesh(new T.BoxGeometry(w, h, d), m, parent); o.position.set(x, y + h / 2, z); return o; }
+    function rbox(w, h, d, m, x, y, z, parent, rr) {
+      var bv = 0.07, r = Math.min(rr || 0.22, w / 2 - bv - 0.01, d / 2 - bv - 0.01);
+      var g = new T.ExtrudeGeometry(rrect(w - 2 * bv, d - 2 * bv, r), { depth: Math.max(0.02, h - 2 * bv), bevelEnabled: true, bevelThickness: bv, bevelSize: bv, bevelSegments: 2, curveSegments: 3 });
+      var o = mesh(g, m, parent); o.rotation.x = -Math.PI / 2; o.position.set(x, y + bv, z); return o;
+    }
+    var TREE = [[0, 1.15, 0, 0.55], [0.36, 1.0, 0.14, 0.4], [-0.33, 1.02, -0.1, 0.42], [0.1, 1.48, -0.12, 0.42], [-0.14, 1.32, 0.32, 0.37], [0.22, 1.28, -0.34, 0.35]];
+    var leafGeo = new T.SphereGeometry(1, 18, 14), trunkGeo = new T.CylinderGeometry(0.08, 0.12, 0.9, 10);
+    function tree(x, z, sc) {
+      var g = new T.Group(); g.position.set(x, 0, z); g.scale.setScalar(sc || 1); scene.add(g);
+      var tr = mesh(trunkGeo, M.trunk, g); tr.position.y = 0.45; contact(1.1, 1.1, 0.3, 0, 0, g);
+      TREE.forEach(function (b) { var l = mesh(leafGeo, M.leaf, g); l.position.set(b[0], b[1], b[2]); l.scale.setScalar(b[3]); });
+    }
+    function rrect(w, d, r) {
+      var s = new T.Shape(), x = -w / 2, y = -d / 2;
+      s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r);
+      s.lineTo(x + w, y + d - r); s.quadraticCurveTo(x + w, y + d, x + w - r, y + d);
+      s.lineTo(x + r, y + d); s.quadraticCurveTo(x, y + d, x, y + d - r);
+      s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y); return s;
+    }
+
+    /* platform + roads */
+    var plat = new T.Mesh(new T.ExtrudeGeometry(rrect(47, 35, 5), { depth: 1.4, bevelEnabled: true, bevelThickness: 0.3, bevelSize: 0.3, bevelSegments: 3, curveSegments: 20 }), [M.plat, M.side]);
+    plat.rotation.x = -Math.PI / 2; plat.position.y = -1.7; plat.receiveShadow = true; scene.add(plat);
+    [-6, 4].forEach(function (z) { var r = box(46.4, 0.03, 2.4, M.road, 0, 0, z); r.castShadow = false; });
+    [-12, 0, 12].forEach(function (x) { var r = box(2.4, 0.035, 34.4, M.road, x, 0, 0); r.castShadow = false; });
+    var dashGeo = new T.BoxGeometry(0.8, 0.012, 0.09), dashMat = new T.MeshStandardMaterial({ color: 0xffffff, roughness: 1 });
+    function nearCross(v, list) { return list.some(function (c) { return Math.abs(v - c) < 1.8; }); }
+    [-6, 4].forEach(function (z) { for (var x = -21; x <= 21; x += 2) if (!nearCross(x, [-12, 0, 12])) { var d = new T.Mesh(dashGeo, dashMat); d.position.set(x, 0.04, z); d.receiveShadow = true; scene.add(d); } });
+    [-12, 0, 12].forEach(function (x) { for (var z = -15; z <= 15; z += 2) if (!nearCross(z, [-6, 4])) { var d = new T.Mesh(dashGeo, dashMat); d.rotation.y = Math.PI / 2; d.position.set(x, 0.045, z); d.receiveShadow = true; scene.add(d); } });
+
+    /* key buildings */
+    var tCan = document.createElement('canvas'); tCan.width = 64; tCan.height = 8;
+    var tc = tCan.getContext('2d'), tg = tc.createLinearGradient(0, 0, 64, 0);
+    tg.addColorStop(0, 'rgba(255,255,255,0)'); tg.addColorStop(0.82, 'rgba(255,255,255,0)'); tg.addColorStop(0.9, 'rgba(255,255,255,0.22)'); tg.addColorStop(1, 'rgba(255,255,255,0)');
+    tc.fillStyle = tg; tc.fillRect(0, 0, 64, 8);
+    var tileTex = new T.CanvasTexture(tCan); tileTex.wrapS = T.RepeatWrapping; tileTex.repeat.set(5, 1);
+    var TA = Math.atan2(1.0, 1.25), tilePlane = new T.PlaneGeometry(Math.hypot(1.25, 1.0), 1.9);
+    var tileMat = new T.MeshBasicMaterial({ map: tileTex, transparent: true, depthWrite: false, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -2 });
+    function house(x, z, ry) {
+      var g = new T.Group(); scene.add(g);
+      rbox(2, 1.5, 1.7, M.white, 0, 0, 0, g);
+      var s = new T.Shape(); s.moveTo(-1.25, 0); s.lineTo(0, 1.0); s.lineTo(1.25, 0); s.lineTo(-1.25, 0);
+      var roof = mesh(new T.ExtrudeGeometry(s, { depth: 1.9, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.05, bevelSegments: 2 }), M.blue, g); roof.position.set(0, 1.52, -0.95);
+      [1, -1].forEach(function (f) { /* faint painted tile rows on each slope */
+        var tp = new T.Mesh(tilePlane, tileMat); tp.rotation.order = 'YZX'; tp.rotation.set(-Math.PI / 2, f > 0 ? 0 : Math.PI, -TA);
+        tp.position.set(f * (0.625 + 0.62 * 0.056), 2.02 + 0.78 * 0.056, 0); g.add(tp);
+      });
+      box(0.3, 0.6, 0.3, M.white, 0.55, 1.75, -0.35, g);
+      box(0.45, 0.8, 0.06, M.blue, -0.45, 0, 0.86, g);
+      box(0.5, 0.42, 0.05, M.win, 0.45, 0.55, 0.86, g);
+      var b = mesh(new T.SphereGeometry(0.42, 16, 12), M.green, g); b.position.set(1.15, 0.3, 0.55);
+      var b2 = mesh(new T.SphereGeometry(0.32, 16, 12), M.green, g); b2.position.set(1.3, 0.25, 0.05);
+      contact(2.1, 1.8, 0.4, 0, 0, g);
+      g.position.set(x, 0, z); g.rotation.y = ry || 0; return g;
+    }
+    function shop(x, z) {
+      var g = new T.Group(); scene.add(g);
+      rbox(2.8, 1.8, 2, M.white, 0, 0, 0, g);
+      box(2.82, 0.32, 0.06, M.teal, 0, 1.3, 1.01, g);
+      var aw = box(2.9, 0.1, 0.7, M.blue, 0, 1.05, 1.25, g); aw.rotation.x = 0.32;
+      box(0.7, 0.95, 0.05, M.win, -0.6, 0, 1.01, g);
+      box(0.9, 0.55, 0.05, M.win, 0.6, 0.35, 1.01, g);
+      contact(2.9, 2.1, 0.4, 0, 0, g);
+      g.position.set(x, 0, z); return g;
+    }
+    var stopsDef = [ // home tour stops: road point, kind, building
+      { p: [-12, -1], k: 'home', b: function () { house(-14.7, -1, Math.PI / 2); } },
+      { p: [-8.5, -6], k: 'home', b: function () { house(-8.5, -8.7, 0); } },
+      { p: [-5, -6], k: 'home', b: function () { house(-5, -8.7, 0); } },
+      { p: [4, -6], k: 'shop', b: function () { shop(4, -8.9); } },
+      { p: [8.5, -6], k: 'home', b: function () { house(8.5, -8.7, 0); } },
+      { p: [12, -1], k: 'home', b: function () { house(9.3, -1, Math.PI / 2); } },
+      { p: [8, 4], k: 'home', b: function () { house(8, 1.4, 0); } },
+      { p: [5.25, 4], k: 'home', b: function () { house(5.25, 1.4, 0); } },
+      { p: [2.5, 4], k: 'home', b: function () { house(2.5, 1.4, 0); } },
+      { p: [-9.4, 4], k: 'home', b: function () { house(-9.4, 1.4, 0); } }
+    ];
+    stopsDef.forEach(function (s) { if (s.b) s.b(); });
+    house(-7.0, 1.4, 0); /* house that gets an upgrade (locker to door) during the tour */
+
+    /* depot */
+    rbox(6, 2.4, 4.4, M.white, -18, 0, 10); contact(6, 4.4, 0.4, -18, 10);
+    box(6.04, 0.35, 4.44, M.blue, -18, 1.75, 10);
+    [-19.6, -18, -16.4].forEach(function (x) { box(1.1, 1.2, 0.05, M.dark, x, 0, 12.21); });
+
+    /* hero locker */
+    var LS = 0.6; // locker scale: keeps the locker smaller than a house
+    var locker = new T.Group(); locker.position.set(-4, 0, 1.55); locker.scale.setScalar(LS); scene.add(locker);
+    function doorWorld(j, dy) { var b = doors[j].base; return new T.Vector3(-4 + b.x * LS, (b.y + (dy || 0)) * LS, 1.55 + b.z * LS + 0.35); }
+    box(4.6, 0.2, 1.3, M.white, 0, 0, 0, locker);
+    rbox(4.4, 3.0, 1.2, M.white, 0, 0.2, 0, locker);
+    rbox(4.6, 0.26, 1.4, M.teal, 0, 3.2, 0, locker);
+    contact(4.6, 1.3, 0.5, 0, 0, locker);
+    var doors = [], DW = 1.0, DH = 0.62, GAP = 0.06, X0 = -2.09;
+    for (var r = 0; r < 4; r++) for (var c = 0; c < 4; c++) {
+      var y = 2.98 - r * (DH + GAP) - DH;
+      var x = X0 + c * (DW + GAP);
+      var cav = box(DW - 0.08, DH - 0.08, 0.04, M.dark, x + DW / 2, y + 0.04, 0.585, locker); cav.castShadow = false;
+      var piv = new T.Group(); piv.position.set(x, y, 0.62); locker.add(piv);
+      var dm = mat(0xffffff);
+      box(DW, DH, 0.05, dm, DW / 2, 0, 0.02, piv);
+      var lm = new T.MeshStandardMaterial({ color: C.led, emissive: 0x000000, roughness: 0.4 });
+      var led = box(0.2, 0.05, 0.03, lm, DW - 0.18, 0.06, 0.06, piv); led.castShadow = false;
+      doors.push({ piv: piv, dm: dm, lm: lm, base: new T.Vector3(x + DW / 2, y + DH / 2, 0.7) });
+    }
+
+    /* second locker on the milkrun (static) */
+    var l2 = new T.Group(); l2.position.set(9.4, 0, 8.2); l2.rotation.y = Math.PI / 2; l2.scale.setScalar(LS); scene.add(l2);
+    box(4.6, 0.2, 1.3, M.white, 0, 0, 0, l2);
+    rbox(4.4, 3.0, 1.2, M.white, 0, 0.2, 0, l2);
+    rbox(4.6, 0.26, 1.4, M.teal, 0, 3.2, 0, l2);
+    contact(4.6, 1.3, 0.5, 0, 0, l2);
+    var l2led = new T.MeshStandardMaterial({ color: C.tealInk, emissive: C.tealInk, emissiveIntensity: 0.5, roughness: 0.4 });
+    for (var r2 = 0; r2 < 4; r2++) for (var c2 = 0; c2 < 4; c2++) {
+      var y2 = 2.98 - r2 * (DH + GAP) - DH, x2 = X0 + c2 * (DW + GAP);
+      box(DW, DH, 0.05, M.white, x2 + DW / 2, y2, 0.64, l2);
+      if ((r2 * 4 + c2) % 3 !== 2) { var l2l = box(0.2, 0.05, 0.03, l2led, x2 + DW - 0.18, y2 + 0.06, 0.68, l2); l2l.castShadow = false; }
+    }
+
+    /* filler city (seeded, so it is identical on every load) */
+    var seed = 11; function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+    var keep = [[-8.3, 0.1, -5.6, 2.9], [7.4, 5.6, 11.4, 10.8], [-9.9, -10, -7.1, -7.5], [7.1, -10, 9.9, -7.5], [4.1, 0.1, 6.6, 2.9], [-16.2, -2.4, -13, 0.4], [-6.4, -10, -3.6, -7.5], [2.4, -10.4, 5.6, -7.6], [8, -2.4, 11, 0.4], [6.6, 0.1, 9.6, 2.9], [1.1, 0.1, 3.9, 2.9],
+      [-6.6, 0.4, -1.4, 2.9], [-10.8, 0.1, -8, 2.9], [-21.5, 7.4, -14.5, 12.8], [-10.5, 4.9, -6.5, 7.2]];
+    var STREET_TREES = [[-15.6, -3.6, 0.9], [6.7, -9.7, 0.9], [10.2, 2.4, 0.8], [14.6, 6.6, 0.9], [-16.1, 6.3, 0.8]];
+    STREET_TREES.forEach(function (t) { tree(t[0], t[1], t[2]); keep.push([t[0] - 0.8, t[1] - 0.8, t[0] + 0.8, t[1] + 0.8]); });
+    var xs = [[-21, -13.4], [-10.6, -1.4], [1.4, 10.6], [13.4, 21]], zs = [[-15.5, -7.4], [-4.6, 2.6], [5.4, 15.5]];
+    function blocked(x0, z0, x1, z1) {
+      for (var i = 0; i < keep.length; i++) { var k = keep[i]; if (x0 < k[2] && x1 > k[0] && z0 < k[3] && z1 > k[1]) return true; }
+      return false;
+    }
+    xs.forEach(function (bx) { zs.forEach(function (bz) {
+      for (var x = bx[0]; x + 2.2 <= bx[1]; x += 3.1) for (var z = bz[0]; z + 2.2 <= bz[1]; z += 3.1) {
+        var w = 1.8 + rnd() * 0.9, d = 1.8 + rnd() * 0.9, roll = rnd();
+        if (Math.abs(x + w / 2) > 17.5 && Math.abs(z + d / 2) > 11.5) continue;
+        if (blocked(x, z, x + w, z + d)) continue;
+        var front = z > 4.5, plaza = front && x < 3 && x + w > -13 && z < 11.5;
+        if (plaza && roll >= 0.05) continue;
+        if (roll < 0.05) {
+          tree(x + 0.8, z + 0.8, 0.8 + rnd() * 0.3);
+        } else if (roll < 0.9) {
+          var h = front ? 0.5 + rnd() * 0.8 : 0.9 + rnd() * rnd() * 4.2;
+          rbox(w, h, d, M.white, x + w / 2, 0, z + d / 2); contact(w, d, 0.44, x + w / 2, z + d / 2);
+          if (rnd() < 0.35) rbox(w * 0.5, 0.5 + rnd(), d * 0.5, M.white, x + w * 0.4, h, z + d * 0.45);
+        }
+      }
+    }); });
+
+    /* route (planned tour) */
+    var V = function (x, z) { return new T.Vector3(x, 0.14, z); };
+    function pathOf(pts) { var p = new T.CurvePath(); for (var i = 1; i < pts.length; i++) p.add(new T.LineCurve3(pts[i - 1], pts[i])); return p; }
+    var route = pathOf([V(-16.5, 4), V(-12, 4), V(-12, -6), V(12, -6), V(12, 4), V(-11, 4)]);
+    var RL = route.getLength(), SEG = 500;
+    /* routes: flat solid bands painted on the street */
+    function band(path, segs, width, y) {
+      var pos = [], uv = [], idx = [], P = [], hw = width / 2;
+      for (var i = 0; i <= segs; i++) P.push(path.getPointAt(i / segs));
+      for (i = 0; i <= segs; i++) {
+        var a = P[Math.max(0, i - 1)], c = P[Math.min(segs, i + 1)];
+        var dx = c.x - a.x, dz = c.z - a.z, l = Math.hypot(dx, dz) || 1, nx = -dz / l, nz = dx / l;
+        pos.push(P[i].x + nx * hw, y, P[i].z + nz * hw, P[i].x - nx * hw, y, P[i].z - nz * hw);
+        uv.push(i / segs, 0, i / segs, 1);
+        if (i < segs) { var k = i * 2; idx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); }
+      }
+      var g = new T.BufferGeometry();
+      g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g.setIndex(idx);
+      return g;
+    }
+    function bandMat(c) { return new T.MeshBasicMaterial({ color: c, toneMapped: false, side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: -1 }); }
+    var RAD = 1; /* draw range unit: one segment = 6 indices */
+    var routeMesh = new T.Mesh(band(route, SEG, 0.6, 0.052), bandMat(C.blue));
+    scene.add(routeMesh);
+    var redir = pathOf([new T.Vector3(8, 0.06, 4), new T.Vector3(-4, 0.06, 4)]);
+    var redirMesh = new T.Mesh(band(redir, 120, 0.66, 0.058), bandMat(C.orange));
+    scene.add(redirMesh);
+    var oohPath = pathOf([V(-16.5, 4), V(-6.9, 4)]), OL = oohPath.getLength();
+    var leavePath = pathOf([V(-6.9, 4), V(22, 4)]), LLV = leavePath.getLength();
+    /* milkrun: depot to the hero locker and on to the second locker, in its own lane */
+    var VM = function (x, z) { return new T.Vector3(x, 0.14, z); };
+    var milk = pathOf([VM(-16.5, 4.55), VM(11.45, 4.55), VM(11.45, 8.2)]), ML = milk.getLength();
+    var milkMesh = new T.Mesh(band(milk, 300, 0.45, 0.056), bandMat(C.teal)); scene.add(milkMesh);
+    function distOn(path, len, x, z) { var best = 0, bd = 1e9; for (var i = 0; i <= 600; i++) { var q = path.getPointAt(i / 600), dd = (q.x - x) * (q.x - x) + (q.z - z) * (q.z - z); if (dd < bd) { bd = dd; best = i / 600 * len; } } return best; }
+    var dE = distOn(route, RL, 12, 4), dUp = distOn(route, RL, -7.0, 4);
+
+    /* vans: home tour van and milkrun van, same Bettermile model */
+    var logoTex = new T.TextureLoader().load('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABgBAMAAAB4RegzAAAAMFBMVEUYMNQZMNUEMLoZMNQAVaoAAH8Af/8Af38aMdUAAAAAAP8bM+IZMNUkNckAVf8ZMdQvpsLgAAAAEHRSTlMeoARoAwICAv4AAf7ODQNOpNkiugAABJVJREFUeNqNl19MW2UUwM/lFruu6O3d0my8zImJg8TIJSUI8wGYW8yYS8tCgiZGMGEWIWzdg6yQkWCyjFY0q5ndVvVhZg8U3bL60DVmUzpj/EPEXTURZBqaSHSjbr1I/zBKrQ/3u7f33n73z33p6bm/nO9855zv3PMRPsA8+w8sfc4dikpVBBYEhm2pn7YnJRpyPxa8C3/n+/fS6yVNBag8BTZ8JtVZ+m8C1Yd94yTYOF2LAADhkQwYAtlPBgM6uxa2aiLNRixC4eGUy5BFADOVN2IR4OGgzRgIsSuKOPIZugkAAI65ErjaqvDxYw+AvdW+K8EyVM2FNRElj7lcMrCT5Upmcq99UBDk9cXWch8JmqbpKvtBS3iYFHQNezGbKaZSqVQ6Gdv0XxxmkG7+zbj6rk0nLRfHBScZVqt6crT7HsrOxEpKK46pAQ+Sbqe1Az7xIRJqdDJjOX+OF+4M6qTwrfv87ybYtMG0n0HbHtcGNymWFxI6Sxe/R05GGLU40hsd2Vsm7tZuPpC59iLWoqUzlfk0mk4Gi6iE4tjMEIHj19wUt2qr8xDHQL0BEM7iQLUP/OBreXXl/X945UZl+dLOqcu+jwAAYDbkDfI6amv5rukp36kCi5rP1m7VpYlUfy1bOtWgCp5deJxViapsacI9i+WySnDm1H0ct/qfAtzsmsEvvEXhY3HZqp55qcXoAN7gPgVI9L2Lb5JmSg6u/8WI7xhpk/wmIwfNI+LKTX1tpKL1ScAAKgFo7F8Ya369rWT1689kYPxJJIxNW6+Ewt/1iuRyswyMXOV/615+L9NVNW3x9gpvFt0BSRyJXBx1hsXjAOluYqQobmfiacxRIENn+fAntou6hlYJuCEIT7Txe70+JL6bH7bhjmsCAAB2DElWocYxx3UpEQGAynuUJOZuewl8RFTeAABiciEmybxjCWOx4W4w++W37ue+kOh+GzNJOshXvFfzPj/Ecj6PrA9J65HdLXym3csP9lySlRxpk3xnoGdcHD3IgrImJeF54BeSy4KSg+vSMnsMV+BoBKAkYH72XDn3LPrw/SvNTHv5YSVHcYcrfaEMrO1GjlulYL4jogTPHBECKSuKqFt5/o5GKnC9J99xmpH1nFErVGG7WfR0bykjJHFiO6cySeVD3l6HUDDZoZBdtYefuOZtenQNAGDupezOmEsVLHY6wxO/7AJ45sd3CCcAQFo5SQnDB9GBJlaLmQOAyrU9/ABQVrjFKO39AaCx1pkD7IwrG2ck77f9zncFvZGLegVVnh7YjjJQoQf2/InOpkmbI/ru8MJhHYtCFyZf1AF3HhDGBR2w53nkok3bx9zbaBCvm9S0mK8+iqSfNWdce3RFmNf32VVBwnoo+YI4ezdeEn0kCFpWG1wmOmwRyr3uqksEnR7FWD1TM8IIx+L2NrMIXlYsXd/smGPF/s9GRPBmmZelYfypZFx/sgcAoM5zxsCDFBgByfUgp3nnEpv/4UTEiEWyyx8xck0hTf4dRu4zZHb0J84A6Mj6gvX6NySS2eILWnWvUgw0eX+dvMHpXUlbjvxRHbDY2tDf/wGREWpIpeStyQAAAABJRU5ErkJggg=='); logoTex.encoding = T.sRGBEncoding;
+    var logoMat = new T.MeshBasicMaterial({ map: logoTex, transparent: true, toneMapped: false, depthWrite: false });
+    var glass = mat(0x3a4566, { roughness: 0.3 }), lamp = mat(0xffffff, { emissive: 0xdff6f7, emissiveIntensity: 0.7 }), bumper = mat(0xc5cbe3);
+    function makeVan() {
+      var v = new T.Group(); scene.add(v);
+      rbox(1.75, 1.15, 1.1, M.white, -0.3, 0.25, 0, v);
+      rbox(0.8, 0.9, 1.06, M.white, 0.88, 0.25, 0, v, 0.06);
+      contact(2.5, 1.1, 0.42, 0.05, 0, v);
+      [1, -1].forEach(function (side) {
+        var lg = new T.Mesh(new T.PlaneGeometry(0.5, 0.6), logoMat);
+        lg.position.set(-0.35, 0.83, 0.556 * side); lg.rotation.y = side > 0 ? 0 : Math.PI; v.add(lg);
+        var sw = box(0.34, 0.24, 0.015, glass, 0.88, 0.77, side * 0.532, v); sw.castShadow = false;
+        var hl = box(0.02, 0.08, 0.14, lamp, 1.283, 0.43, side * 0.34, v); hl.castShadow = false;
+      });
+      var ws = box(0.02, 0.27, 0.72, glass, 1.282, 0.75, 0, v); ws.castShadow = false;
+      box(0.04, 0.09, 0.86, bumper, 1.28, 0.27, 0, v);
+      [[-0.75, 0.52], [-0.75, -0.52], [0.85, 0.52], [0.85, -0.52]].forEach(function (w) {
+        var wh = mesh(new T.CylinderGeometry(0.24, 0.24, 0.18, 18), M.tire, v); wh.rotation.x = Math.PI / 2; wh.position.set(w[0], 0.24, w[1]);
+      });
+      return v;
+    }
+    var van = makeVan(), van2 = makeVan();
+    function placeOn(v, path, len, d) {
+      var u = Math.max(0, Math.min(1, d / len)), p = path.getPointAt(u), tg = path.getTangentAt(u);
+      v.position.set(p.x, 0, p.z); v.rotation.y = Math.atan2(-tg.z, tg.x);
+    }
+
+    /* pins */
+    /* teardrop map pin: a rounded, slightly flattened badge with a white centre (faces the camera) */
+    var ps = new T.Shape(); ps.moveTo(0, 0.72);
+    ps.bezierCurveTo(0.16, 0.98, 0.45, 1.18, 0.45, 1.55); ps.absarc(0, 1.55, 0.45, 0, Math.PI, false);
+    ps.bezierCurveTo(-0.45, 1.18, -0.16, 0.98, 0, 0.72);
+    var pinGeo = new T.ExtrudeGeometry(ps, { depth: 0.14, bevelEnabled: true, bevelThickness: 0.07, bevelSize: 0.06, bevelSegments: 5, curveSegments: 28 });
+    pinGeo.translate(0, 0, -0.07);
+    var pinDot = new T.CircleGeometry(0.18, 28), pinDotMat = new T.MeshBasicMaterial({ color: 0xffffff });
+    function pin(color) {
+      var g = new T.Group(); scene.add(g);
+      var top = new T.Group(); g.add(top); /* the pin itself; it can lift off its ground ring */
+      var m = mat(color, { roughness: 0.45 });
+      mesh(pinGeo, m, top);
+      [1, -1].forEach(function (f) { var dot = new T.Mesh(pinDot, pinDotMat); dot.position.set(0, 1.55, f * 0.155); dot.rotation.y = f > 0 ? 0 : Math.PI; top.add(dot); });
+      var ring = new T.Mesh(new T.RingGeometry(0.42, 0.62, 36), new T.MeshBasicMaterial({ color: color, transparent: true, opacity: 0.45, toneMapped: false }));
+      ring.rotation.x = -Math.PI / 2; ring.position.y = 0.06; g.add(ring);
+      g.userData = { m: m, ring: ring.material, ringMesh: ring, top: top };
+      return g;
+    }
+    var markers = stopsDef.map(function (s) {
+      var g = pin(s.k === 'home' ? C.blue : C.teal);
+      g.position.set(s.p[0], 0, s.p[1]); g.userData.kind = s.k;
+      g.userData.d = distOn(route, RL, s.p[0], s.p[1]);
+      return g;
+    });
+    var milkPins = [[-4, 4.55], [11.45, 8.2]].map(function (p) { var g = pin(C.teal); g.position.set(p[0], 0, p[1]); g.userData.d = distOn(milk, ML, p[0], p[1]); return g; });
+    var upPin = pin(C.blue); upPin.position.set(-7.0, 0, 4);
+    var allPins = markers.concat(milkPins, [upPin]);
+
+    /* pulse rings */
+    function pulse(color) {
+      var arr = [0, 1].map(function () {
+        var m = new T.Mesh(new T.RingGeometry(0.62, 0.8, 40), new T.MeshBasicMaterial({ color: color, transparent: true, opacity: 0, depthWrite: false, toneMapped: false }));
+        m.rotation.x = -Math.PI / 2; scene.add(m); return m;
+      });
+      return { set: function (on, x, y, z, time) {
+        arr.forEach(function (m, i) {
+          m.visible = on; if (!on) return;
+          var ph = ((time / 2200) + i / 2) % 1;
+          m.position.set(x, y, z); m.scale.setScalar(1 + ph * 2.6); m.material.opacity = 0.75 * (1 - ph);
+        });
+      } };
+    }
+    var pulseA = pulse(C.orange), pulseE = pulse(C.orange), pulseD = pulse(C.teal), pulseB = pulse(C.teal), pulseC = pulse(C.blue);
+    /* small parcels */
+    function parcel(color) { var m = mat(color, { roughness: 0.6 }); var o = box(0.5, 0.5, 0.5, m, 0, 0, 0); o.userData.m = m; return o; }
+    var OOH_P = [1, 4, 6, 9, 12, 13];
+    var choiceParcels = []; for (var i = 0; i < 15; i++) choiceParcels.push(parcel(C.homeP));
+    var waiting = []; for (i = 0; i < 6; i++) waiting.push(parcel(C.teal));
+    var deliv = []; for (i = 0; i < 12; i++) deliv.push(parcel(C.teal));
+    var returns = [parcel(C.tealInk), parcel(C.tealInk)];
+
+    /* labels projected from 3D */
+    var labelLayer = stage.querySelector('.bmj3d__labels');
+    function label() { var el = document.createElement('span'); el.className = 'bmj3d__label'; labelLayer.appendChild(el); return { el: el, p: new T.Vector3(), on: false, text: '' }; }
+    var Lshop = label(), Llocker = label(), Ll2 = label(), Lredir = label(), Lup = label();
+    Lshop.p.set(4, 2.6, -6); Llocker.p.set(-4, 2.4, 4.6); Ll2.p.set(11.4, 2.4, 8.2); Lredir.p.set(8, 2.6, 4); Lup.p.set(-7, 2.6, 4);
+    Lredir.el.classList.add('is-alert'); Lup.el.classList.add('is-home');
+    var labels = [Lshop, Llocker, Ll2, Lredir, Lup];
+    function setLabel(L, on, text) { L.on = on; if (on && text !== L.text) { L.text = text; L.el.textContent = text; } }
+
+    /* camera poses */
+    var POSE = {
+      hybrid: [
+        function () { return [-17, 1.6, 9, 36, 38, 33]; },
+        function () { return [0, 0, 0.5, 82, 22, 56]; },
+        function () { return [van.position.x * 0.6, 0, van.position.z * 0.6, 50, 34, 44]; },
+        function () { return [2, 0, 1.5, 48, 30, 46]; },
+        function () { return [-4.5, 0.5, 3, 24, 28, 34]; }
+      ],
+      ooh: [
+        function () { return [-5.6, 0.9, 3, 20, 32, 21]; },
+        function () { return [-4.3, 1.0, 2.4, 12, 22, 14]; },
+        function () { return [-4.3, 1.0, 2.4, 10.5, 18, 12]; },
+        function () { return [-4.3, 0.8, 2.4, 10.5, 26, 13]; },
+        function () { return [-5.4, 1.0, 3.1, 15, 30, 17]; }
+      ]
+    };
+    var cur = [-2, 0, 0, 80, 30, 45], from = cur.slice(), enterAt = 0, curMode = 'hybrid', curIdx = 0;
+    function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+    function ease(v) { v = clamp(v); return v < 0.5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2; }
+    function easeOut(v) { v = clamp(v); return 1 - Math.pow(1 - v, 3); }
+    function lerpHex(a, b, k) { return new T.Color(a).lerp(new T.Color(b), clamp(k)); }
+
+    function frame(now) {
+      var t = reduce ? 99 : (now - enterAt) / 1000;
+      var H = curMode === 'hybrid', k = curIdx, i, d = 0, d2 = 0;
+
+      /* Choose: parcels on the depot roof, OOH choices turn teal */
+      var chosen = 0;
+      choiceParcels.forEach(function (p, j) {
+        p.visible = H && k === 0;
+        var col = (j % 5) * 0.75 - 19.5, row = Math.floor(j / 5) * 0.75;
+        var oi = OOH_P.indexOf(j), tj = 0.8 + oi * 0.35, hop = 0;
+        var isOoh = oi >= 0 && t > tj;
+        if (isOoh) { chosen++; hop = Math.sin(clamp((t - tj) / 0.45) * Math.PI) * 0.45; }
+        p.position.set(col, 3.0 + hop, 9.4 + row);
+        p.userData.m.color.setHex(isOoh ? C.teal : C.blue);
+      });
+
+      /* vans */
+      var dS6 = markers[8].userData.d;
+      if (H) {
+        if (k <= 1) d = 0;
+        else if (k === 2) d = (0.5 - 0.5 * Math.cos(Math.PI * clamp((t - 0.2) / 6.0))) * dE; /* arrives as the step timer ends */
+        else if (k === 3) d = dE + ease((t - 1.8) / 2.6) * (dS6 - dE);
+        else d = dS6 + ease((t - 2.0) / 2.6) * (dUp - dS6);
+        placeOn(van, route, RL, d);
+        d2 = k <= 1 ? 0 : (k === 2 ? ease((t - 0.4) / 4.6) * ML : ML);
+        placeOn(van2, milk, ML, d2);
+        van.visible = true; van2.visible = true;
+      } else {
+        van2.visible = false;
+        if (k === 1) placeOn(van, leavePath, LLV, ease((t - 0.3) / 2.6) * LLV); /* loop 1 drives on */
+        else placeOn(van, oohPath, OL, (k === 0 || k === 4) ? ease(t / 2.0) * OL : OL);
+        van.visible = !((k === 1 && van.position.x > 19) || k === 2 || k === 3);
+      }
+
+      /* routes */
+      routeMesh.visible = H && k >= 1;
+      var f = H ? (k === 1 ? ease((t - 0.6) / 2.4) : 1) : 0;
+      routeMesh.geometry.setDrawRange(0, Math.floor(f * SEG) * RAD * 6);
+      var fm = H ? (k === 0 ? 0 : (k === 1 ? ease((t - 1.4) / 2.0) : 1)) : (k === 0 ? ease(t / 2.0) : 1);
+      milkMesh.visible = fm > 0.001;
+      milkMesh.geometry.setDrawRange(0, Math.floor(fm * 300) * 6);
+      var fr = H && k === 3 ? ease((t - 0.6) / 1.4) : (H && k === 4 ? 1 : 0);
+      redirMesh.visible = fr > 0.001;
+      redirMesh.geometry.setDrawRange(0, Math.floor(fr * 120) * RAD * 6);
+
+      /* home tour pins */
+      var passed = 0, STEER = [7, 9];
+      markers.forEach(function (m, j) {
+        var u = m.userData, base = u.kind === 'home' ? C.blue : C.teal, sc = 0, col = base;
+        if (H && k === 1) sc = easeOut((t - 0.3 - j * 0.18) / 0.35);
+        if (H && k >= 2) sc = 1;
+        var steer = STEER.indexOf(j) >= 0;
+        if (steer && H && k >= 1) { var ts = k === 1 ? t - 3.3 - STEER.indexOf(j) * 0.3 : 9; if (ts > 0) col = C.teal; sc = Math.min(sc, 1 - ease((ts - 0.7) / 0.5)); }
+        var done = H && k >= 2 && !steer && d > u.d + 0.3;
+        if (done) { col = u.kind === 'home' ? 0x9aa5ea : 0x86cfd2; sc = 0.72; passed++; }
+        if (H && k >= 3 && j === 6) { var tr = k === 3 ? t : 9; col = tr > 0.5 ? C.teal : base; sc = 1 - ease((tr - 1.7) / 0.6); if (sc < 0.01 && done) passed--; }
+        m.visible = sc > 0.01; m.scale.setScalar(Math.max(sc, 0.001));
+        var dv = Math.hypot(van.position.x - m.position.x, van.position.z - m.position.z);
+        u.top.position.y = H ? 1.35 * ease(1 - (dv - 1.1) / 1.7) / Math.max(sc, 0.3) : 0;
+        u.m.color.setHex(col); u.ring.color.setHex(col);
+      });
+      /* milkrun pins */
+      milkPins.forEach(function (m, j) {
+        var u = m.userData, sc = H ? (k === 1 ? easeOut((t - 1.8 - j * 0.3) / 0.35) : (k >= 2 ? 1 : 0)) : 0, col = C.teal;
+        if (H && k >= 2 && d2 > u.d + 0.2) { col = 0x86cfd2; sc = 0.72; }
+        m.visible = sc > 0.01; m.scale.setScalar(Math.max(sc, 0.001));
+        var dv = Math.hypot((H ? van2 : van).position.x - m.position.x, (H ? van2 : van).position.z - m.position.z);
+        u.top.position.y = 1.35 * ease(1 - (dv - 1.1) / 1.7) / Math.max(sc, 0.3);
+        u.m.color.setHex(col); u.ring.color.setHex(col);
+      });
+      /* upgrade: a new home stop appears */
+      var su = H && k === 4 ? easeOut((t - 0.8) / 0.4) : 0;
+      upPin.visible = su > 0.01; upPin.scale.setScalar(Math.max(su, 0.001));
+      var dvu = Math.hypot(van.position.x - upPin.position.x, van.position.z - upPin.position.z);
+      upPin.userData.top.position.y = 1.35 * ease(1 - (dvu - 1.1) / 1.7);
+
+      /* hero locker doors: status lights in the teal range (teal = out of home) */
+      var occ = 0, released = 0, OCC = C.tealInk, ACT = C.teal, REL = [0, 1, 3, 4, 6, 7], RET = [12, 13], PICK = [0, 1, 3, 4, 6, 7, 9, 10];
+      doors.forEach(function (dr, j) {
+        var led = null, open = 0, glow = 0, isO = false;
+        if (H) {
+          if ([0, 2, 5, 6, 9, 11].indexOf(j) >= 0) led = OCC;
+        } else {
+          var isOcc = j < 12, rel = REL.indexOf(j), rt = RET.indexOf(j), blink = Math.sin(now / 260 + j) > 0 ? ACT : 0xffffff;
+          if (k === 0 && isOcc) { var ud = t - (2.1 + j * 0.22); open = ud < 1 ? ease((ud - 0.3) / 0.3) : 1 - ease((ud - 1.0) / 0.3); if (ud > 1.0) { led = OCC; isO = true; } else if (ud > 0.3) led = ACT; }
+          if (k === 1) {
+            if (isOcc) { led = OCC; isO = true; }
+            if (PICK.indexOf(j) >= 0 && t > 0.6 + PICK.indexOf(j) * 0.15) { glow = 0.35 + 0.3 * Math.sin(now / 300 + j); led = blink; }
+          }
+          if (k === 2) {
+            if (isOcc) { led = OCC; isO = true; }
+            if (rel >= 0) { var uo = t - (0.8 + rel * 0.35); open = uo < 0.9 ? easeOut(uo / 0.4) : 1 - ease((uo - 0.9) / 0.4); if (uo > 0.2) { led = null; isO = false; released++; } }
+          }
+          if (k === 3) {
+            if (isOcc && rel < 0) { led = OCC; isO = true; }
+            if (rel >= 0) released++;
+            if (rt >= 0) { var ur = t - (0.8 + rt * 0.7); open = ur < 1 ? ease((ur - 0.3) / 0.3) : 1 - ease((ur - 1.0) / 0.3); if (ur > 1.0) { led = blink; glow = 0.3; } }
+          }
+          if (k === 4) {
+            if (isOcc && rel < 0) { led = OCC; isO = true; }
+            if (rel >= 0) { var uj = t - (2.2 + rel * 0.4); open = 1 - ease((uj - 1.0) / 0.3); if (uj > 0) open = Math.min(open, 1) * (uj < 0.4 ? ease(uj / 0.4) : 1); led = uj > 1.0 ? OCC : (uj > 0 ? ACT : null); if (uj > 1.0) isO = true; }
+            if (rt >= 0) { var uc = t - (4.4 + rt * 0.45); open = uc < 0 ? 0 : (uc < 0.9 ? easeOut(uc / 0.3) : 1 - ease((uc - 0.9) / 0.3)); led = uc < 0.3 ? blink : null; glow = uc < 0.3 ? 0.3 : 0; }
+          }
+        }
+        if (isO) occ++;
+        dr.piv.rotation.y = -open * 1.75;
+        dr.lm.color.setHex(led || C.led); dr.lm.emissive.setHex(led || 0x000000); dr.lm.emissiveIntensity = led ? 0.5 : 0;
+        dr.dm.color.copy(lerpHex(0xffffff, 0x9fdfe2, glow * 1.4));
+      });
+
+      /* parcel moves into and out of compartments */
+      var vanOut = new T.Vector3(van.position.x + 0.3, 0.75, 3.35);
+      function frontOf(di) { return new T.Vector3(-4 + doors[di].base.x * LS, doors[di].base.y * LS - 0.02, 2.35); }
+      function insideOf(di) { var f0 = frontOf(di); f0.z = 1.55 + 0.35 * LS; return f0; }
+      function slideIn(p, s0, di, u) {
+        var front = frontOf(di), inside = insideOf(di);
+        if (u < 0.7) { var a = ease(u / 0.7); p.position.lerpVectors(s0, front, a); p.position.y += Math.sin(a * Math.PI) * 0.35; p.scale.setScalar(1 - 0.35 * a); }
+        else { p.position.lerpVectors(front, inside, ease((u - 0.7) / 0.3)); p.scale.setScalar(0.65); p.visible = u < 1.35; }
+      }
+      function slideOut(p, di, dest, u) {
+        var front = frontOf(di), inside = insideOf(di);
+        if (u < 0.3) { p.position.lerpVectors(inside, front, ease(u / 0.3)); p.scale.setScalar(0.65); }
+        else { var a = ease((u - 0.3) / 0.7); p.position.lerpVectors(front, dest, a); p.position.y += Math.sin(a * Math.PI) * 0.35; p.scale.setScalar(0.65 + 0.35 * a); p.visible = u < 1.0; }
+      }
+      deliv.forEach(function (p, j) {
+        var u = t - (2.1 + j * 0.22);
+        p.visible = !H && k === 0 && u > 0;
+        if (p.visible) slideIn(p, vanOut, j, u);
+      });
+      waiting.forEach(function (p, j) {
+        p.visible = false; p.scale.setScalar(1);
+        if (H || k !== 4) return;
+        var u = t - (2.2 + j * 0.4);
+        if (u <= 0) return;
+        p.visible = true; slideIn(p, vanOut, REL[j], u);
+      });
+      returns.forEach(function (p, j) {
+        p.visible = false; p.scale.setScalar(1);
+        if (H) return;
+        if (k === 3) { var u = t - (0.8 + j * 0.7); if (u > 0) { p.visible = true; slideIn(p, new T.Vector3(frontOf(RET[j]).x, 0.25, 3.3), RET[j], u); } }
+        if (k === 4) { var uc = t - (4.4 + j * 0.45); if (uc > 0) { p.visible = true; slideOut(p, RET[j], vanOut, uc); } }
+      });
+
+      /* pulses */
+      pulseA.set(H && k === 3 && t > 0.5 && t < 2.2, 8, 0.07, 4, now);
+      pulseB.set(H && k === 3 && t > 2.2, -4, 0.07, 4.4, now);
+      pulseC.set(H && k === 4 && t > 0.8, -7, 0.07, 4, now);
+      pulseD.set(!H && (k === 1 || k === 3) && t > 1.0, -4, 0.07, 2.7, now);
+      pulseE.set(H && k === 1 && t > 3.3 && t < 4.6, -4, 0.07, 4.55, now);
+
+      /* labels */
+      var steered = H && (k > 1 || (k === 1 && t > 4.1));
+      setLabel(Lshop, H && k >= 1 && f > 0.55, k === 1 ? '3 parcels, 2 free' : '3 parcels');
+      setLabel(Llocker, H && k >= 1 && k <= 3 && fm > 0.6, (k === 3 && t > 2.2) ? '5 parcels (1 redirect)' : (steered ? (k === 1 ? '4 parcels, 4 free' : '4 parcels') : '2 parcels, 6 free'));
+      setLabel(Ll2, H && k >= 1 && fm > 0.95, k === 1 ? '1 parcel, 9 free' : '1 parcel');
+      setLabel(Lredir, H && k === 3 && t > 0.5 && t < 3.6, 'Redirect: home → locker');
+      setLabel(Lup, H && k === 4 && t > 0.9, 'Upgrade: locker → door');
+
+      /* status chip */
+      var txt;
+      if (H) txt = [chosen + ' of 15 chose OOH', t < 3.3 ? 'Checking locker and shop capacity' : (t < 4.1 ? '2 home parcels steered to OOH' : 'OOH share: 40% → 53%'), 'Stop ' + Math.min(8, passed) + ' of 8 delivered',
+        t < 2.2 ? 'Redirect received' : 'Sequence updated', t < 2.0 ? 'Upgrade received' : 'Home stop added'][k];
+      else txt = [occ + ' of 16 compartments occupied', 'Pickup activated for 8 parcels', released + ' compartments free again', 'Returns to collect: 2', 'Loop 2: refill 6, collect 2'][k];
+      if (chip.textContent !== txt) chip.textContent = txt;
+
+      /* product screens: switch to their second state partway through the step */
+      var key = curMode + '-' + curIdx;
+      uiCards.forEach(function (c) {
+        var on = c.getAttribute('data-ui') === key;
+        c.classList.toggle('is-on', on);
+        c.classList.toggle('is-b', on && t > +(c.getAttribute('data-tb') || 2.3));
+      });
+
+
+      /* camera */
+      var target = POSE[curMode][curIdx](), b = reduce ? 1 : ease(t / 1.6);
+      for (i = 0; i < 6; i++) cur[i] = from[i] + (target[i] - from[i]) * b;
+      var asp = cam.aspect, dist = cur[3] * (asp < 1.25 ? 1.25 / asp : 1);
+      var az = cur[4] * Math.PI / 180, el = cur[5] * Math.PI / 180;
+      cam.position.set(cur[0] + dist * Math.sin(az) * Math.cos(el), cur[1] + dist * Math.sin(el), cur[2] + dist * Math.cos(az) * Math.cos(el));
+      cam.lookAt(cur[0], cur[1], cur[2]);
+      allPins.forEach(function (p) { p.rotation.y = az; });
+
+      renderer.render(scene, cam);
+      var w = stage.clientWidth, h = stage.clientHeight, v = new T.Vector3();
+      labels.forEach(function (L) {
+        v.copy(L.p).project(cam);
+        L.el.style.transform = 'translate(' + ((v.x + 1) / 2 * w).toFixed(1) + 'px,' + ((1 - v.y) / 2 * h).toFixed(1) + 'px) translate(-50%,-100%)';
+        L.el.classList.toggle('is-on', L.on);
+      });
+    }
+
+    function resize() {
+      var w = stage.clientWidth, h = stage.clientHeight;
+      if (!w || !h) return;
+      renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
+    }
+    window.addEventListener('resize', resize); resize();
+
+    var running = false;
+    function loop(now) { if (!running) return; frame(now); requestAnimationFrame(loop); }
+    return {
+      enter: function (m, k) { from = cur.slice(); curMode = m; curIdx = k; enterAt = performance.now(); },
+      run: function (on) { if (on && !running) { running = true; resize(); requestAnimationFrame(loop); } if (!on) running = false; }
+    };
+  }
+
+  function start() {
+    scene3d = window.THREE ? build() : null;
+    if (!scene3d) stage.classList.add('is-fallback');
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) {
+        inView = en[0].isIntersecting;
+        if (scene3d) scene3d.run(inView);
+        render();
+      }, { threshold: 0.25 }).observe(root);
+    } else { inView = true; if (scene3d) scene3d.run(true); render(); }
+  }
+  if (window.THREE) start(); else window.addEventListener('load', start);
+})();
+</script>
+
+<script>(function(){function h(){try{parent.postMessage({bmOohH:Math.ceil(document.body.getBoundingClientRect().height)},'*')}catch(e){}}addEventListener('load',h);addEventListener('resize',h);if(window.ResizeObserver)new ResizeObserver(h).observe(document.body);setInterval(h,1500)})();</script>
+</body></html>
