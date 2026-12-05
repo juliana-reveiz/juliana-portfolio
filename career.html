@@ -54,7 +54,8 @@ body{background:var(--night)}
 }
 @media (max-width:560px){.cgrid{grid-template-columns:1fr}}
 </style>
-<style id="no-glass">*:not(.mv-play){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.bar{background:rgba(14,14,20,.94)!important}.bar-light .bar{background:rgba(255,255,255,.95)!important}.menu-open .bar{background:rgba(8,8,12,.97)!important}header.is-solid{background-color:rgba(22,22,25,.94)!important}.drawer{background:rgba(8,8,12,.97)!important}</style></head>
+<style id="no-glass">*:not(.mv-play){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.bar{background:rgba(14,14,20,.94)!important}.bar-light .bar{background:rgba(255,255,255,.95)!important}.menu-open .bar{background:rgba(8,8,12,.97)!important}header.is-solid{background-color:rgba(22,22,25,.94)!important}.drawer{background:rgba(8,8,12,.97)!important}</style><style id="vid-auto-css">video::-webkit-media-controls-start-playback-button,video::-webkit-media-controls-overlay-play-button,video::-webkit-media-controls{display:none!important;-webkit-appearance:none;opacity:0!important}</style>
+</head>
 <body>
 <header class="bar">
   <a class="logo" href="index.html" aria-label="Juliana Reveiz, home"><img src="./assets/logo-juliana-reveiz.svg" alt="Juliana Reveiz"></a>
@@ -184,5 +185,11 @@ body{background:var(--night)}
 <style id="cr-group">.stop.cr+.stop.cr{border-top-color:transparent;padding-top:10px}.stop.cr:has(+.stop.cr){padding-bottom:18px}</style>
 <style id="st-list">.st-list{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:10px;animation:stIn .4s ease}.st-list li{position:relative;padding-left:22px;font-size:17px;line-height:1.55;color:#D9D9DE}.st-list li::before{content:"\2726";position:absolute;left:0;top:1px;font-size:12px;color:var(--a)}</style>
 <style id="tl-wide">.tl .wrap{max-width:1280px}.stop{grid-template-columns:200px minmax(0,1fr)}.stop .yr{white-space:nowrap}@media(max-width:760px){.stop{grid-template-columns:1fr}}</style>
+<script id="vid-auto">(function(){function prep(v){if(v.__va)return;v.__va=1;if(matchMedia('(hover:none)').matches&&/thumb\.mp4/.test(v.currentSrc||v.src||'')&&!v.hasAttribute('autoplay')){v.setAttribute('autoplay','');v.autoplay=true;v.loop=true}if(!v.hasAttribute('autoplay')&&!v.autoplay)return;v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.playsInline=true;v.controls=false;if(v.getAttribute('preload')==='metadata')v.preload='auto'}
+function tryPlay(v){if(!v.hasAttribute('autoplay')&&!v.autoplay)return;var p=v.play();if(p&&p.catch)p.catch(function(){})}
+var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)tryPlay(e.target)})},{threshold:.15}):null;
+function scan(){document.querySelectorAll('video').forEach(function(v){if(!v.__va){prep(v);if(io)io.observe(v);tryPlay(v)}})}
+scan();new MutationObserver(scan).observe(document.documentElement,{childList:true,subtree:true});
+['touchstart','click','scroll'].forEach(function(ev){addEventListener(ev,function(){document.querySelectorAll('video').forEach(function(v){if(v.paused){var r=v.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)tryPlay(v)}})},{passive:true,once:ev!=='scroll'})})})();</script>
 </body>
 </html>
