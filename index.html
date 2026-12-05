@@ -475,8 +475,8 @@ p.children[1].style.opacity=to;p.children[1].style.transform='translateY('+(d*-2
 p.children[2].style.opacity=to;p.children[2].style.transform='translateY('+(d*-28)+'px)';
 p.classList.toggle('on',i===cur);sb[i].classList.toggle('on',i===cur)});
 var e=L*L,launch=L>0&&rB;
-rA.style.opacity=launch?0:'';if(rB){rB.style.opacity=launch?1:0;rB.style.transform='translateY(calc(14% - '+(e*150)+'px))'}else rA.style.transform='translateY('+(-e*230)+'px)';
-ins[2].style.opacity=cl(1-Math.abs(m-2)*2.2)*cl(1-(L-.25)/.6);
+rA.style.opacity=launch?0:1;if(rB){rB.style.opacity=launch?1:0;rB.style.transform='translateY(calc(14% - '+(e*110)+'px))'}else rA.style.transform='translateY('+(-e*230)+'px)';
+ins[2].style.opacity=cl(1-Math.abs(m-2)*2.2)*cl(1-(L-.1)/.5);
 if(L>0){ps[2].children[1].style.opacity=ps[2].children[2].style.opacity=1}}
 var raf=0;function q(){if(!raf)raf=requestAnimationFrame(function(){raf=0;frame()})}
 addEventListener('scroll',q,{passive:true});addEventListener('resize',q);frame()},120)})();</script>
