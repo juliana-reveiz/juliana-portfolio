@@ -1001,5 +1001,9 @@ var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es
 function scan(){document.querySelectorAll('video').forEach(function(v){if(!v.__va){prep(v);if(io)io.observe(v);tryPlay(v)}})}
 scan();new MutationObserver(scan).observe(document.documentElement,{childList:true,subtree:true});
 ['touchstart','click','scroll'].forEach(function(ev){addEventListener(ev,function(){document.querySelectorAll('video').forEach(function(v){if(v.paused){var r=v.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)tryPlay(v)}})},{passive:true,once:ev!=='scroll'})})})();</script>
+<script id="dn-scrollhv">(function(){if(!matchMedia('(hover:none),(max-width:760px)').matches)return;
+function cloneRules(){var add=[];for(var i=0;i<document.styleSheets.length;i++){var ss=document.styleSheets[i],rs;try{rs=ss.cssRules}catch(e){continue}if(!rs)continue;for(var j=0;j<rs.length;j++){var r=rs[j];if(r.selectorText&&r.selectorText.indexOf('.dn-tile:hover')>-1)add.push(r.selectorText.replace(/\.dn-tile:hover/g,'.dn-tile.hv')+'{'+r.style.cssText+'}')}}var st=document.createElement('style');st.id='dn-hv-rules';st.textContent=add.join('');document.head.appendChild(st)}
+function init(){var tiles=document.querySelectorAll('.dn-viz .dn-tile');if(!tiles.length)return false;cloneRules();var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('hv',e.isIntersecting)})},{rootMargin:'-30% 0px -30% 0px'});tiles.forEach(function(t){io.observe(t)});return true}
+var n=0,t=setInterval(function(){if(init()||++n>50)clearInterval(t)},200)})();</script>
 </body>
 </html>
