@@ -49,7 +49,7 @@ body{background:var(--night);color:#fff;font-family:"DM Sans",system-ui,sans-ser
   .wm-bar .rk{position:absolute;top:50%;left:calc(var(--p,0) * 100%);width:12px;height:24px;transform:translate(-50%,-50%) rotate(-90deg);transition:left .3s;filter:drop-shadow(0 0 6px rgba(168,220,255,.5))}
   .wm-bar .rk svg{width:100%;height:100%;display:block}
 }
-</style>
+.wall .col>video{position:relative!important;inset:auto!important;top:auto!important;left:auto!important;transform:none!important;height:auto!important;flex:none!important}</style>
 <style id="wall-er-fix">.wall .er-tile{isolation:isolate}.wall .er-tile video{z-index:0!important}</style><style id="no-glass">*:not(.mv-play){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.bar{background:rgba(14,14,20,.94)!important}.bar-light .bar{background:rgba(255,255,255,.95)!important}.menu-open .bar{background:rgba(8,8,12,.97)!important}header.is-solid{background-color:rgba(22,22,25,.94)!important}.drawer{background:rgba(8,8,12,.97)!important}</style><style id="vid-auto-css">video::-webkit-media-controls-start-playback-button,video::-webkit-media-controls-overlay-play-button,video::-webkit-media-controls{display:none!important;-webkit-appearance:none;opacity:0!important}</style>
 </head>
 <body>
@@ -336,7 +336,7 @@ var t=setInterval(function(){
 </script>
 <style id="er-tile-r2">.er-tile video{position:absolute!important;inset:0!important;left:0!important;top:0!important;width:100%!important;height:100%!important;transform:none!important;object-fit:cover!important;-webkit-mask-image:none!important;mask-image:none!important}</style>
 <style id="wall-bl">.wall video{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;display:block;filter:saturate(1.05) brightness(.82);flex:none}.wall .wall-bl{position:relative;display:block;width:100%;aspect-ratio:4/5;border-radius:10px;overflow:hidden;filter:saturate(1.05) brightness(.82);flex:none}.wall .wall-bl img.bl-logo{width:auto;aspect-ratio:auto;border-radius:0;filter:none}</style>
-<script>(function(){function fill(){if(!window.TILEART)return false;document.querySelectorAll('.wall-t[data-href]').forEach(function(el){var h=window.TILEART(el.getAttribute('data-href'));if(h){el.innerHTML=h;el.removeAttribute('data-href')}});return true}
+<script>(function(){function fill(){if(matchMedia('(max-width:760px)').matches)return true;if(!window.TILEART)return false;document.querySelectorAll('.wall-t[data-href]').forEach(function(el){var h=window.TILEART(el.getAttribute('data-href'));if(h){el.innerHTML=h;el.removeAttribute('data-href')}});return true}
 var n=0,t=setInterval(function(){if(fill()||++n>60)clearInterval(t)},100)})();</script>
 <style id="wall-t">.wall .wall-t{position:relative;display:block;width:100%;aspect-ratio:4/5;border-radius:10px;overflow:hidden;flex:none;filter:saturate(1.05) brightness(.82)}.wall .wall-t>.tile{position:absolute;inset:0;width:100%;height:100%;border-radius:0}.wall .wall-t>img{filter:none}</style>
 <style id="wall-fix">.wall .col>video,.wall .col>img,.wall .col>.wall-t,.wall .col>.wall-bl{width:100%!important;height:auto!important;aspect-ratio:4/5!important;object-fit:cover!important;display:block!important;margin:0!important;flex:none!important}.wall .wall-t .tile,.wall .wall-t .tile>*{border-radius:0}</style>
