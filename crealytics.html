@@ -9,7 +9,7 @@
 <script src="./runtime/support.js"></script>
 <link rel="stylesheet" href="./assets/mobile.css">
 <link rel="stylesheet" href="./assets/nav.css">
-<style id="no-glass">*:not(.mv-play){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.bar{background:rgba(14,14,20,.94)!important}.bar-light .bar{background:rgba(255,255,255,.95)!important}.menu-open .bar{background:rgba(8,8,12,.97)!important}header.is-solid{background-color:rgba(22,22,25,.94)!important}.drawer{background:rgba(8,8,12,.97)!important}</style><style id="m-fix3">@media (max-width:760px){.cr-brief{padding-top:8px!important}.cr-brief>*:first-child{padding-top:40px!important}}@media (max-width:760px){h1:not(.h-title):not(.lgh-title){font-size:clamp(26px,7.4vw,40px)!important;white-space:normal!important;text-wrap:balance!important}}</style>
+<style id="no-glass">*:not(.mv-play){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.bar{background:rgba(14,14,20,.94)!important}.bar-light .bar{background:rgba(255,255,255,.95)!important}.menu-open .bar{background:rgba(8,8,12,.97)!important}header.is-solid{background-color:rgba(22,22,25,.94)!important}.drawer{background:rgba(8,8,12,.97)!important}</style><style id="m-fix3">@media (max-width:760px){.ef-head h2{font-size:24px!important}.ef-head{margin-bottom:18px!important}.ef-view{aspect-ratio:390/300!important}.ef-pan{width:190%!important}.cr-brief{padding-top:8px!important}.cr-brief>*:first-child{padding-top:40px!important}}@media (max-width:760px){h1:not(.h-title):not(.lgh-title){font-size:clamp(26px,7.4vw,40px)!important;white-space:normal!important;text-wrap:balance!important}}</style>
 <style id="vid-auto-css">video::-webkit-media-controls-start-playback-button,video::-webkit-media-controls-overlay-play-button,video::-webkit-media-controls{display:none!important;-webkit-appearance:none;opacity:0!important}</style>
 </head>
 <body>
@@ -307,7 +307,7 @@ var u=setInterval(function(){
   var view=ef.querySelector('.ef-view'), pan=ef.querySelector('.ef-pan'); if(reduce||!view||!pan) return;
   var bk=view.querySelector('.ef-book'),sl=view.querySelector('.ef-slide'),ticking=false;
   function upd(){ticking=false;var r=view.getBoundingClientRect(),vh=innerHeight;var p=(r.top+r.height/2-vh/2)/(vh/2+r.height/2);p=Math.max(-1,Math.min(1,p));
-    pan.style.setProperty('--pan',(p*5.5).toFixed(2)+'%');
+    pan.style.setProperty('--pan',(p*(innerWidth<761?-21:5.5)).toFixed(2)+'%');
     bk.style.setProperty('--x',(p*2.5).toFixed(2)+'%'); sl.style.setProperty('--x',(p*-3).toFixed(2)+'%');}
   addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(upd);}},{passive:true});addEventListener('resize',upd);upd();
 },150);
