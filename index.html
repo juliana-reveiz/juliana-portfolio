@@ -192,6 +192,19 @@
 <style id="hero-face">@media (max-width:760px){.hero img{scale:1.18;translate:-4% -15%;transform-origin:50% 0}.hero h1{font-size:34px!important}.hero p{font-size:16px!important;margin-top:14px!important}.hero{padding-bottom:88px!important}.hero .pill{margin-top:22px!important}.hero{padding-bottom:150px!important}.hero a.pill{margin-top:0!important;bottom:40px!important;top:auto!important}}</style>
 <style id="bm-round">#tiles .tile{isolation:isolate;-webkit-mask-image:-webkit-radial-gradient(white,black);mask-image:radial-gradient(white,black);transform:translateZ(0)}#tiles .tile video{border-radius:inherit}</style>
 <style id="vid-auto-css">video::-webkit-media-controls-start-playback-button,video::-webkit-media-controls-overlay-play-button,video::-webkit-media-controls{display:none!important;-webkit-appearance:none;opacity:0!important}</style>
+<style id="m-morph-css">@media (max-width:760px){
+#mission.mm{height:calc(100svh + 95svh);padding:0!important}
+#mission.mm>.wrap{position:sticky;top:0;height:100svh;padding-top:70px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center}
+#mission.mm .pillars{position:relative;display:block!important;height:420px;margin:40px 0 0!important}
+#mission.mm .pillar{position:absolute;left:0;right:0;top:0;margin:0!important;padding:0!important}
+#mission.mm .pillar>.orb,#mission.mm .pillar>h3,#mission.mm .pillar>p{will-change:opacity,transform}
+#mission.mm .orb{overflow:visible!important;transition:none!important}#mission.mm .orb img,#mission.mm .pillar>*{transition:none!important}
+#mission.mm .pillar:not(.on){pointer-events:none}#mission.mm .mm-in{position:absolute;inset:0;z-index:1;will-change:opacity,transform}#mission.mm .pillar:not(:first-child) .orb::before{display:none}
+.mm-steps{display:flex;justify-content:center;align-items:center;gap:10px;margin:18px 0 0;font:700 11px 'DM Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:rgba(20,20,40,.35)}
+.mm-steps b{font-weight:700;transition:color .3s}.mm-steps b.on{color:#14142a}
+.mm-steps i{width:18px;height:1px;background:currentColor;opacity:.5}
+}
+@media (min-width:761px){.mm-steps{display:none}}</style>
 </head>
 <body>
 <header class="bar">
@@ -229,8 +242,8 @@
     <p class="lead">Brand strategy, product marketing, and AI, engineered to take complex tech from concept to orbit.</p>
     <div class="pillars">
       <div class="pillar"><div class="orb tele"><img class="a" src="./assets/m-telescope.webp" alt="Telescope"></div><h3>Discover</h3><p>Read the market, the buyer, and the category to find the position only you can own.</p></div>
-      <div class="pillar"><div class="orb sw"><img loading="lazy" decoding="async" class="a" src="./assets/m-create.webp" alt="Computer showing the word CREATE"><img loading="lazy" decoding="async" class="b" src="./assets/m-wow.webp" alt=""></div><h3>Design</h3><p>Build the brand system, from identity and narrative to tone and assets, accelerated by AI, finished by hand.</p></div>
-      <div class="pillar"><div class="orb sw rkt"><img loading="lazy" decoding="async" class="a" src="./assets/m-rocket.webp" alt="Rocket ready for launch"><img loading="lazy" decoding="async" class="b" src="./assets/m-rocket-launch.webp" alt=""></div><h3>Deploy</h3><p>Orchestrate go-to-market across product, sales, and brand, so every launch compounds into pipeline.</p></div>
+      <div class="pillar"><div class="orb sw"><img class="a" src="./assets/m-create.webp" alt="Computer showing the word CREATE"><img class="b" src="./assets/m-wow.webp" alt=""></div><h3>Design</h3><p>Build the brand system, from identity and narrative to tone and assets, accelerated by AI, finished by hand.</p></div>
+      <div class="pillar"><div class="orb sw rkt"><img class="a" src="./assets/m-rocket.webp" alt="Rocket ready for launch"><img class="b" src="./assets/m-rocket-launch.webp" alt=""></div><h3>Deploy</h3><p>Orchestrate go-to-market across product, sales, and brand, so every launch compounds into pipeline.</p></div>
     </div>
   </div>
 </section>
@@ -446,5 +459,26 @@ var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es
 function scan(){document.querySelectorAll('video').forEach(function(v){if(!v.__va){prep(v);if(io)io.observe(v);tryPlay(v)}})}
 scan();new MutationObserver(scan).observe(document.documentElement,{childList:true,subtree:true});
 ['touchstart','click','scroll'].forEach(function(ev){addEventListener(ev,function(){document.querySelectorAll('video').forEach(function(v){if(v.paused){var r=v.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)tryPlay(v)}})},{passive:true,once:ev!=='scroll'})})})();</script>
+<script id="m-morph">(function(){var mq=matchMedia('(max-width:760px)'),rm=matchMedia('(prefers-reduced-motion: reduce)');
+var t=setInterval(function(){var sec=document.getElementById('mission');if(!sec)return;var ps=sec.querySelectorAll('.pillar');if(ps.length<3)return;clearInterval(t);
+var steps=document.createElement('p');steps.className='mm-steps';steps.setAttribute('aria-hidden','true');steps.innerHTML='<b>Discover</b><i></i><b>Design</b><i></i><b>Deploy</b>';sec.querySelector('.pillars').after(steps);var sb=steps.querySelectorAll('b');
+var ins=[].map.call(ps,function(p){var o=p.querySelector('.orb'),w=document.createElement('span');w.className='mm-in';[].slice.call(o.querySelectorAll('img')).forEach(function(i){w.appendChild(i)});o.appendChild(w);return w});
+var rk=ps[2].querySelector('.orb'),rA=rk.querySelector('img.a'),rB=rk.querySelector('img.b');
+function cl(x){return x<0?0:x>1?1:x}
+function reset(){sec.classList.remove('mm');ps.forEach(function(p,i){p.classList.remove('on');[ins[i],p.children[0],p.children[1],p.children[2]].forEach(function(e){e.style.opacity='';e.style.transform=''})});rA.style.cssText='';rB&&(rB.style.cssText='')}
+function frame(){if(!mq.matches||rm.matches){if(sec.classList.contains('mm'))reset();return}
+sec.classList.add('mm');var r=sec.getBoundingClientRect(),vh=innerHeight,pr=cl(-r.top/Math.max(1,r.height-vh));
+var sg=cl(pr/.78)*2,fl=Math.min(1,Math.floor(sg)),fr=cl((sg-fl-.3)/.4),m=sg>=2?2:fl+fr*fr*(3-2*fr),L=cl((pr-.8)/.2),cur=Math.round(m);
+ps.forEach(function(p,i){var d=m-i,ad=Math.abs(d),io=cl(1-ad*2.2),to=cl(1-ad*2.6);
+ins[i].style.opacity=io;ins[i].style.transform='scale('+(1-Math.min(ad,1)*.45)+') rotate('+(d*-40)+'deg)';
+p.children[1].style.opacity=to;p.children[1].style.transform='translateY('+(d*-22)+'px)';
+p.children[2].style.opacity=to;p.children[2].style.transform='translateY('+(d*-28)+'px)';
+p.classList.toggle('on',i===cur);sb[i].classList.toggle('on',i===cur)});
+var e=L*L,launch=L>0&&rB;
+rA.style.opacity=launch?0:'';if(rB){rB.style.opacity=launch?1:0;rB.style.transform='translateY(calc(14% - '+(e*150)+'px))'}else rA.style.transform='translateY('+(-e*230)+'px)';
+ins[2].style.opacity=cl(1-Math.abs(m-2)*2.2)*cl(1-(L-.25)/.6);
+if(L>0){ps[2].children[1].style.opacity=ps[2].children[2].style.opacity=1}}
+var raf=0;function q(){if(!raf)raf=requestAnimationFrame(function(){raf=0;frame()})}
+addEventListener('scroll',q,{passive:true});addEventListener('resize',q);frame()},120)})();</script>
 </body>
 </html>
