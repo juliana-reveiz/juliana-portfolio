@@ -205,7 +205,7 @@
 .mm-steps i{width:18px;height:1px;background:currentColor;opacity:.5}
 }
 @media (min-width:761px){.mm-steps{display:none}}</style>
-</head>
+<style id="neb-scroll-css">@media (min-width:761px){.hero .neb-h{opacity:var(--nebo,0)}}</style></head>
 <body>
 <header class="bar">
   <a class="logo" href="index.html" aria-label="Juliana Reveiz, home"><img src="./assets/logo-juliana-reveiz.svg" alt="Juliana Reveiz"></a>
@@ -480,5 +480,5 @@ rA.style.opacity=launch?0:1;if(rB){rB.style.opacity=launch?1:0;rB.style.transfor
 if(L>0){ps[2].children[1].style.opacity=ps[2].children[2].style.opacity=1}}
 var raf=0;function q(){if(!raf)raf=requestAnimationFrame(function(){raf=0;frame()})}
 addEventListener('scroll',q,{passive:true});addEventListener('resize',q);frame()},120)})();</script>
-</body>
+<script id="neb-scroll">(function(){var mq=matchMedia('(min-width:761px)');function f(){var n=document.querySelector('.hero .neb-h');if(!n)return;if(!mq.matches){n.style.removeProperty('--nebo');return}var h=innerHeight,o=Math.min(1,Math.max(0,scrollY/(h*.35)));n.style.setProperty('--nebo',o.toFixed(3))}var r=0;addEventListener('scroll',function(){if(!r)r=requestAnimationFrame(function(){r=0;f()})},{passive:true});addEventListener('resize',f);f();setTimeout(f,300)})();</script></body>
 </html>
