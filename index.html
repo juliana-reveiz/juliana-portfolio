@@ -201,7 +201,7 @@
 #mission.mm .orb{overflow:visible!important;transition:none!important}#mission.mm .orb img,#mission.mm .pillar>*{transition:none!important}
 #mission.mm .pillar:not(.on){pointer-events:none}#mission.mm .mm-in{position:absolute;inset:0;z-index:1;will-change:opacity,transform}#mission.mm .pillar:not(:first-child) .orb::before{display:none}
 .mm-steps{display:flex;justify-content:center;align-items:center;gap:10px;margin:18px 0 0;font:700 11px 'DM Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:rgba(20,20,40,.35)}
-.mm-steps b{font-weight:700;transition:color .3s}.mm-steps b.on{color:#14142a}
+.mm-steps b{font-weight:700;transition:color .3s;cursor:pointer;padding:12px 2px;margin:-12px 0;-webkit-tap-highlight-color:transparent}.mm-steps b.on{color:#14142a}
 .mm-steps i{width:18px;height:1px;background:currentColor;opacity:.5}
 }
 @media (min-width:761px){.mm-steps{display:none}}</style>
@@ -461,7 +461,7 @@ scan();new MutationObserver(scan).observe(document.documentElement,{childList:tr
 ['touchstart','click','scroll'].forEach(function(ev){addEventListener(ev,function(){document.querySelectorAll('video').forEach(function(v){if(v.paused){var r=v.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)tryPlay(v)}})},{passive:true,once:ev!=='scroll'})})})();</script>
 <script id="m-morph">(function(){var mq=matchMedia('(max-width:760px)'),rm=matchMedia('(prefers-reduced-motion: reduce)');
 var t=setInterval(function(){var sec=document.getElementById('mission');if(!sec)return;var ps=sec.querySelectorAll('.pillar');if(ps.length<3)return;clearInterval(t);
-var steps=document.createElement('p');steps.className='mm-steps';steps.setAttribute('aria-hidden','true');steps.innerHTML='<b>Discover</b><i></i><b>Design</b><i></i><b>Deploy</b>';sec.querySelector('.pillars').after(steps);var sb=steps.querySelectorAll('b');
+var steps=document.createElement('p');steps.className='mm-steps';steps.setAttribute('aria-label','Mission steps');steps.innerHTML='<b role="button" tabindex="0">Discover</b><i></i><b role="button" tabindex="0">Design</b><i></i><b role="button" tabindex="0">Deploy</b>';sec.querySelector('.pillars').after(steps);var sb=steps.querySelectorAll('b');[0.04,0.45,0.79].forEach(function(t,i){function go(){var r=sec.getBoundingClientRect();scrollTo({top:scrollY+r.top+t*(sec.offsetHeight-innerHeight),behavior:'smooth'})}sb[i].addEventListener('click',go);sb[i].addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
 var ins=[].map.call(ps,function(p){var o=p.querySelector('.orb'),w=document.createElement('span');w.className='mm-in';[].slice.call(o.querySelectorAll('img')).forEach(function(i){w.appendChild(i)});o.appendChild(w);return w});
 var rk=ps[2].querySelector('.orb'),rA=rk.querySelector('img.a'),rB=rk.querySelector('img.b');
 function cl(x){return x<0?0:x>1?1:x}
