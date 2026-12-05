@@ -3,7 +3,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>OOH journey steps – interactive 3D preview</title>
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;background:#f5f6fb}.bmj{padding:clamp(20px,3vw,40px)!important}</style>
-<style id="no-glass">*:not(.mv-play){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.bar{background:rgba(14,14,20,.94)!important}.bar-light .bar{background:rgba(255,255,255,.95)!important}.menu-open .bar{background:rgba(8,8,12,.97)!important}header.is-solid{background-color:rgba(22,22,25,.94)!important}.drawer{background:rgba(8,8,12,.97)!important}</style></head><body>
+<style id="no-glass">*:not(.mv-play){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.bar{background:rgba(14,14,20,.94)!important}.bar-light .bar{background:rgba(255,255,255,.95)!important}.menu-open .bar{background:rgba(8,8,12,.97)!important}header.is-solid{background-color:rgba(22,22,25,.94)!important}.drawer{background:rgba(8,8,12,.97)!important}</style><style id="m-steps-css">.bmj-chips,.bmj-nav{display:none}
+@media (max-width:700px){
+.bmj__tabs{margin-bottom:12px!important;display:flex!important;width:100%}.bmj__tab{flex:1;justify-content:center;text-align:center}
+.bmj-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -20px 14px;padding:2px 20px;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+.bmj-chips::-webkit-scrollbar{display:none}
+.bmj-chip{flex:none;display:inline-flex;align-items:center;gap:7px;padding:8px 13px 8px 8px;border-radius:999px;border:1px solid var(--bmj-line);background:#fff;color:var(--bmj-ink);font:600 14px/1 var(--bmj-font-body);cursor:pointer;scroll-snap-align:start;-webkit-tap-highlight-color:transparent}
+.bmj-chip i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:var(--bmj-blue-50);color:var(--bmj-blue)}
+.bmj-chip.on{background:var(--bmj-blue);border-color:var(--bmj-blue);color:#fff}.bmj-chip.on i{background:#fff;color:var(--bmj-blue)}
+.bmj__step:not(.is-active){display:none!important}
+.bmj__steps .bmj__step.is-active>.bmj__btn{pointer-events:none}
+.bmj-nav{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+.bmj-nav button{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--bmj-line);background:#fff;color:var(--bmj-ink);font:600 14px/1 var(--bmj-font-body);cursor:pointer}
+.bmj-nav button.nx{background:var(--bmj-blue);border-color:var(--bmj-blue);color:#fff}
+.bmj-nav button[disabled]{opacity:.35}
+}</style>
+</head><body>
 <!-- Bettermile OOH journey steps (interactive 3D), PART 1 of 2: paste into an Embed element where the section should appear.
      Part 2 (the script) goes in Page settings > Custom code > Before </body> tag.
      Headings use Poppins SemiBold, loaded from Google Fonts below; remove that line if your site already loads Poppins 600. -->
@@ -822,4 +837,18 @@
 </script>
 
 <script>(function(){function h(){try{parent.postMessage({bmOohH:Math.ceil(document.body.getBoundingClientRect().height)},'*')}catch(e){}}addEventListener('load',h);addEventListener('resize',h);if(window.ResizeObserver)new ResizeObserver(h).observe(document.body);setInterval(h,1500)})();</script>
+<script id="m-steps">(function(){function init(){var root=document.querySelector('.bmj');if(!root)return false;var tabs=root.querySelector('.bmj__tabs');if(!tabs)return false;
+var chips=document.createElement('div');chips.className='bmj-chips';chips.setAttribute('aria-label','Jump to a step');tabs.insertAdjacentElement('afterend',chips);
+function panel(){return [].slice.call(root.querySelectorAll('.bmj__panel')).filter(function(p){return !p.hidden&&getComputedStyle(p).display!=='none'})[0]}
+function steps(p){return p?[].slice.call(p.querySelectorAll('[data-bmj-step]')):[]}
+function cur(p){var st=steps(p);for(var i=0;i<st.length;i++)if(st[i].classList.contains('is-active'))return i;return 0}
+function go(i){var p=panel(),st=steps(p);if(!st[i])return;var b=st[i].querySelector('.bmj__btn');b.click();setTimeout(sync,30)}
+var built=null;
+function build(){var p=panel();if(p===built)return;built=p;chips.innerHTML='';steps(p).forEach(function(li,i){var n=li.querySelector('.bmj__name').cloneNode(true);var sr=n.querySelector('.bmj-sr');if(sr)sr.remove();var c=document.createElement('button');c.type='button';c.className='bmj-chip';c.innerHTML='<i>'+(i+1)+'</i>'+n.textContent.trim();c.addEventListener('click',function(){go(i)});chips.appendChild(c)});
+ if(p&&!p.querySelector('.bmj-nav')){var nav=document.createElement('div');nav.className='bmj-nav';nav.innerHTML='<button type="button" class="pv">&larr; Back</button><button type="button" class="nx">Next &rarr;</button>';nav.querySelector('.pv').addEventListener('click',function(){go(cur(panel())-1)});nav.querySelector('.nx').addEventListener('click',function(){go(cur(panel())+1)});p.querySelector('.bmj__steps').insertAdjacentElement('afterend',nav)}}
+function sync(){build();var p=panel(),i=cur(p),cs=chips.children;for(var k=0;k<cs.length;k++)cs[k].classList.toggle('on',k===i);if(cs[i]){var c=cs[i];chips.scrollTo({left:Math.max(0,c.offsetLeft-chips.offsetLeft-20),behavior:'smooth'})}
+ if(p){var nav=p.querySelector('.bmj-nav'),n=steps(p).length;if(nav){nav.querySelector('.pv').disabled=i===0;nav.querySelector('.nx').disabled=i===n-1}}}
+new MutationObserver(function(){clearTimeout(sync.t);sync.t=setTimeout(sync,20)}).observe(root,{subtree:true,attributes:true,attributeFilter:['class','aria-selected','hidden','aria-expanded']});
+sync();return true}
+var n=0,t=setInterval(function(){if(init()||++n>50)clearInterval(t)},100)})();</script>
 </body></html>
