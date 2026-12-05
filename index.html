@@ -177,7 +177,8 @@
 }
 @media (max-width:420px){.links a{min-width:0;padding:10px 20px}}
 </style>
-<style id="no-glass">*:not(.mv-play){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.bar{background:rgba(14,14,20,.94)!important}.bar-light .bar{background:rgba(255,255,255,.95)!important}.menu-open .bar{background:rgba(8,8,12,.97)!important}header.is-solid{background-color:rgba(22,22,25,.94)!important}.drawer{background:rgba(8,8,12,.97)!important}</style></head>
+<style id="no-glass">*:not(.mv-play){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.bar{background:rgba(14,14,20,.94)!important}.bar-light .bar{background:rgba(255,255,255,.95)!important}.menu-open .bar{background:rgba(8,8,12,.97)!important}header.is-solid{background-color:rgba(22,22,25,.94)!important}.drawer{background:rgba(8,8,12,.97)!important}</style><style id="m-fix3">@media (max-width:760px){#tiles .t-pl .pl-word{display:none!important}#tiles{display:block!important;height:auto!important}#tiles .tile{position:sticky!important;display:block!important;width:100%!important;height:auto!important;aspect-ratio:4/5;margin:0 0 22px!important;border-radius:18px;box-shadow:0 -14px 34px -14px rgba(0,0,0,.45)}#tiles .tile:nth-child(1){top:calc(86px + 0px)}#tiles .tile:nth-child(2){top:calc(86px + 10px)}#tiles .tile:nth-child(3){top:calc(86px + 20px)}#tiles .tile:nth-child(4){top:calc(86px + 30px)}#tiles .tile:nth-child(5){top:calc(86px + 40px)}#tiles .tile:nth-child(6){top:calc(86px + 50px)}#tiles .tile .ov b{font-size:clamp(30px,9vw,40px)!important}#tiles .t-bm video{position:absolute!important;inset:0!important;left:0!important;top:0!important;width:100%!important;height:100%!important;object-fit:cover!important;transform:none!important}}</style>
+</head>
 <body>
 <header class="bar">
   <a class="logo" href="index.html" aria-label="Juliana Reveiz, home"><img src="./assets/logo-juliana-reveiz.svg" alt="Juliana Reveiz"></a>
@@ -188,7 +189,7 @@
     <div class="soc">
       <a href="https://www.linkedin.com/in/julianareveiz/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a>
       
-      <a class="talk" href="contact.html">Let’s talk ↗</a>
+      <a class="talk" href="contact.html">Let’s talk ↗︎</a>
     </div>
   </div>
   <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><i></i></button>
@@ -205,7 +206,7 @@
   <h1>From insight to <em>impact.</em></h1>
   <p>I translate rocket science into buying decisions:<br>if it’s hard to explain, I make it land.</p>
   <i class="neb-h" aria-hidden="true"></i>
-  <a class="pill" href="#work">EXPLORE MY WORK ↓</a>
+  <a class="pill" href="#work">EXPLORE ↓</a>
 </section>
 
 <section class="band mission" id="mission" data-tone="light"><i class="neb-m" aria-hidden="true"></i>
@@ -225,7 +226,7 @@
     <p class="lbl">Work</p>
     <p class="lead">A few favorite missions: brands built, tech made human.</p>
     <div class="tiles" id="tiles"></div>
-    <div class="center"><a class="btn" href="work.html">See all work ↗</a></div>
+    <div class="center"><a class="btn" href="work.html">See all work ↗︎</a></div>
   </div>
 </section>
 
@@ -376,7 +377,7 @@ var L=[{n:.000126,r:[.55,1.1],a:[.45,.8],sp:.006,par:6,scr:.03},{n:.00007,r:[1,1
 function rnd(a,b){return a+Math.random()*(b-a)}
 function st4(x,y,R){var k=R*.16;ctx.beginPath();ctx.moveTo(x,y-R);ctx.quadraticCurveTo(x+k,y-k,x+R,y);ctx.quadraticCurveTo(x+k,y+k,x,y+R);ctx.quadraticCurveTo(x-k,y+k,x-R,y);ctx.quadraticCurveTo(x-k,y-k,x,y-R);ctx.closePath();ctx.fill()}
 function build(){W=h.offsetWidth;H=h.offsetHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);stars=[];
- L.forEach(function(l,i){var n=Math.round(W*H*l.n);for(var k=0;k<n;k++)stars.push({l:i,x:Math.random()*W,y:Math.random()*H,r:rnd(l.r[0],l.r[1]),a:rnd(l.a[0],l.a[1]),tw:rnd(.6,2.2),ph:Math.random()*6.28,dx:rnd(-.3,.3),warm:Math.random()<.18})})}
+ L.forEach(function(l,i){var n=Math.round(W*H*l.n*.45);for(var k=0;k<n;k++)stars.push({l:i,x:Math.random()*W,y:Math.random()*H,r:rnd(l.r[0],l.r[1]),a:rnd(l.a[0],l.a[1]),tw:rnd(.6,2.2),ph:Math.random()*6.28,dx:rnd(-.3,.3),warm:Math.random()<.18})})}
 function spawnShoot(now){var fromLeft=Math.random()<.5,y0=rnd(H*.12,H*.55);
  shoot={x:fromLeft?rnd(-80,W*.25):rnd(W*.75,W+80),y:y0,vx:(fromLeft?1:-1)*rnd(.9,1.3),vy:rnd(.28,.42),len:rnd(120,200),t0:now,life:rnd(900,1300)};nextShoot=now+rnd(3500,6500)}
 function frame(now){

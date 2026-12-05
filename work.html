@@ -50,7 +50,7 @@ body{background:var(--night);color:#fff;font-family:"DM Sans",system-ui,sans-ser
     <div class="soc">
       <a href="https://www.linkedin.com/in/julianareveiz/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a>
       
-      <a class="talk" href="contact.html">Let’s talk ↗</a>
+      <a class="talk" href="contact.html">Let’s talk ↗︎</a>
     </div>
   </div>
   <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><i></i></button>
@@ -189,8 +189,8 @@ function nn(i){return String(i+1).padStart(2,'0');}
 var HTML='<section class="wh" aria-label="Work"><div class="wh-stage"><div class="wh-glow"></div><div class="wh-stars"></div>'
 +'<div class="wh-big" aria-hidden="true">'+P.map(function(p,i){return '<span data-i="'+i+'">'+esc(p[1])+'</span>';}).join('')+'</div>'
 +'<div class="wh-info"><p class="lbl">WORK · MISSION LOG</p><div class="wh-cur wh-swap" aria-live="polite"></div></div>'
-+'<div class="wh-deck"><span class="wh-trail"></span>'+P.map(function(p,i){return (p[7]?'<a class="wh-c wh-be" href="'+p[0]+'" target="_blank" rel="noopener" data-i="'+i+'" aria-label="More work on Behance (opens in a new tab)" style="z-index:'+(N-i)+'"><span class="be-logo" aria-hidden="true">Bē</span><span class="be-txt"><small>END OF LOG · ARCHIVE</small>More missions<br>on Behance</span><span class="arr" aria-hidden="true">↗</span></a>':'<a class="wh-c" href="'+p[0]+'" data-i="'+i+'" aria-label="'+esc(p[1])+'" style="z-index:'+(N-i)+'">'+(TILEART(p[0])||'<img src="'+p[5]+'" alt="" loading="'+(i<3?'eager':'lazy')+'">')+'<span class="arr" aria-hidden="true">↗</span></a>');}).join('')+'</div>'
-+'<ul class="wh-idx">'+P.map(function(p,i){return '<li><button data-i="'+i+'"><b>'+nn(i)+'</b><i></i>'+esc(p[1])+(p[7]?' ↗':'')+'</button></li>';}).join('')+'</ul>'
++'<div class="wh-deck"><span class="wh-trail"></span>'+P.map(function(p,i){return (p[7]?'<a class="wh-c wh-be" href="'+p[0]+'" target="_blank" rel="noopener" data-i="'+i+'" aria-label="More work on Behance (opens in a new tab)" style="z-index:'+(N-i)+'"><span class="be-logo" aria-hidden="true">Bē</span><span class="be-txt"><small>END OF LOG · ARCHIVE</small>More missions<br>on Behance</span><span class="arr" aria-hidden="true">↗︎</span></a>':'<a class="wh-c" href="'+p[0]+'" data-i="'+i+'" aria-label="'+esc(p[1])+'" style="z-index:'+(N-i)+'">'+(TILEART(p[0])||'<img src="'+p[5]+'" alt="" loading="'+(i<3?'eager':'lazy')+'">')+'<span class="arr" aria-hidden="true">↗︎</span></a>');}).join('')+'</div>'
++'<ul class="wh-idx">'+P.map(function(p,i){return '<li><button data-i="'+i+'"><b>'+nn(i)+'</b><i></i>'+esc(p[1])+(p[7]?' ↗︎':'')+'</button></li>';}).join('')+'</ul>'
 +'<div class="wh-cnt"><b class="n">01</b> / '+String(N).padStart(2,'0')+' &nbsp;·&nbsp; SCROLL TO LAUNCH ↓</div>'
 +'</div></section>';
 var t=setInterval(function(){
@@ -198,7 +198,7 @@ var t=setInterval(function(){
   if(m.dataset.done) return; m.dataset.done=1; m.innerHTML=HTML;
   var wh=m.querySelector('.wh'),stage=wh.querySelector('.wh-stage'),deck=wh.querySelector('.wh-deck'),cs=[].slice.call(wh.querySelectorAll('.wh-c')),bigs=[].slice.call(wh.querySelectorAll('.wh-big span')),idx=[].slice.call(wh.querySelectorAll('.wh-idx button')),cur=wh.querySelector('.wh-cur'),cnt=wh.querySelector('.wh-cnt .n'),trail=wh.querySelector('.wh-trail');
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,act=-1,ft;
-  function info(i){var p=P[i];cur.classList.add('out');clearTimeout(ft);ft=setTimeout(function(){cur.innerHTML='<span class="i">'+nn(i)+' / '+String(N).padStart(2,'0')+' · '+p[3]+'</span><h2>'+esc(p[1])+'</h2><p>'+esc(p[2])+'</p><span class="tg">'+p[4].map(function(x){return '<span>'+x+'</span>'}).join('')+'</span>'+(p[7]?'<a href="'+p[0]+'" target="_blank" rel="noopener">VISIT MY BEHANCE ↗</a>':'<a href="'+p[0]+'">OPEN MISSION ↗</a>');cur.classList.add('out');requestAnimationFrame(function(){requestAnimationFrame(function(){cur.classList.remove('out')})});},act<0?0:220);}
+  function info(i){var p=P[i];cur.classList.add('out');clearTimeout(ft);ft=setTimeout(function(){cur.innerHTML='<span class="i">'+nn(i)+' / '+String(N).padStart(2,'0')+' · '+p[3]+'</span><h2>'+esc(p[1])+'</h2><p>'+esc(p[2])+'</p><span class="tg">'+p[4].map(function(x){return '<span>'+x+'</span>'}).join('')+'</span>'+(p[7]?'<a href="'+p[0]+'" target="_blank" rel="noopener">VISIT MY BEHANCE ↗︎</a>':'<a href="'+p[0]+'">OPEN MISSION ↗︎</a>');cur.classList.add('out');requestAnimationFrame(function(){requestAnimationFrame(function(){cur.classList.remove('out')})});},act<0?0:220);}
   if(reduce){wh.classList.add('flat');info(0);return;}
   function size(){
     var vw=innerWidth,vh=innerHeight;
@@ -289,7 +289,7 @@ function esc(s){return s.replace(/&/g,'&amp;');}
 function nn(i){return String(i+1).padStart(2,'0');}
 var HTML='<div class="wm"><div class="wm-head"><p class="lbl">WORK</p><h1>Mission log</h1><p>Twelve missions. Scroll to stack them up, tap one to open it.</p></div>'
 +'<div class="wm-bar" aria-hidden="true"><b class="wm-n">01</b> / 13<i></i></div>'
-+'<div class="wm-list">'+P.map(function(p,i){return '<a class="wm-c" href="'+p[0]+'" data-i="'+i+'" style="z-index:'+(i+1)+'">'+(TILEART(p[0])||'<img src="'+p[5]+'" alt="" loading="'+(i<2?'eager':'lazy')+'">')+(p[6]&&!TILEART(p[0])?'<video data-src="'+p[6]+'" muted loop playsinline preload="none" aria-hidden="true"></video>':'')+'<span class="wm-top"><span>'+nn(i)+'</span><span>'+p[3]+'</span></span><span class="wm-bot"><span class="wm-name"><b>'+esc(p[1])+'</b></span><p>'+esc(p[2])+'</p><span class="wm-row"><span class="wm-tags">'+p[4].map(function(t){return '<span>'+t+'</span>'}).join('')+'</span><span class="wm-go" aria-hidden="true">↗</span></span></span></a>';}).join('')+'</div></div>';
++'<div class="wm-list">'+P.map(function(p,i){return '<a class="wm-c" href="'+p[0]+'" data-i="'+i+'" style="z-index:'+(i+1)+'">'+(TILEART(p[0])||'<img src="'+p[5]+'" alt="" loading="'+(i<2?'eager':'lazy')+'">')+(p[6]&&!TILEART(p[0])?'<video data-src="'+p[6]+'" muted loop playsinline preload="none" aria-hidden="true"></video>':'')+'<span class="wm-top"><span>'+nn(i)+'</span><span>'+p[3]+'</span></span><span class="wm-bot"><span class="wm-name"><b>'+esc(p[1])+'</b></span><p>'+esc(p[2])+'</p><span class="wm-row"><span class="wm-tags">'+p[4].map(function(t){return '<span>'+t+'</span>'}).join('')+'</span><span class="wm-go" aria-hidden="true">↗︎</span></span></span></a>';}).join('')+'</div></div>';
 var t=setInterval(function(){
   var m=document.getElementById('work-index'); if(!m||!m.querySelector('.wh')) return; clearInterval(t);
   if(m.querySelector('.wm')) return;
