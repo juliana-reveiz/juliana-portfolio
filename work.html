@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./assets/mvid.js?v=4"></script>
 <title>Work · Juliana Reveiz</title>
 <meta name="description" content="Selected work by Juliana Reveiz: product marketing, brand identity and campaigns for Bettermile, Crealytics, Blacklane, ERGO and more.">
 <link rel="canonical" href="https://alreveiz.com/work.html">
@@ -340,7 +341,7 @@ var t=setInterval(function(){
 var n=0,t=setInterval(function(){if(fill()||++n>60)clearInterval(t)},100)})();</script>
 <style id="wall-t">.wall .wall-t{position:relative;display:block;width:100%;aspect-ratio:4/5;border-radius:10px;overflow:hidden;flex:none;filter:saturate(1.05) brightness(.82)}.wall .wall-t>.tile{position:absolute;inset:0;width:100%;height:100%;border-radius:0}.wall .wall-t>img{filter:none}</style>
 <style id="wall-fix">.wall .col>video,.wall .col>img,.wall .col>.wall-t,.wall .col>.wall-bl{width:100%!important;height:auto!important;aspect-ratio:4/5!important;object-fit:cover!important;display:block!important;margin:0!important;flex:none!important}.wall .wall-t .tile,.wall .wall-t .tile>*{border-radius:0}</style>
-<script id="cr-jump">(function(){var n=0,t=setInterval(function(){var a=document.querySelectorAll('svg.cr-tile:not([data-j])');a.forEach(function(s){s.setAttribute('data-j','1');try{s.setCurrentTime(3.2)}catch(e){}});if(++n>40)clearInterval(t)},250)})();</script><script id="vid-auto">(function(){function prep(v){if(v.__va)return;v.__va=1;if(matchMedia('(hover:none)').matches&&/thumb\.mp4/.test(v.currentSrc||v.src||'')&&!v.hasAttribute('autoplay')){v.setAttribute('autoplay','');v.autoplay=true;v.loop=true}if(!v.hasAttribute('autoplay')&&!v.autoplay)return;v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.playsInline=true;v.controls=false;if(v.getAttribute('preload')==='metadata')v.preload='auto'}
+<script id="cr-jump">(function(){var n=0,t=setInterval(function(){var a=document.querySelectorAll('svg.cr-tile:not([data-j])');a.forEach(function(s){s.setAttribute('data-j','1');try{s.setCurrentTime(3.2)}catch(e){}});if(++n>40)clearInterval(t)},250)})();</script><script id="vid-auto">(function(){function prep(v){if(v.__va)return;v.__va=1;if(matchMedia('(hover:none)').matches&&/thumb(-m)?\.mp4/.test(v.currentSrc||v.src||'')&&!v.hasAttribute('autoplay')){v.setAttribute('autoplay','');v.autoplay=true;v.loop=true}if(!v.hasAttribute('autoplay')&&!v.autoplay)return;v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.playsInline=true;v.controls=false;if(v.getAttribute('preload')==='metadata')v.preload='auto'}
 function tryPlay(v){if(!v.hasAttribute('autoplay')&&!v.autoplay)return;var p=v.play();if(p&&p.catch)p.catch(function(){})}
 var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)tryPlay(e.target)})},{threshold:.15}):null;
 function scan(){document.querySelectorAll('video').forEach(function(v){if(!v.__va){prep(v);if(io)io.observe(v);tryPlay(v)}})}

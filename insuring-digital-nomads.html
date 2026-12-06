@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="./assets/mvid.js?v=4"></script>
 <title>Insuring digital nomads (ERGO) · Case study · Juliana Reveiz</title>
 <meta name="description" content="ERGO Nomad: a sub-brand and campaign to insure digital nomads, by Juliana Reveiz.">
 <link rel="canonical" href="https://alreveiz.com/insuring-digital-nomads.html">
@@ -15,37 +16,11 @@
 <meta property="og:url" content="https://alreveiz.com/insuring-digital-nomads.html">
 <meta property="og:image" content="https://alreveiz.com/assets/cover-insuring-digital-nomads.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<script src="./runtime/react.js"></script>
-<script src="./runtime/react-dom.js"></script>
-<script src="./runtime/support.js"></script>
 <link rel="stylesheet" href="./assets/mobile.css">
 <link rel="stylesheet" href="./assets/nav.css">
 <style id="no-glass">*:not(.mv-play){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.bar{background:rgba(14,14,20,.94)!important}.bar-light .bar{background:rgba(255,255,255,.95)!important}.menu-open .bar{background:rgba(8,8,12,.97)!important}header.is-solid{background-color:rgba(22,22,25,.94)!important}.drawer{background:rgba(8,8,12,.97)!important}</style><style id="m-fix3">@media (max-width:760px){html body .v2 .dn-hero{height:330px!important;margin:0!important;border-radius:0!important}html body .v2 .dn-hero+section,html body .v2 .dn-hero~section:first-of-type{padding-top:36px!important}.dn-float{scale:1.1}.dn-float.f1{top:20%!important;left:7%!important}.dn-float.f2{top:15%!important}.dn-float.f3{top:23%!important;right:9%!important;left:auto!important}.dn-tile{min-height:0!important;padding:20px 22px!important;gap:14px!important}.dn-tile>*{margin-top:0!important}.dn-film-frame{aspect-ratio:2/1!important}.dn-film-v{object-position:0% 50%!important}.pp-path,.pp-plane,.pp-dash{display:none!important}.pp-row{gap:12px!important}.dn-totes .tt-tag,.dn-totes .tt-stamp{display:none!important}}@media (max-width:760px){h1:not(.h-title):not(.lgh-title) span{white-space:normal!important}h1:not(.h-title):not(.lgh-title){font-size:clamp(34px,10vw,48px)!important;line-height:1.02!important;white-space:normal!important;text-wrap:balance!important}}</style>
 <style id="under-bar">.v2{padding-top:calc(var(--bar,70px) + 12px)!important}@media (max-width:760px){.v2{padding-top:var(--bar,70px)!important}}</style>
 <style id="vid-auto-css">video::-webkit-media-controls-start-playback-button,video::-webkit-media-controls-overlay-play-button,video::-webkit-media-controls{display:none!important;-webkit-appearance:none;opacity:0!important}</style>
-</head>
-<body>
-<header class="bar">
-  <a class="logo" href="index.html" aria-label="Juliana Reveiz, home"><img src="./assets/logo-juliana-reveiz.svg" alt="Juliana Reveiz"></a>
-  <div class="right">
-    <nav class="nav" aria-label="Main">
-      <a href="index.html">Home</a><a href="work.html">Work</a><a href="career.html">About</a>
-    </nav>
-    <div class="soc">
-      <a href="https://www.linkedin.com/in/julianareveiz/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a>
-      
-      <a class="talk" href="contact.html">Let’s talk ↗︎</a>
-    </div>
-  </div>
-  <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><i></i></button>
-</header>
-<div class="drawer" id="drawer">
-  <a href="index.html">Home</a><a href="work.html">Work</a><a href="career.html">About</a><a href="contact.html">Let’s talk</a>
-  <div class="soc"><a href="https://www.linkedin.com/in/julianareveiz/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a></div>
-</div>
-
-<x-dc>
-<helmet>
 <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;500;600&amp;family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#FFFFFF}
@@ -87,7 +62,30 @@ a{color:#1E1E22}a:hover{color:#1F3AA8}
 @media (max-width: 860px){.v2 .split{grid-template-columns:1fr !important}.v2 .g3{grid-template-columns:1fr 1fr !important}.v2 .g2{grid-template-columns:1fr !important}.v2 .navlinks{display:none !important}.v2 .fcols{flex-direction:column !important}.v2 .row{grid-template-columns:1fr !important;gap:10px !important}}
 @media (max-width: 560px){.v2 .g3{grid-template-columns:1fr !important}}
 </style>
-</helmet>
+<style id="dc-static">html,body{height:100%;margin:0}#dc-root,#dc-root>.sc-host{height:100%}</style>
+</head>
+<body>
+<header class="bar">
+  <a class="logo" href="index.html" aria-label="Juliana Reveiz, home"><img src="./assets/logo-juliana-reveiz.svg" alt="Juliana Reveiz"></a>
+  <div class="right">
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Home</a><a href="work.html">Work</a><a href="career.html">About</a>
+    </nav>
+    <div class="soc">
+      <a href="https://www.linkedin.com/in/julianareveiz/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a>
+      
+      <a class="talk" href="contact.html">Let’s talk ↗︎</a>
+    </div>
+  </div>
+  <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><i></i></button>
+</header>
+<div class="drawer" id="drawer">
+  <a href="index.html">Home</a><a href="work.html">Work</a><a href="career.html">About</a><a href="contact.html">Let’s talk</a>
+  <div class="soc"><a href="https://www.linkedin.com/in/julianareveiz/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a></div>
+</div>
+
+<div id="dc-root"><div class="sc-host" data-sc-name="insuring-digital-nomads">
+
 <div class="v2" style="position: relative; padding-top: 16px; font-family: 'DM Sans', system-ui, sans-serif; color: #1E1E22; background: #FFFFFF">
 
 <div class="dn-hero" style="margin: 0 16px; border-radius: 8px; overflow: hidden; height: 640px; position: relative; background: #E8333F">
@@ -249,14 +247,7 @@ a{color:#1E1E22}a:hover{color:#1F3AA8}
 <div style="display: flex; justify-content: space-between; gap: 16px; padding-top: 24px; border-top: 1px solid #E2E2E6; font-size: 13px; color: #77777F"><span>© 2027 Juliana Reveiz</span><a href="#" style="text-decoration: none; color: #77777F">Back to top ↑</a></div>
 </footer>
 </div>
-</x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5760}}'>
-class Component extends DCLogic {
-renderVals() {
-return {};
-}
-}
-</script>
+</div></div>
 <script>(function(){var n=0,i=setInterval(function(){var vs=document.querySelectorAll("video[autoplay]");if(vs.length){vs.forEach(function(v){v.muted=true;v.setAttribute("muted","");v.setAttribute("playsinline","");var p=v.play();if(p&&p.catch)p.catch(function(){})});clearInterval(i)}if(++n>40)clearInterval(i)},100)})();</script>
 <style>.ft-social a{transition:background .3s ease,border-color .3s ease,transform .3s ease}.ft-social a:hover{background:#ECECEF;border-color:#1F3AA8!important;transform:translateY(-2px)}</style>
 <style>
@@ -936,7 +927,7 @@ addEventListener('load',fit);addEventListener('resize',fit);if(document.fonts&&d
 </style>
 <script>(function(){var t=setInterval(function(){var els=document.querySelectorAll('.dn-learn,.dn-pp');if(!els.length)return;var done=0;els.forEach(function(e){var r=e.getBoundingClientRect();if(r.top<innerHeight*.75&&r.bottom>0)e.classList.add('in');if(e.classList.contains('in'))done++});if(done===els.length)clearInterval(t)},250)})();</script>
 <script src="./assets/brief.js"></script>
-<script src="./assets/nowidow.js"></script>
+<script src="./assets/nowidow.js?v=2"></script>
 <script src="./assets/wix.js?v=2"></script>
 <style id="er-tile-r2">.er-tile video{position:absolute!important;inset:0!important;left:0!important;top:0!important;width:100%!important;height:100%!important;transform:none!important;object-fit:cover!important;-webkit-mask-image:none!important;mask-image:none!important}</style>
 <script>(function(){var S='.dn-viz,.dn-score,.rm,.dn-gantt,.dn-learn,.dn-pp';function on(){document.querySelectorAll(S).forEach(function(e){if(!e.classList.contains('in'))e.classList.add('in')})}
@@ -1006,7 +997,7 @@ document.addEventListener('click',function(e){var sw=e.target.closest&&e.target.
 .tt-stamp{width:48px;height:48px;font-size:7px;top:8px;right:8px}
 }
 </style>
-<script id="vid-auto">(function(){function prep(v){if(v.__va)return;v.__va=1;if(matchMedia('(hover:none)').matches&&/thumb\.mp4/.test(v.currentSrc||v.src||'')&&!v.hasAttribute('autoplay')){v.setAttribute('autoplay','');v.autoplay=true;v.loop=true}if(!v.hasAttribute('autoplay')&&!v.autoplay)return;v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.playsInline=true;v.controls=false;if(v.getAttribute('preload')==='metadata')v.preload='auto'}
+<script id="vid-auto">(function(){function prep(v){if(v.__va)return;v.__va=1;if(matchMedia('(hover:none)').matches&&/thumb(-m)?\.mp4/.test(v.currentSrc||v.src||'')&&!v.hasAttribute('autoplay')){v.setAttribute('autoplay','');v.autoplay=true;v.loop=true}if(!v.hasAttribute('autoplay')&&!v.autoplay)return;v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.playsInline=true;v.controls=false;if(v.getAttribute('preload')==='metadata')v.preload='auto'}
 function tryPlay(v){if(!v.hasAttribute('autoplay')&&!v.autoplay)return;var p=v.play();if(p&&p.catch)p.catch(function(){})}
 var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)tryPlay(e.target)})},{threshold:.15}):null;
 function scan(){document.querySelectorAll('video').forEach(function(v){if(!v.__va){prep(v);if(io)io.observe(v);tryPlay(v)}})}
@@ -1016,5 +1007,40 @@ scan();new MutationObserver(scan).observe(document.documentElement,{childList:tr
 function cloneRules(){var add=[];for(var i=0;i<document.styleSheets.length;i++){var ss=document.styleSheets[i],rs;try{rs=ss.cssRules}catch(e){continue}if(!rs)continue;for(var j=0;j<rs.length;j++){var r=rs[j];if(r.selectorText&&r.selectorText.indexOf('.dn-tile:hover')>-1)add.push(r.selectorText.replace(/\.dn-tile:hover/g,'.dn-tile.hv')+'{'+r.style.cssText+'}')}}var st=document.createElement('style');st.id='dn-hv-rules';st.textContent=add.join('');document.head.appendChild(st)}
 function init(){var tiles=document.querySelectorAll('.dn-viz .dn-tile');if(!tiles.length)return false;cloneRules();var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('hv',e.isIntersecting)})},{rootMargin:'-30% 0px -30% 0px'});tiles.forEach(function(t){io.observe(t)});return true}
 var n=0,t=setInterval(function(){if(init()||++n>50)clearInterval(t)},200)})();</script>
+
+<style id="m-dec6">
+@media (max-width:760px){
+.pp-acc{gap:10px!important}
+.pp-acc .pp-row{display:block!important;border-radius:12px;overflow:hidden;background:#1F3AA8}
+.pp-acc .pp-pain{flex-direction:row!important;align-items:center!important;gap:12px!important;padding:16px 18px!important;border-radius:0!important;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
+.pp-acc .pp-ico{width:28px!important;height:28px!important;margin:0!important;flex:none}
+.pp-acc .pp-pain small{display:none!important}
+.pp-acc .pp-pain b{flex:1;font-size:24px!important;line-height:1.05!important}
+.pp-acc .pp-pain::after{content:'';flex:none;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.18) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center/16px no-repeat;transition:transform .35s ease}
+.pp-acc .pp-row.open .pp-pain::after{transform:rotate(45deg)}
+.pp-acc .pp-fix{opacity:1!important;transform:none!important;border-radius:0!important;max-height:0;padding:0 18px!important;overflow:hidden;transition:max-height .45s ease,padding .45s ease!important;box-shadow:none!important}
+.pp-acc .pp-row.open .pp-fix{max-height:320px;padding:16px 18px 20px!important}
+.pp-acc .pp-fix p{font-size:17px!important}
+.pp-hint{margin:-12px 0 16px;font:500 13px 'DM Sans',sans-serif;color:#6B6B75}
+}
+</style>
+<script id="m-dec6-js">
+(function(){
+  if (innerWidth > 760) return;
+  var pp = document.querySelector('.pp'); if (!pp || pp.classList.contains('pp-acc')) return;
+  pp.classList.add('pp-acc');
+  var hint = document.createElement('p'); hint.className = 'pp-hint'; hint.textContent = 'Tap a pain point to see its flight plan';
+  pp.parentNode.insertBefore(hint, pp);
+  [].forEach.call(pp.querySelectorAll('.pp-row'), function(row, i){
+    var head = row.querySelector('.pp-pain'), fix = row.querySelector('.pp-fix'); if (!head || !fix) return;
+    fix.id = fix.id || 'pp-fix-' + i;
+    head.setAttribute('role', 'button'); head.setAttribute('tabindex', '0');
+    head.setAttribute('aria-controls', fix.id); head.setAttribute('aria-expanded', 'false');
+    function toggle(){ var open = row.classList.toggle('open'); head.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+    head.addEventListener('click', toggle);
+    head.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+  });
+})();
+</script>
 </body>
 </html>

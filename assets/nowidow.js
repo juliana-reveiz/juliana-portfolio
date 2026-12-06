@@ -71,7 +71,9 @@
     el.__orig = { nodes: nodes, vals: orig };
     // try to keep 4 words together; if that block is too wide for the box (narrow phones), try 3, then 2
     // very short lines (up to 6 words): try keeping them whole first
-    var start = words.length <= 6 ? words.length : Math.min(JOIN, words.length);
+    // phones: only keep the last 2 words together, longer glued runs leave ragged half-empty lines
+    var phone = document.documentElement.clientWidth <= 760;
+    var start = phone ? 2 : words.length <= 6 ? words.length : Math.min(JOIN, words.length);
     for (var n = start; n >= 2; n--) {
       nodes.forEach(function (t, i) { t.nodeValue = orig[i]; });
       join(nodes, n);

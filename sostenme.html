@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="./assets/mvid.js?v=4"></script>
 <title>SosténME · Case study · Juliana Reveiz</title>
 <meta name="description" content="SosténME: an exhibition route in four rooms, designed by Juliana Reveiz.">
 <link rel="canonical" href="https://alreveiz.com/sostenme.html">
@@ -15,37 +16,11 @@
 <meta property="og:url" content="https://alreveiz.com/sostenme.html">
 <meta property="og:image" content="https://alreveiz.com/assets/sm-hero.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<script src="./runtime/react.js"></script>
-<script src="./runtime/react-dom.js"></script>
-<script src="./runtime/support.js"></script>
 <link rel="stylesheet" href="./assets/mobile.css">
 <link rel="stylesheet" href="./assets/nav.css">
 <style id="no-glass">*:not(.mv-play){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.bar{background:rgba(14,14,20,.94)!important}.bar-light .bar{background:rgba(255,255,255,.95)!important}.menu-open .bar{background:rgba(8,8,12,.97)!important}header.is-solid{background-color:rgba(22,22,25,.94)!important}.drawer{background:rgba(8,8,12,.97)!important}</style><style id="m-fix3">@media (max-width:760px){.sm-explore-h,.sm-layers{display:none!important}.sm-r3-scene{display:flex!important;flex-direction:column!important;height:auto!important;gap:18px}.sm-r3-floor{order:1}.sm-legend{order:2;padding:18px!important}.sm-walls{display:none!important}.sm-legend .sm-sub{font-size:14px!important;margin-bottom:10px!important}.sm-icons.big{display:grid!important;grid-template-columns:repeat(6,1fr)!important;gap:4px!important;height:auto!important}.sm-icons.big>*{min-width:0!important;font-size:10px!important}.sm-icons.big svg,.sm-icons.big i{width:40px!important;height:40px!important}.sm-res{gap:8px!important;height:auto!important}.sm-res>div{min-height:0!important}.sm-res dt{font-size:15px!important}.sm-res dd{font-size:14px!important}.sm-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;position:sticky;top:70px;z-index:6;background:#fff;margin:0 -20px;padding:10px 20px;box-shadow:0 8px 16px -14px rgba(0,0,0,.25)}.sm-chips::-webkit-scrollbar{display:none}.sm-chip{flex:none!important;white-space:nowrap!important;width:auto!important;border:1px solid #F3C1CF;background:#fff;color:#B4566E;border-radius:999px;padding:9px 14px;font:600 13px/1 "DM Sans",sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}.sm-chip small{display:block;font-weight:400;font-size:11px;opacity:.8;margin-top:3px}.sm-chip.on{background:#E2547F;border-color:#E2547F;color:#fff}.sm-plan-tip{font:500 13px/1.4 "DM Sans",sans-serif;color:#8A6F78;margin:0 0 6px}.smy-tag .smy-brand,.smy-tag .smy-kind,.smy-tag .smy-end{text-align:left!important}.smy-care>div{display:grid!important;grid-template-columns:1fr auto!important;grid-template-areas:"dt yr" "dd dd"!important;align-items:baseline;row-gap:6px!important}.smy-care dt{grid-area:dt}.smy-care>div>span{grid-area:yr;text-align:right}.smy-care dd{grid-area:dd;margin:0!important;text-align:left!important}.v2>.sm-hero{margin:0!important;border-radius:0!important;height:380px!important}.v2>.sm-hero img{border-radius:0!important;width:100%!important;left:0!important}.v2>.sm-hero+section,.v2>.sm-hero~section:first-of-type{padding-top:36px!important}.sm-r3.is3d .sm-r3-scene,.sm-r3-floor,.sm-fpfig{transform:none!important}figure.sm-fpfig{overflow:visible!important;margin:0!important;padding:0!important;height:auto!important}figure.sm-fpfig svg{width:100%!important;max-width:none!important;height:auto!important;margin:0!important;display:block}.sm-r3-floor{height:auto!important}}@media (max-width:760px){h1:not(.h-title):not(.lgh-title) span{white-space:normal!important}h1:not(.h-title):not(.lgh-title){font-size:clamp(34px,10vw,48px)!important;line-height:1.02!important;white-space:normal!important;text-wrap:balance!important}}</style>
 <style id="under-bar">.v2{padding-top:calc(var(--bar,70px) + 12px)!important}@media (max-width:760px){.v2{padding-top:var(--bar,70px)!important}}</style>
 <style id="vid-auto-css">video::-webkit-media-controls-start-playback-button,video::-webkit-media-controls-overlay-play-button,video::-webkit-media-controls{display:none!important;-webkit-appearance:none;opacity:0!important}</style>
-</head>
-<body>
-<header class="bar">
-  <a class="logo" href="index.html" aria-label="Juliana Reveiz, home"><img src="./assets/logo-juliana-reveiz.svg" alt="Juliana Reveiz"></a>
-  <div class="right">
-    <nav class="nav" aria-label="Main">
-      <a href="index.html">Home</a><a href="work.html">Work</a><a href="career.html">About</a>
-    </nav>
-    <div class="soc">
-      <a href="https://www.linkedin.com/in/julianareveiz/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a>
-      
-      <a class="talk" href="contact.html">Let’s talk ↗︎</a>
-    </div>
-  </div>
-  <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><i></i></button>
-</header>
-<div class="drawer" id="drawer">
-  <a href="index.html">Home</a><a href="work.html">Work</a><a href="career.html">About</a><a href="contact.html">Let’s talk</a>
-  <div class="soc"><a href="https://www.linkedin.com/in/julianareveiz/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a></div>
-</div>
-
-<x-dc>
-<helmet>
 <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;500;600&amp;family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#FFFFFF}
@@ -88,7 +63,30 @@ a{color:#1E1E22}a:hover{color:#1F3AA8}
 @media (max-width: 560px){.v2 .g3{grid-template-columns:1fr !important}}
 
 </style>
-</helmet>
+<style id="dc-static">html,body{height:100%;margin:0}#dc-root,#dc-root>.sc-host{height:100%}</style>
+</head>
+<body>
+<header class="bar">
+  <a class="logo" href="index.html" aria-label="Juliana Reveiz, home"><img src="./assets/logo-juliana-reveiz.svg" alt="Juliana Reveiz"></a>
+  <div class="right">
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Home</a><a href="work.html">Work</a><a href="career.html">About</a>
+    </nav>
+    <div class="soc">
+      <a href="https://www.linkedin.com/in/julianareveiz/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a>
+      
+      <a class="talk" href="contact.html">Let’s talk ↗︎</a>
+    </div>
+  </div>
+  <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><i></i></button>
+</header>
+<div class="drawer" id="drawer">
+  <a href="index.html">Home</a><a href="work.html">Work</a><a href="career.html">About</a><a href="contact.html">Let’s talk</a>
+  <div class="soc"><a href="https://www.linkedin.com/in/julianareveiz/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a></div>
+</div>
+
+<div id="dc-root"><div class="sc-host" data-sc-name="sostenme">
+
 <div class="v2" style="position: relative; padding-top: 16px; font-family: 'DM Sans', system-ui, sans-serif; color: #1E1E22; background: #FFFFFF">
 
 <div class="sm-hero sm-hero2"><img src="./assets/sm-hero.jpg" alt="SosténME: Todo lo que no sabías sobre el Brassier, the exhibition key visual"><div class="smh-cur l" aria-hidden="true"></div><div class="smh-cur r" aria-hidden="true"></div></div>
@@ -258,14 +256,7 @@ a{color:#1E1E22}a:hover{color:#1F3AA8}
 </footer>
 </div>
 
-</x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5760}}'>
-class Component extends DCLogic {
-renderVals() {
-return {};
-}
-}
-</script>
+</div></div>
 <script>(function(){var n=0,i=setInterval(function(){var vs=document.querySelectorAll("video[autoplay]");if(vs.length){vs.forEach(function(v){v.muted=true;v.setAttribute("muted","");v.setAttribute("playsinline","");var p=v.play();if(p&&p.catch)p.catch(function(){})});clearInterval(i)}if(++n>40)clearInterval(i)},100)})();</script>
 <style>.ft-social a{transition:background .3s ease,border-color .3s ease,transform .3s ease}.ft-social a:hover{background:#ECECEF;border-color:#1F3AA8!important;transform:translateY(-2px)}</style>
 <style>
@@ -613,14 +604,14 @@ var b=r.querySelector('.sm-r3-tg');b.addEventListener('click',function(){var fla
 var h=document.querySelector('.sm-hero2');if(h&&matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){h.addEventListener('mousemove',function(e){var q=h.getBoundingClientRect();void 'translate('+(((e.clientX-q.left)/q.width-.5)*-24).toFixed(1)+'px,'+(((e.clientY-q.top)/q.height-.5)*-16).toFixed(1)+'px)'})}
 },300)})();</script>
 <script src="./assets/brief.js"></script>
-<script src="./assets/nowidow.js"></script>
+<script src="./assets/nowidow.js?v=2"></script>
 <script src="./assets/wix.js?v=2"></script>
 <style id="er-tile-r2">.er-tile video{position:absolute!important;inset:0!important;left:0!important;top:0!important;width:100%!important;height:100%!important;transform:none!important;object-fit:cover!important;-webkit-mask-image:none!important;mask-image:none!important}</style>
 <style id="mobile-fix">
 @media(min-width:861px) and (max-width:1320px){.sm-r3{padding:0 clamp(50px,6vw,80px)}}
 </style>
 <style id="smy-lbl">.smy-lbl{grid-column:1/-1;margin:0 0 -8px!important}</style>
-<script id="vid-auto">(function(){function prep(v){if(v.__va)return;v.__va=1;if(matchMedia('(hover:none)').matches&&/thumb\.mp4/.test(v.currentSrc||v.src||'')&&!v.hasAttribute('autoplay')){v.setAttribute('autoplay','');v.autoplay=true;v.loop=true}if(!v.hasAttribute('autoplay')&&!v.autoplay)return;v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.playsInline=true;v.controls=false;if(v.getAttribute('preload')==='metadata')v.preload='auto'}
+<script id="vid-auto">(function(){function prep(v){if(v.__va)return;v.__va=1;if(matchMedia('(hover:none)').matches&&/thumb(-m)?\.mp4/.test(v.currentSrc||v.src||'')&&!v.hasAttribute('autoplay')){v.setAttribute('autoplay','');v.autoplay=true;v.loop=true}if(!v.hasAttribute('autoplay')&&!v.autoplay)return;v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.playsInline=true;v.controls=false;if(v.getAttribute('preload')==='metadata')v.preload='auto'}
 function tryPlay(v){if(!v.hasAttribute('autoplay')&&!v.autoplay)return;var p=v.play();if(p&&p.catch)p.catch(function(){})}
 var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)tryPlay(e.target)})},{threshold:.15}):null;
 function scan(){document.querySelectorAll('video').forEach(function(v){if(!v.__va){prep(v);if(io)io.observe(v);tryPlay(v)}})}
@@ -635,5 +626,15 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
 r3.insertAdjacentElement('afterend',row);
 var tip=document.createElement('p');tip.className='sm-plan-tip';tip.textContent='Tap a room on the plan, or pick one below, to step inside.';r3.insertAdjacentElement('beforebegin',tip);return true}
 var n=0,t=setInterval(function(){if(init()||++n>50)clearInterval(t)},200)})();</script>
+
+<style id="m-dec6">
+@media (max-width:760px){
+.sm-tl{grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:14px!important;row-gap:36px!important;max-width:100%!important;overflow:hidden}
+.sm-tl-i{min-width:0!important;width:100%!important}
+.sm-tl-i img{display:block;width:100%!important;max-width:100%!important;height:118px!important;object-fit:contain!important}
+.sm-tl-i b{font-size:40px!important}
+.sm-tl-i span{font-size:14px!important;max-width:100%!important;overflow-wrap:break-word}
+}
+</style>
 </body>
 </html>

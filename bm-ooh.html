@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="./assets/mvid.js?v=4"></script>
 <title>OOH journey steps – interactive 3D preview</title>
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;background:#f5f6fb}.bmj{padding:clamp(20px,3vw,40px)!important}</style>
 <style id="no-glass">*:not(.mv-play){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.bar{background:rgba(14,14,20,.94)!important}.bar-light .bar{background:rgba(255,255,255,.95)!important}.menu-open .bar{background:rgba(8,8,12,.97)!important}header.is-solid{background-color:rgba(22,22,25,.94)!important}.drawer{background:rgba(8,8,12,.97)!important}</style><style id="m-steps-css">.bmj-chips,.bmj-nav{display:none}
@@ -18,6 +19,8 @@
 .bmj-nav button.nx{background:var(--bmj-blue);border-color:var(--bmj-blue);color:#fff}
 .bmj-nav button[disabled]{opacity:.35}
 }</style>
+
+<style id="ooh-poster">.bmj3d__stage:not(.is-live){background:url(./assets/bm-ooh-poster.jpg) center/cover no-repeat,radial-gradient(120% 90% at 30% 10%,#eef0fd 0%,#dfe5fb 55%,#c9d3f7 100%)}</style>
 </head><body>
 <!-- Bettermile OOH journey steps (interactive 3D), PART 1 of 2: paste into an Embed element where the section should appear.
      Part 2 (the script) goes in Page settings > Custom code > Before </body> tag.
@@ -797,7 +800,7 @@
       cam.lookAt(cur[0], cur[1], cur[2]);
       allPins.forEach(function (p) { p.rotation.y = az; });
 
-      renderer.render(scene, cam);
+      renderer.render(scene, cam); if (!stage.__live) { stage.__live = 1; stage.classList.add('is-live'); }
       var w = stage.clientWidth, h = stage.clientHeight, v = new T.Vector3();
       labels.forEach(function (L) {
         v.copy(L.p).project(cam);
